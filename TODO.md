@@ -41,7 +41,7 @@
 
 ## Bugs
 
-[ ] Not all podcast links are correct, it seems that old episodes were not fetched correctly, should be fixed
+[x] Not all podcast links are correct, it seems that old episodes were not fetched correctly, should be fixed — all 20 episodes now link to the episode on Spotify, Apple Podcasts and Pocket Casts
 
 ## Follow-up
 
