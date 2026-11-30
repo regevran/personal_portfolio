@@ -680,11 +680,12 @@ class OutputValidationTest(unittest.TestCase):
         self.assertIn("card-page--rescues", rescues)
         self.assertIn('data-video="video-falco-tinnunculus"', rescues)
         self.assertIn('data-video="video-milvus-migrans"', rescues)
-        self.assertEqual(rescues.count('class="rescue-row"'), 6)
-        self.assertEqual(rescues.count('class="rescue-row-mark"'), 6)
+        self.assertIn('data-video="video-milvus-migrans-2"', rescues)
+        self.assertEqual(rescues.count('class="rescue-row"'), 7)
+        self.assertEqual(rescues.count('class="rescue-row-mark"'), 7)
         self.assertEqual(rescues.count('class="rescue-mark"'), 1)
-        self.assertEqual(rescues.count('class="rescue-stack"'), 6)
-        self.assertEqual(rescues.count('<button class="stack-card'), 30)
+        self.assertEqual(rescues.count('class="rescue-stack"'), 7)
+        self.assertEqual(rescues.count('<button class="stack-card'), 32)
         self.assertIn("data-reel-card", rescues)
         self.assertIn('aria-pressed="true"', rescues)
         self.assertIn('style="--depth: 0; z-index: 5"', rescues)
@@ -696,6 +697,7 @@ class OutputValidationTest(unittest.TestCase):
             "assets/rescues/pelecanus_onocrotalus/pelecanus_onocrotalus_1.jpeg",
             "assets/rescues/falco_tinnunculus/falco_tinnunculus_frame_1.jpeg",
             "assets/rescues/milvus_migrans/milvus_migrans_frame_6.jpeg",
+            "assets/rescues/milvus_migrans_2/milvus_migrans_poster.jpeg",
         ):
             self.assertIn(f'poster="{MEDIA.base}/{poster}"', rescues)
         self.assertIn('class="media-title">Common Kestrel', rescues)
@@ -707,7 +709,7 @@ class OutputValidationTest(unittest.TestCase):
         for video in videos:
             if "rescues" not in video.get("collections", []):
                 continue
-            self.assertEqual(len(video.get("photos", [])), 5)
+            self.assertGreaterEqual(len(video.get("photos", [])), 2)
             self.assertNotIn(video["poster"], video["photos"])
 
         rescues_css = (

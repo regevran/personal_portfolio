@@ -1,5 +1,23 @@
 [
   {
+    "id": "video-milvus-migrans-2",
+    "collections": [
+      "rescues"
+    ],
+    "title": "Black Kite — Almost Uncatchable",
+    "species": "Milvus migrans",
+    "src": "assets/rescues/milvus_migrans_2/milvus_migrans_almost_uncatchable.mp4",
+    "youtube": null,
+    "date": "2026-11-30",
+    "poster": "assets/rescues/milvus_migrans_2/milvus_migrans_poster.jpeg",
+    "description": null,
+    "description_src": "rescues/milvus-migrans-2.md",
+    "photos": [
+      "assets/rescues/milvus_migrans_2/milvus_migrans_call_for_help.jpeg",
+      "assets/rescues/milvus_migrans_2/milvus_migrans_caught.jpeg"
+    ]
+  },
+  {
     "id": "video-ardea-alba",
     "collections": [
       "rescues"

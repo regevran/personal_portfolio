@@ -37,10 +37,14 @@
 | `assets/rescues/falco_tinnunculus/falco_tinnunculus_frame_1.jpeg` | rescues, videos.json | Common Kestrel video poster |
 | `assets/rescues/milvus_migrans/milvus_migrans.mp4` | rescues | 480×854, 20 s |
 | `assets/rescues/milvus_migrans/milvus_migrans_frame_{1..6}.jpeg` | rescues, videos.json | extracted frames; 1–5 in the stack, 6 the poster |
+| `assets/rescues/milvus_migrans_2/milvus_migrans_almost_uncatchable.mp4` | rescues | 576×1024, 18 s |
+| `assets/rescues/milvus_migrans_2/milvus_migrans_call_for_help.jpeg` | rescues, videos.json | WhatsApp call screenshot; still |
+| `assets/rescues/milvus_migrans_2/milvus_migrans_caught.jpeg` | rescues, videos.json | caught Black Kite; still |
+| `assets/rescues/milvus_migrans_2/milvus_migrans_poster.jpeg` | rescues, videos.json | extracted video poster |
 | `assets/rescues/pelecanus_onocrotalus/pelecanus_onocrotalus_video.mp4` | rescues | 848×478, 34 s |
 | `assets/rescues/pelecanus_onocrotalus/pelecanus_onocrotalus_{1,2,3,4}.jpeg` | rescues, videos.json | Great White Pelican stills; 1 is the poster, 2–4 are in the stack |
 | `assets/rescues/pelecanus_onocrotalus/pelecanus_onocrotalus_frame_{1,2}.jpeg` | rescues, videos.json | extracted frames in the pelican stills stack |
-| `content/data/rescues/*.md` | videos.json | per-rescue stories; empty until Ran writes them |
+| `content/data/rescues/*.md` | videos.json | per-rescue stories |
 | `assets/ringing/alcedo_atthis_{1,2,3}.jpeg` | ringing, photos.json | Common Kingfisher |
 | `assets/ringing/otus_scops_{1,2,3,4}.jpeg` | ringing, photos.json | Eurasian Scops Owl |
 | `assets/ringing/phyloscopus_collybita_{2,3,4}.jpeg` | ringing, photos.json | Common Chiffchaff; note `content/data/species/phyloscopus_collybita.md` |
