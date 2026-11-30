@@ -439,47 +439,78 @@ class OutputValidationTest(unittest.TestCase):
             (DIST / "assets" / "general" / "learning-aid-weaver.jpg").is_file()
         )
 
-    def test_about_and_contact_are_holding_pages(self):
-        pages = {}
-        for slug, title, description in (
-            ("about", "About", "About Ran Regev."),
-            ("contact", "Contact", "Contact Ran Regev."),
-        ):
-            page = (DIST / slug / "index.html").read_text(encoding="utf-8")
-            pages[slug] = page
-            self.assertIn(f"<title>{title} — Ran Regev</title>", page)
-            self.assertIn(
-                f'<meta name="description" content="{description}">', page
-            )
-            self.assertIn("assets/css/pages/holding.css", page)
-            self.assertIn(f"card-page--{slug}", page)
-            self.assertIn('class="learn-plate"', page)
-            self.assertIn('class="construction-stamp"', page)
-            self.assertIn("Under Construction", page)
-            self.assertIn(
-                "assets/general/learning-aid-weaver.jpg", page
-            )
-            self.assertIn('class="visually-hidden"', page)
-            self.assertIn("CC BY-SA 4.0", page)
-            self.assertNotIn("Lorem ipsum", page)
-            self.assertNotIn("placeholder-note", page)
-            self.assertNotIn("construction-strip", page)
-
-        self.assertNotIn("contact-panel", pages["about"])
-        self.assertNotIn("contact-panel", pages["contact"])
-        self.assertNotIn("<form", pages["contact"])
-        self.assertIn('href="../learn/index.html"', pages["about"])
-        self.assertIn('href="../contact/index.html"', pages["about"])
-        self.assertIn('href="../about/index.html"', pages["contact"])
+    def test_about_is_a_holding_page(self):
+        about = (DIST / "about" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<title>About — Ran Regev</title>", about)
+        self.assertIn(
+            '<meta name="description" content="About Ran Regev.">', about
+        )
+        self.assertIn("assets/css/pages/holding.css", about)
+        self.assertIn("card-page--about", about)
+        self.assertIn('class="learn-plate"', about)
+        self.assertIn('class="construction-stamp"', about)
+        self.assertIn("Under Construction", about)
+        self.assertIn("assets/general/learning-aid-weaver.jpg", about)
+        self.assertIn('class="visually-hidden"', about)
+        self.assertIn("CC BY-SA 4.0", about)
+        self.assertNotIn("contact-panel", about)
+        self.assertNotIn("Lorem ipsum", about)
+        self.assertNotIn("placeholder-note", about)
+        self.assertNotIn("construction-strip", about)
+        self.assertIn('href="../learn/index.html"', about)
+        self.assertIn('href="../contact/index.html"', about)
 
         holding_css = (
             DIST / "assets" / "css" / "pages" / "holding.css"
         ).read_text(encoding="utf-8")
-        for slug in ("learn", "about", "contact"):
+        for slug in ("learn", "about"):
             self.assertIn(f'body[data-page="{slug}"]', holding_css)
+        self.assertNotIn('body[data-page="contact"]', holding_css)
         self.assertIn(".card-page .back-link", holding_css)
         self.assertIn(".learn-plate", holding_css)
         self.assertIn(".construction-stamp", holding_css)
+
+    def test_contact_page_uses_the_notebook_and_wire(self):
+        contact = (DIST / "contact" / "index.html").read_text(encoding="utf-8")
+        site = json.loads((DATA_DIR / "site.json").read_text(encoding="utf-8"))
+
+        self.assertIn("<title>Contact — Ran Regev</title>", contact)
+        self.assertIn(
+            '<meta name="description" content="Contact Ran Regev.">', contact
+        )
+        self.assertIn("assets/css/pages/contact.css", contact)
+        self.assertNotIn("assets/css/pages/holding.css", contact)
+        self.assertIn("card-page--contact", contact)
+        self.assertIn('class="contact-panel"', contact)
+        self.assertIn('class="contact-wire"', contact)
+        self.assertIn("closing_on_birds_robin.png", contact)
+        self.assertIn('class="paper-note paper-note--direct"', contact)
+        self.assertIn('class="paper-note paper-note--form"', contact)
+        self.assertIn('class="paper-clip"', contact)
+        self.assertIn("<form", contact)
+        self.assertIn("data-clear-message", contact)
+        self.assertIn(f'mailto:{site["email"]}', contact)
+        self.assertIn(
+            f'href="tel:{site["phone"].replace("-", "")}"', contact
+        )
+        self.assertNotIn("Under Construction", contact)
+        self.assertNotIn("learning-aid-weaver.jpg", contact)
+        self.assertNotIn("Lorem ipsum", contact)
+        self.assertIn('href="../about/index.html"', contact)
+        self.assertIn('href="../engineering/index.html"', contact)
+
+        contact_css = (
+            DIST / "assets" / "css" / "pages" / "contact.css"
+        ).read_text(encoding="utf-8")
+        for rule in (
+            ".contact-wire",
+            ".contact-robin",
+            ".paper-note",
+            ".paper-clip",
+            ".contact-form",
+        ):
+            self.assertIn(rule, contact_css)
+        self.assertIn("prefers-reduced-motion", contact_css)
 
     def test_page_css_links_are_content_versioned(self):
         for slug in (

@@ -235,9 +235,10 @@ dist/              generated output (ignored by git)
   `assets/css/pages/ringing.css` for its robin-perch header, silver ring mark
   and fanned species decks; Rescues uses `assets/css/pages/rescues.css` for
   the full-width stills | text | video rescue rows and vertical stills stack.
-  Cards with `holding: true` link the shared
-  `assets/css/pages/holding.css` instead; Learning Aid, About and Contact use
-  it for their title-and-photo holding pages.
+  Contact uses `assets/css/pages/contact.css` for its clipped notebook notes,
+  static power line and robin. Cards with `holding: true` link the shared
+  `assets/css/pages/holding.css` instead; Learning Aid and About use it for
+  their title-and-photo holding pages.
 - **Pager:** card pages link to the adjacent cards in `order`. The sequence is
   circular: the first card's Previous points to the last card, and the last
   card's Next points back to the first.
@@ -324,7 +325,7 @@ in `card.json`; no code changes are needed. A block selects records with
 | `{"type": "videos", "select": {"collection": "rescues"}, "layout": "rescue-rows"}` | full-width rescue rows |
 | `{"type": "videos", "select": {"collection": "podcast-promos"}}` | video grid |
 | `{"type": "photos", "select": {"collection": "ringing"}, "group_by": "species"}` | species decks |
-| `{"type": "contact"}` | contact panel and form |
+| `{"type": "contact"}` | notebook contact notes and form |
 
 Collection selection ignores records whose `collections` contains `hidden`, so
 soft-removing a record means adding `"hidden"`; remove it again to restore the

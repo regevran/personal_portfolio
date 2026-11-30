@@ -800,7 +800,7 @@ def page_stylesheet(slug: str, root: str) -> str:
     return stylesheet_link(f"assets/css/pages/{slug}.css", root)
 
 
-def render_contact(site: dict) -> str:
+def render_contact(site: dict, root: str = "") -> str:
     template = read_template("partials/contact.html")
     phone = str(site["phone"])
     return render_template(
@@ -810,6 +810,9 @@ def render_contact(site: dict) -> str:
             "EMAIL": esc(site["email"]),
             "PHONE": esc(phone),
             "PHONE_TEL": esc(phone_tel(phone)),
+            "ROBIN": esc(
+                asset_url("assets/general/closing_on_birds_robin.png", root)
+            ),
         },
     )
 
@@ -981,7 +984,7 @@ def render_block(block: dict, card_dir: Path, site: dict, root: str) -> str:
     if block_type == "prose":
         return markdown_to_html(card_dir / block["src"], root)
     if block_type == "contact":
-        return render_contact(site)
+        return render_contact(site, root)
     if block_type == "book":
         return render_book(block, root)
     if block_type in RENDERERS:

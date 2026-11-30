@@ -528,124 +528,6 @@ body.card-shell {
   width: 100%;
 }
 
-/* Contact ---------------------------------------------------------------- */
-
-.contact-panel {
-  display: grid;
-  align-items: start;
-  gap: 1.5rem;
-  margin-top: 2.2rem;
-}
-
-.contact-direct,
-.contact-form {
-  padding: 1.3rem 1.4rem;
-  border: 1px solid var(--rule);
-  border-radius: 4px 10px 5px 8px;
-  background: rgba(239, 223, 192, 0.32);
-}
-
-.contact-direct h2,
-.contact-form h2 {
-  margin: 0 0 0.8rem;
-  font-family: var(--hand);
-  font-size: 1.8rem;
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-.contact-line {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
-}
-
-.contact-line a {
-  color: var(--ochre);
-}
-
-.copy-button {
-  margin-left: 0.5rem;
-  padding: 0.12rem 0.45rem;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.copy-button:hover,
-.copy-button:focus-visible {
-  border-color: var(--ochre);
-  color: var(--ochre);
-}
-
-.contact-form label {
-  display: block;
-  margin-bottom: 1rem;
-}
-
-.contact-form label span {
-  display: block;
-  margin-bottom: 0.25rem;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.61rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 0.5rem 0.1rem;
-  border: 0;
-  border-bottom: 1px solid var(--rule);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-bottom-color: var(--ochre);
-  outline: none;
-  box-shadow: 0 1px 0 var(--ochre);
-}
-
-.contact-form textarea {
-  min-height: 8rem;
-  resize: vertical;
-}
-
-.contact-form button[type="submit"] {
-  padding: 0.55rem 1rem;
-  border: 1px solid var(--ochre);
-  border-radius: 3px;
-  background: var(--ochre);
-  color: var(--cream);
-  font-family: var(--mono);
-  font-size: 0.63rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.contact-form button[type="submit"]:hover,
-.contact-form button[type="submit"]:focus-visible {
-  border-color: var(--ink);
-  background: var(--ink);
-}
-
-.form-note {
-  margin: 0.7rem 0 0;
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
 /* Pager ------------------------------------------------------------------ */
 
 .pager {
@@ -724,12 +606,6 @@ html.using-pointer button:focus-visible {
 }
 
 /* Responsive ------------------------------------------------------------- */
-
-@media (min-width: 760px) {
-  .contact-panel {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html,

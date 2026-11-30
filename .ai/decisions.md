@@ -23,10 +23,10 @@ data-driven, because it will be updated from time to time.
 | Interaction | Cards lift on hover and focus; clicking opens a separate page per card. Keyboard and touch must work; honor `prefers-reduced-motion`. |
 | Voice-over | English, added at the very end. Every card reserves an `audio` field and a transcript slot in the template from the start. |
 | Videos | Local files embedded during development. Data model supports switching each entry to a YouTube embed later. |
-| Contact | Currently a holding page using the same title-and-photo treatment as Learning Aid. The animated notebook/power-line panel is still planned: public email and phone, plus a form that composes a `mailto:` with the typed message. A true one-click send would require a third-party endpoint or a backend; deferred. |
+| Contact | Implemented as two clipped notebook notes beneath a static power line, with a robin standing on the wire. The left note holds the public email and phone plus a Copy button; the right note holds a form that composes a `mailto:` with the typed message. The form asks only for a name and message: the sender's own mail account supplies the `From` address, so there is no redundant email field. The composed body is just the message; the mail context is enough. The form keeps a draft in `sessionStorage` for the tab session and offers a Clear button that empties the message after confirmation. The notes straighten on hover or keyboard focus; the wire does not move. The page fits between the topbar and footer without scrolling at standard desktop and mobile heights; mobile compacts the direct note into a strip and stacks the notes. A true one-click send would require a third-party endpoint or a backend; deferred. |
 | Gallery | Deferred. The data model can accept it later, with per-photo text/audio. |
 | Book | Implemented as **Birds of Israel Index**: a PDF download and a right-to-left page-turn viewer built on the ready-made pdflip engine, flipping the PDF itself from R2. |
-| Holding pages | Learning Aid, About and Contact share the minimal title-and-photo layout: title, one large Black-headed Weaver building its nest (Charles J. Sharp, CC BY-SA 4.0, resized; attribution kept visually hidden), a tilted **Under Construction** stamp, and Previous/Next. No prose or visible status badge; fitted to the viewport without scrolling. `holding: true` links the shared `assets/css/pages/holding.css`. GitHub Pages cannot run the Python trainer; hosting/ports deferred. |
+| Holding pages | Learning Aid and About share the minimal title-and-photo layout: title, one large Black-headed Weaver building its nest (Charles J. Sharp, CC BY-SA 4.0, resized; attribution kept visually hidden), a tilted **Under Construction** stamp, and Previous/Next. No prose or visible status badge; fitted to the viewport without scrolling. `holding: true` links the shared `assets/css/pages/holding.css`. GitHub Pages cannot run the Python trainer; hosting/ports deferred. |
 | CV | Placeholder until the real CV is ready. |
 | Git | No LFS. Ignore `tags`, `*.swp`, `dist/`, Python caches. |
 
@@ -40,7 +40,6 @@ data-driven, because it will be updated from time to time.
 5. Real CV (email and phone are supplied).
 6. Gallery as a first-class card.
 7. Voice-over recording and transcripts.
-8. Contact notebook/power-line interaction.
 
 ## Notes
 
@@ -98,8 +97,8 @@ data-driven, because it will be updated from time to time.
 - Every board card links to its page. The card pages now use the board's
   visual language: a cream note on the sand field, Patrick Hand titles for
   nature and neutral cards, formal serif titles for software, mono kickers,
-  family-coloured top edges, ledger-style lists, framed media, and a
-  notebook-style contact panel. The contact panel is visual only for now.
+  family-coloured top edges, ledger-style lists, framed media, and the Contact
+  page's notebook notes beneath a static power line.
 - The topbar and footer are shared by the hub and the card pages and stay
   fixed; the content scrolls between them. The footer sentence lives in
   `site.json` (`footer`), so it is data rather than template copy. The palette,

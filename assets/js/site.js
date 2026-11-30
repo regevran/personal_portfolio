@@ -21,12 +21,61 @@
 
   var form = document.querySelector(".contact-form");
   if (form) {
+    var draftKey = "portfolio:contact-draft";
+    var nameField = form.elements.namedItem("name");
+    var messageField = form.elements.namedItem("message");
+
+    function saveDraft() {
+      try {
+        sessionStorage.setItem(
+          draftKey,
+          JSON.stringify({
+            name: nameField.value,
+            message: messageField.value,
+          })
+        );
+      } catch (error) {
+        /* Storage can be unavailable; the form still works without it. */
+      }
+    }
+
+    try {
+      var draft = JSON.parse(sessionStorage.getItem(draftKey) || "null");
+      if (draft) {
+        if (draft.name) {
+          nameField.value = draft.name;
+        }
+        if (draft.message) {
+          messageField.value = draft.message;
+        }
+      }
+    } catch (error) {
+      /* Ignore unavailable or malformed storage. */
+    }
+
+    form.addEventListener("input", saveDraft);
+
+    var clearButton = form.querySelector("[data-clear-message]");
+    if (clearButton) {
+      clearButton.addEventListener("click", function () {
+        if (!messageField.value) {
+          messageField.focus();
+          return;
+        }
+        if (!window.confirm("Clear this message?")) {
+          return;
+        }
+        messageField.value = "";
+        saveDraft();
+        messageField.focus();
+      });
+    }
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
       var email = form.getAttribute("data-email");
       var name = form.elements.namedItem("name").value.trim();
-      var from = form.elements.namedItem("email").value.trim();
       var message = form.elements.namedItem("message").value.trim();
 
       if (!message) {
@@ -34,13 +83,7 @@
       }
 
       var subject = "Portfolio message" + (name ? " from " + name : "");
-      var bodyLines = [message, ""];
-      if (name) {
-        bodyLines.push("From: " + name);
-      }
-      if (from) {
-        bodyLines.push("Email: " + from);
-      }
+      var bodyLines = [message];
 
       var href =
         "mailto:" +

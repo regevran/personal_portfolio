@@ -4,7 +4,6 @@
   "family": "neutral",
   "order": 10,
   "status": "ready",
-  "holding": true,
   "audio": null,
   "board": {
     "x": 53.5,
@@ -15,8 +14,7 @@
   },
   "blocks": [
     {
-      "type": "prose",
-      "src": "page.md"
+      "type": "contact"
     }
   ]
 }

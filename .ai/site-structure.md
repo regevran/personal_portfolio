@@ -82,9 +82,9 @@ Ringing and Birding were one card. Ringing owns the existing ringing
 photographs (`"collections": ["ringing"]`). Birding was removed from the hub on
 2026-11-17 and is deferred to phase 2, if it returns at all.
 
-Learning Aid, About and Contact currently use the shared title-and-photo
-holding layout (`"holding": true`). Their real pages will replace it when the
-content is ready.
+Learning Aid and About currently use the shared title-and-photo holding layout
+(`"holding": true`). Their real pages will replace it when the content is
+ready.
 
 Adding a card: create `content/cards/<slug>/card.json` with the metadata,
 `board` placement and `blocks`, plus the prose files the prose blocks
@@ -95,7 +95,7 @@ first and last wrap around.
 
 ## Data model
 
-- `site.json`: `name`, `tagline`, `intro`, `email`, `phone`, `github`, `footer`.
+- `site.json`: `name`, `tagline`, `email`, `phone`, `github`, `footer`.
   `footer` is the sentence rendered after the copyright line on every page.
 - `cards/<slug>/card.json`: `{title, kicker, family, order, status, audio,
   board, blocks}`. `status` is one of `ready`, `under-construction`,
@@ -103,7 +103,7 @@ first and last wrap around.
   `neutral` and drives the card colours and anchors. `audio` is `null` or a
   path under `assets/`; optional `logo` and `logo_alt` add a page logo. Optional
   `holding: true` links the shared `assets/css/pages/holding.css` instead of a
-  per-slug stylesheet; Learning Aid, About and Contact use it. The slug is the
+  per-slug stylesheet; Learning Aid and About use it. The slug is the
   directory name. `board` holds the hub placement (see below).
   `summary.md` supplies the visible lede; `description.md` supplies the meta
   description. Both are required and non-empty, with no JSON fallback.
@@ -174,7 +174,8 @@ Blocks are `{type, ...}` objects rendered in order:
   printed number; together they map the printed pages used by the counter and
   the Go input (book: offset 6, pages 1–87). Front matter, blank leaves and the
   covers get text labels instead of page numbers.
-- `{"type": "contact"}` — contact panel from `site.json`.
+- `{"type": "contact"}` — notebook-style contact notes and message form from
+  `site.json`.
 - `{"type": <dataset>, "select": {"collection": "name"}}` — collection
   selection, excluding hidden records.
 - `{"type": <dataset>, "select": {"ids": [...]}}` — explicit records in the

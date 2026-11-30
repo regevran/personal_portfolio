@@ -29,7 +29,6 @@ DIST = ROOT / "dist"
 REQUIRED_SITE = (
     "name",
     "tagline",
-    "intro",
     "email",
     "phone",
     "github",

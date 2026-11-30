@@ -5,8 +5,9 @@ Status: 16:9 poster layout with title-only cards; anchors chosen (C05 lanyard +
 N03 robin perch); robin transparent PNG integrated; the board is now the site
 hub, with each card linking to its page. Podcast has floating chapter cards;
 Public GitHub, C++ & Standards and Talks have artifact-led software treatments;
-Ringing has the ringer's field sheet with fanned species decks. The other
-card pages keep the shared first-pass styling; contact interaction remains.
+Ringing has the ringer's field sheet with fanned species decks. Contact is two
+clipped notebook notes under a quiet power line. The other card pages keep the
+shared first-pass styling.
 
 ## Goal
 
@@ -192,8 +193,10 @@ The card page is the **opened note** from the board:
   neutral ochre); the status badge is a small dashed stamp.
 - Prose is serif at a readable measure. Papers, talks, episodes and repos
   render as ledger rows with meta on the left. Videos and photos sit in framed
-  prints; photo frames carry a slight rotation. The contact panel is a
-  notebook-style pair of notes, with underlined fields.
+  prints; photo frames carry a slight rotation. The contact panel is two
+  notebook notes clipped to the sheet beneath a static power line, with a
+  robin on the wire; the notes straighten on hover or keyboard focus and the
+  fields use underlines.
 - Palette, type, topbar and footer are shared in `assets/css/theme.css`.
   `assets/css/site.css` holds the card-page rules only.
 
@@ -530,9 +533,9 @@ and grammar; bold carries facts and contrasts, italics carry names such as
 carries the phrase to remember. The classes live in `site.css`; no new block
 type, card metadata or per-page intro CSS was needed.
 
-### Holding pages — Learning Aid, About, Contact
+### Holding pages — Learning Aid and About
 
-These three cards are still in development, so their pages share a deliberately
+These two cards are still in development, so their pages share a deliberately
 minimal holding layout: the card title, one large photograph of a male
 Black-headed Weaver hanging beneath a half-built grass nest, a tilted **Under
 Construction** stamp in the sky, and the Previous/Next pager. There is no prose,
@@ -543,14 +546,35 @@ the image requires it.
 
 The cards set `holding: true`, which links the shared
 `assets/css/pages/holding.css` instead of a per-slug stylesheet. The real
-Learning Aid, About and Contact pages will replace the shared treatment when
-their content is ready.
+Learning Aid and About pages will replace the shared treatment when their
+content is ready.
 
 The alternative **Coming Soon** treatment was not used because the
 nest-building photograph is clearer and shows the work in progress.
 
+### Contact page
+
+Contact is no longer a holding page. It carries two notebook notes clipped to
+the cream sheet beneath a static power line, with the transparent robin from
+the board perched near the right end. The left note holds the email address,
+the phone number and the Copy button; the right note holds the message form.
+The notes hang at slight angles and straighten on hover or keyboard focus. The
+wire and robin stay still, so there is no separate page script: `site.js`
+still composes the `mailto:` message and copies the address. It also keeps the
+draft in `sessionStorage` while the tab is open, so moving to another page and
+back does not lose the message; the Clear button empties it after a
+confirmation and returns focus to the message field.
+The sheet fills the space between the topbar and footer, and the pager sits at
+its bottom edge, so the page fits one screen without scrolling at standard
+desktop and mobile heights. On mobile the wire shortens, the direct note
+becomes a compact contact strip, the duplicate note headings are dropped and
+the notes stack; the robin stays on the line. The robin also resets the shared
+`.prose img` margin, radius and box-shadow, so only the bird's silhouette
+casts a shadow rather than its image box. The rules live in
+`assets/css/pages/contact.css`; the shared contact styles were moved out of
+`site.css`.
+
 ## Next step
 
-The Learning Aid, About and Contact holding pages are in place. Build the
-contact power-line/notebook interaction when the real contact content is ready.
-Voice-over comes last.
+Contact is built. Learning Aid and About remain holding pages until their
+content is ready. Voice-over comes last.
