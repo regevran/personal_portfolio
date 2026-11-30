@@ -9,7 +9,7 @@
     "role": "Author",
     "year": "2024",
     "link": "https://wg21.link/p3443",
-    "description": "A detailed investigation over public papers and meetings related to SG21 (contracts) within WG21. The paper summarizes the work and concludes that the process is rushed."
+    "description_src": "papers/p3443r0.md"
   },
   {
     "id": "paper-structured-binding-assignment",

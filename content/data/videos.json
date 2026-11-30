@@ -135,7 +135,7 @@
     "src": "assets/podcast/promo_anat_gal_birds_in_the_city.mp4",
     "youtube": null,
     "date": "2026-01-15",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    "description": "A promo to the episode: Between the Houses - with Anat Gal"
   },
   {
     "id": "video-promo-shay-agmon",
@@ -147,6 +147,6 @@
     "src": "assets/podcast/promo_shay_agmon_ringing.mp4",
     "youtube": null,
     "date": "2025-12-23",
-    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+    "description": "A promo to the episode: In This Ring - with Shay Agmon"
   }
 ]

@@ -1,5 +1,19 @@
 [
   {
+    "id": "episode-doing-it-all",
+    "collections": [
+      "podcast"
+    ],
+    "title": "Doing it ALL - with Prof. Yossi Leshem",
+    "url": "https://open.spotify.com/episode/4eyGc5cj9R2qSXGwUs8Iyg",
+    "date": "22 Nov 2026",
+    "sort_date": "2026-11-22",
+    "description_src": "episodes/doing-it-all.md",
+    "links": {
+      "spotify": "https://open.spotify.com/episode/4eyGc5cj9R2qSXGwUs8Iyg"
+    }
+  },
+  {
     "id": "episode-facing-extinction",
     "collections": [
       "podcast"
