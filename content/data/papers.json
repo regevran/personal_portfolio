@@ -93,7 +93,7 @@
     "role": "Author",
     "year": "2024",
     "link": "https://wg21.link/p3249",
-    "description": null
+    "description_src": "papers/p3249r0.md"
   },
   {
     "id": "paper-contract-concerns",
