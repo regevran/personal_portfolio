@@ -4,7 +4,7 @@ Date: 2026-11-08
 Status: 16:9 poster layout with title-only cards; anchors chosen (C05 lanyard +
 N03 robin perch); robin transparent PNG integrated; the board is now the site
 hub, with each card linking to its page. Podcast has floating chapter cards;
-Public GitHub, C++ & Standards and Talks have artifact-led software treatments;
+Public GitHub, Standards and Talks have artifact-led software treatments;
 Ringing has the ringer's field sheet with fanned species decks. Contact is two
 clipped notebook notes under a quiet power line. The other card pages keep the
 shared first-pass styling.
@@ -105,7 +105,7 @@ The main page is a **16:9 poster**, not a scrolling document:
 The spatial grammar follows the original jpeg but is deliberately **not a
 grid**: **nature is scattered on the left** (Ringing, Rescues, Podcast,
 Birds of Israel Index, Learning Aid) in a zigzag, **software is on the right**
-(Public GitHub, C++ & Standards, Talks) with varied x positions rather
+(Public GitHub, Standards, Talks) with varied x positions rather
 than one column, and the two neutral cards (About, Contact) stay flat and
 bottom-aligned under the portrait. Hanging cards rotate up to roughly ±6° and
 pivot from their grommet; the rest of the board does not move. The whole
@@ -202,7 +202,7 @@ The card page is the **opened note** from the board:
 
 The first target was Podcast because it combines a video grid, prose and an
 episode list. Public GitHub followed for the repository list and the software
-variant. Ringing, C++ & Standards, Contact and About were checked as the other
+variant. Ringing, Standards, Contact and About were checked as the other
 block types.
 
 ### Podcast page
@@ -279,39 +279,43 @@ Podcast but reads as software. Its rules live in
 - `prefers-reduced-motion` removes the pull-out transform; static text uses
   the standard card styling.
 
-### C++ & Standards page
+### Standards page
 
-C++ & Standards (`cpp-standards`) shares the dirty field, cream notes and
-straight pull-out cards with Public GitHub, with the official **C++ logo**
-instead of the GitHub logo. Its rules live in
-`assets/css/pages/cpp-standards.css`.
+Standards (`standards`) shares the dirty field, cream notes and straight
+pull-out cards with Public GitHub. Its rules live in
+`assets/css/pages/standards.css`.
 
-- The page is the standard cream sheet with the software-blue top edge. The
-  header lives inside it: the unaltered official C++ logo
-  (`assets/icons/cpp-logo.svg`) at the top left, then the full designation
-  `ISO/IEC JTC1/SC22/WG21`, the formal-serif title `C++ & Standards`, and the
-  summary. The logo is the artifact; the full designation supplies the
-  standards context. There is no ISO logo. The old portrait note and lanyard
-  are gone.
-- `page.md` is ordinary prose inside the sheet; there are no separate intro
-  notes.
-- Papers are straight cream cards with a software-blue top edge. The title
-  sits left, the paper number (`P3817R0-R1`, etc.) is centred on the first
-  line, and the role/year line sits under the title. The description follows.
-  A right-hand rail holds the C++ logo above a document link
-  (`assets/icons/paper.svg`), both in the same rhythm as the GitHub page's
-  rail. The title and the document icon both link to `wg21.link` in a new
-  tab.
-- Hovering or focusing a card pulls it out and enlarges it
+- The page is the standard cream sheet with a split top edge: software blue on
+  the left, nature olive on the right. The header carries the **combined
+  badge** as the page artifact: two lanyard straps (blue and olive), a cream
+  tag split between the committees, and the robin standing on the clip. The
+  formal-serif title is `Standards`; the kicker is `ISO · WG21 & TC 331`.
+  There is no ISO logo.
+- A visible tab bar sits under the header, labelled `Two committees`: `WG21
+  — C++` (default) and `TC 331 — Biodiversity`. It is a sand track with two
+  buttons; the active tab is cream with its committee-coloured top edge and a
+  shadow, and the inactive tab keeps a faint top edge in its colour. The
+  choice is remembered in `sessionStorage` and mirrored in the hash (`#wg21`,
+  `#tc-331`). Keyboard arrows and Home/End move between tabs.
+- The WG21 panel keeps the split note intro and the paper cards. The C++
+  logo (`assets/icons/cpp-logo.svg`) lives in each paper card's rail, not in
+  the page header. Papers are straight cream cards with a software-blue top
+  edge; the title sits left, the paper number is centred, and the role/year
+  line sits under the title. The title and the document icon link to
+  `wg21.link`.
+- The TC 331 panel is prose plus a ledger table of the four working groups.
+  The copy is a first draft; the working-group titles need confirmation.
+- Hovering or focusing a paper card pulls it out and enlarges it
   (`translateY(-6px) scale(1.02)`) with a blue glow. There is no rotation.
   Mobile stacks the paper number and role/year under the title.
 - Paper descriptions can use `description_src` Markdown. The current cards use
-  the inline one-liners.
+  the inline one-liners. The old `/cpp-standards/` URL redirects to
+  `/standards/`.
 
 ### Talks page
 
 Talks (`talks`) shares the dirty field and cream notes with Public GitHub and
-C++ & Standards; its rules live in `assets/css/pages/talks.css`.
+Standards; its rules live in `assets/css/pages/talks.css`.
 
 - The page is the standard cream sheet with the software-blue top edge. The
   header lives inside it: the full conference badge
@@ -414,9 +418,9 @@ live in `assets/css/pages/rescues.css`.
   image, not one of the five presented stills. If `poster` is absent the first
   still is used as a fallback.
 - Every rescue has six images: five in the stills stack and one poster. The
-  pelican and kestrel use their supplied photographs plus extracted frames;
-  the Great Egret, White Stork, Pygmy Cormorant and Black Kite use six frames
-  extracted from their clips.
+  pelican, kestrel and the second Great Egret (Golf Cart) use supplied
+  photographs plus extracted frames; the first Great Egret, White Stork,
+  Pygmy Cormorant and Black Kite use six frames extracted from their clips.
 - The stills are a pile of cream-bordered photo prints, not a strip of slices.
   The presented print is full size; the others sit behind it, offset down and
   right so only their cream edges show. There is no hover opening and no
@@ -433,9 +437,9 @@ The hub's three software notes use the same portrait container: narrower and
 taller than the nature notes, with a narrow C05 lanyard whose clip meets the
 blue top edge, no punched-hole circle, and a per-page artifact mark above the
 kicker and title. Public GitHub uses the GitHub logo
-(`assets/icons/github.svg`); C++ & Standards uses the official C++ logo
-(`assets/icons/cpp-logo.svg`) and the full `ISO/IEC JTC1/SC22/WG21` kicker;
-Talks uses the conference-badge name tag
+(`assets/icons/github.svg`); Standards uses the combined badge mark above
+the `ISO · WG21 & TC 331` kicker, and its top edge is split blue/olive like
+the page sheet; Talks uses the conference-badge name tag
 (`assets/icons/conference-badge-mark.svg`). Nature notes keep the landscape
 note and their robin/perch treatment, and each one now carries its own mark
 beside the kicker and title: the bird ring for Ringing, the podcast logo for
@@ -459,26 +463,23 @@ Public GitHub stacks its GitHub logo above the QR in that right rail.
   reduced to a small two-line text tag in each repository card's rail
   (`[ 20%] Building CXX object` / `[100%] Linking CXX executable`), above the
   GitHub link; it is not the page or hub artifact.
-- **C++ & Standards — official C++ logo.** The unaltered hexagon logo from
-  `github.com/isocpp/logos` (created by Jeremy Kratz, licensed by The
-  Standard C++ Foundation), with the full `ISO/IEC JTC1/SC22/WG21` as text.
-  The Foundation's terms permit the unaltered logo alongside materials about
-  standardized C++ and working drafts, provided it does not imply endorsement
-  (it is a trademark, not public domain). Use it on the page header, the
-  paper-card rail and the hub card, with paper-number cards below. No ISO
+- **Standards — combined badge.** Two lanyard straps, one software blue and
+  one nature olive, meet at a clip; the robin stands on the clip and a cream
+  tag is split between the two committees. The detailed version is the page
+  header artifact; the compact tag is the hub card mark. This is the one place
+  the nature and software anchors meet. The official C++ logo
+  (`assets/icons/cpp-logo.svg`) stays in the WG21 paper-card rail. No ISO
   logo.
 
 Public GitHub is implemented and committed: the page header and hub card use
 the GitHub logo, and the repository rail carries the CMake build tag above the
-GitHub link. C++ & Standards is implemented. Talks is implemented and awaiting
-review: the page header uses the full conference badge, the hub card and the
-talk rail use the badge name tag, and the talk cards follow the same straight
-pull-out rhythm. The hub cards keep the same portrait note and lanyard; only
-the top mark changes per page, and the page headers follow the same artifact.
-The C++ kicker becomes `ISO/IEC JTC1/SC22/WG21` while the title stays
-`C++ & Standards`; the string is long for the narrow hub card, so test its
-wrapping and adjust the kicker size/tracking or use a deliberate two-line
-split.
+GitHub link. Standards is implemented: the page header uses the combined
+badge, the hub card uses the compact mark, and the WG21/TC 331 tabs are live;
+the TC 331 copy is a first draft. Talks is implemented and awaiting review:
+the page header uses the full conference badge, the hub card and the talk rail
+use the badge name tag, and the talk cards follow the same straight pull-out
+rhythm. The hub cards keep the same portrait note and lanyard; only the top
+mark changes per page, and the page headers follow the same artifact.
 
 The generic card page remains the fallback for the other cards. Per-page
 stylesheets are auto-discovered from `assets/css/pages/<slug>.css`; a page
@@ -521,7 +522,7 @@ JavaScript is unavailable, the PDF download remains.
 
 ### Prose pages — split note intro
 
-The six prose cards — Public GitHub, C++ & Standards, Talks, Ringing, Rescues
+The six prose cards — Public GitHub, Standards, Talks, Ringing, Rescues
 and Podcast — now use the same generic `.note-intro` composition as the book:
 a large hand-lettered line on the left, a mono kicker and one to three short
 paragraphs on the right. The left line is a pull quote from the page, not a

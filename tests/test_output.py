@@ -158,40 +158,62 @@ class OutputValidationTest(unittest.TestCase):
         podcast = (DIST / "podcast" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("pages/engineering.css", podcast)
 
-    def test_cpp_standards_page_specific_design(self):
-        cpp = (DIST / "cpp-standards" / "index.html").read_text(
+    def test_standards_page_specific_design(self):
+        standards = (DIST / "standards" / "index.html").read_text(
             encoding="utf-8"
         )
-        self.assertIn("assets/css/pages/cpp-standards.css", cpp)
-        self.assertIn("card-page--cpp-standards", cpp)
-        self.assertIn("ISO/IEC JTC1/SC22/WG21", cpp)
-        self.assertIn("cpp-logo.svg", cpp)
-        self.assertIn('class="cpp-logo"', cpp)
-        self.assertIn("paper.svg", cpp)
-        self.assertIn("data-paper=", cpp)
-        self.assertIn('class="paper-rail"', cpp)
-        self.assertIn('class="paper-link"', cpp)
-        self.assertNotIn("pages/engineering.css", cpp)
+        self.assertIn("assets/css/pages/standards.css", standards)
+        self.assertIn("card-page--standards", standards)
+        self.assertIn("ISO · WG21", standards)
+        self.assertIn("TC 331", standards)
+        self.assertIn("standards-badge", standards)
+        self.assertIn("standards-badge-robin", standards)
+        self.assertIn('class="standards-tabs"', standards)
+        self.assertIn('role="tab"', standards)
+        self.assertIn('data-standards-tab="wg21"', standards)
+        self.assertIn('data-standards-tab="tc331"', standards)
+        self.assertIn('id="panel-tc331"', standards)
+        self.assertIn("paper.svg", standards)
+        self.assertIn("data-paper=", standards)
+        self.assertIn('class="paper-rail"', standards)
+        self.assertIn('class="paper-link"', standards)
+        self.assertIn("ISO/TC 331", standards)
+        self.assertIn("ISO/TC 331 (Biodiversity)", standards)
+        self.assertIn("P-member", standards)
+        self.assertIn("ballot monitor", standards)
+        self.assertNotIn("pages/engineering.css", standards)
 
-        cpp_css = (DIST / "assets/css/pages/cpp-standards.css").read_text(
-            encoding="utf-8"
-        )
-        self.assertNotIn("icons/lanyard.svg", cpp_css)
-        self.assertNotIn("background: transparent", cpp_css)
-        self.assertNotIn(".card-page--cpp-standards .prose > p", cpp_css)
-        self.assertIn("icons/cpp-logo.svg", cpp_css)
-        self.assertIn("padding-right: calc(var(--artifact)", cpp_css)
-        self.assertIn("position: absolute", cpp_css)
-        self.assertIn("right: 0", cpp_css)
-        self.assertIn("translateY(-6px) scale(1.02)", cpp_css)
+        standards_css = (
+            DIST / "assets/css/pages/standards.css"
+        ).read_text(encoding="utf-8")
+        self.assertNotIn("icons/lanyard.svg", standards_css)
+        self.assertIn('body[data-page="standards"]', standards_css)
+        self.assertIn("dirty-background.jpg", standards_css)
+        self.assertNotIn(".card-page--standards .prose > p", standards_css)
+        self.assertIn("icons/cpp-logo.svg", standards_css)
+        self.assertIn("padding-right: calc(var(--artifact)", standards_css)
+        self.assertIn("position: absolute", standards_css)
+        self.assertIn("right: 0", standards_css)
+        self.assertIn("translateY(-6px) scale(1.02)", standards_css)
+        self.assertIn("linear-gradient", standards_css)
+        self.assertIn(".standards-tabs", standards_css)
+        self.assertIn(".standards-badge", standards_css)
+        self.assertIn(".standards-panel", standards_css)
 
         hub = (DIST / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-mark="cpp-logo"', hub)
-        self.assertIn("ISO/IEC JTC1/SC22/WG21", hub)
+        self.assertIn('data-mark="standards-badge"', hub)
+        self.assertIn('class="standards-mark"', hub)
+        self.assertIn("standards-mark-robin", hub)
 
         board_css = (DIST / "assets/css/board.css").read_text(encoding="utf-8")
-        self.assertIn('[data-mark="cpp-logo"]', board_css)
-        self.assertIn("cpp-logo.svg", board_css)
+        self.assertIn('[data-mark="standards-badge"]', board_css)
+        self.assertIn(".standards-mark", board_css)
+        self.assertIn("linear-gradient", board_css)
+
+        redirect = (DIST / "cpp-standards" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("url=../standards/index.html", redirect)
 
     def test_talks_page_specific_design(self):
         talks = (DIST / "talks" / "index.html").read_text(encoding="utf-8")
@@ -248,7 +270,7 @@ class OutputValidationTest(unittest.TestCase):
     def test_prose_pages_share_the_split_note_intro(self):
         for slug in (
             "engineering",
-            "cpp-standards",
+            "standards",
             "talks",
             "ringing",
             "rescues",
@@ -515,7 +537,7 @@ class OutputValidationTest(unittest.TestCase):
     def test_page_css_links_are_content_versioned(self):
         for slug in (
             "engineering",
-            "cpp-standards",
+            "standards",
             "talks",
             "ringing",
             "rescues",
@@ -534,7 +556,7 @@ class OutputValidationTest(unittest.TestCase):
 
         for slug in (
             "engineering",
-            "cpp-standards",
+            "standards",
             "talks",
             "ringing",
             "rescues",
@@ -678,14 +700,15 @@ class OutputValidationTest(unittest.TestCase):
         rescues = (DIST / "rescues" / "index.html").read_text(encoding="utf-8")
         self.assertIn("assets/css/pages/rescues.css", rescues)
         self.assertIn("card-page--rescues", rescues)
+        self.assertIn('data-video="video-ardea-alba-2"', rescues)
         self.assertIn('data-video="video-falco-tinnunculus"', rescues)
         self.assertIn('data-video="video-milvus-migrans"', rescues)
         self.assertIn('data-video="video-milvus-migrans-2"', rescues)
-        self.assertEqual(rescues.count('class="rescue-row"'), 7)
-        self.assertEqual(rescues.count('class="rescue-row-mark"'), 7)
+        self.assertEqual(rescues.count('class="rescue-row"'), 8)
+        self.assertEqual(rescues.count('class="rescue-row-mark"'), 8)
         self.assertEqual(rescues.count('class="rescue-mark"'), 1)
-        self.assertEqual(rescues.count('class="rescue-stack"'), 7)
-        self.assertEqual(rescues.count('<button class="stack-card'), 32)
+        self.assertEqual(rescues.count('class="rescue-stack"'), 8)
+        self.assertEqual(rescues.count('<button class="stack-card'), 37)
         self.assertIn("data-reel-card", rescues)
         self.assertIn('aria-pressed="true"', rescues)
         self.assertIn('style="--depth: 0; z-index: 5"', rescues)
@@ -698,10 +721,12 @@ class OutputValidationTest(unittest.TestCase):
             "assets/rescues/falco_tinnunculus/falco_tinnunculus_frame_1.jpeg",
             "assets/rescues/milvus_migrans/milvus_migrans_frame_6.jpeg",
             "assets/rescues/milvus_migrans_2/milvus_migrans_poster.jpeg",
+            "assets/rescues/ardea_alba_2/ardea_alba_2.jpeg",
         ):
             self.assertIn(f'poster="{MEDIA.base}/{poster}"', rescues)
         self.assertIn('class="media-title">Common Kestrel', rescues)
         self.assertIn('class="media-title">Black Kite', rescues)
+        self.assertIn("Great Egret — Golf Cart", rescues)
 
         videos = json.loads(
             (DATA_DIR / "videos.json").read_text(encoding="utf-8")
@@ -740,7 +765,7 @@ class OutputValidationTest(unittest.TestCase):
             self.assertIn(needle, site_js)
 
     def test_listings_are_latest_first(self):
-        cpp = (DIST / "cpp-standards" / "index.html").read_text(encoding="utf-8")
+        cpp = (DIST / "standards" / "index.html").read_text(encoding="utf-8")
         self.assertLess(
             cpp.index("Structured Binding Assignment"), cpp.index("Contract concerns")
         )
@@ -814,7 +839,7 @@ class OutputValidationTest(unittest.TestCase):
             'class="pager-prev" href="../contact/index.html"', first
         )
         self.assertIn(
-            'class="pager-next" href="../cpp-standards/index.html"', first
+            'class="pager-next" href="../standards/index.html"', first
         )
 
         last = (DIST / "contact" / "index.html").read_text(encoding="utf-8")

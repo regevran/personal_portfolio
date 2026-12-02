@@ -36,7 +36,7 @@ personal_portfolio/
 │   ├── css/theme.css         palette, type, topbar and footer
 │   ├── css/board.css         hub board
 │   ├── css/site.css          shared card pages
-│   ├── css/pages/            optional per-page styles (podcast, engineering, cpp-standards, talks, ringing, rescues, book)
+│   ├── css/pages/            optional per-page styles (podcast, engineering, standards, talks, ringing, rescues, book)
 │   ├── js/board.js           horizontal pan and nav shortcuts
 │   ├── js/site.js            contact form, repo accordions, talk videos, species decks, rescue stacks
 │   ├── js/pages/book.js      pdflip controls, Go to page, and counter
@@ -68,7 +68,7 @@ personal_portfolio/
 | Order | Slug | Title | Family | Status |
 |---|---|---|---|---|
 | 1 | engineering | Public GitHub | software | ready |
-| 2 | cpp-standards | C++ & Standards | software | ready |
+| 2 | standards | Standards | software | ready |
 | 3 | talks | Talks | software | ready |
 | 4 | ringing | Ringing | nature | ready |
 | 5 | rescues | Rescues | nature | ready |
@@ -176,6 +176,12 @@ Blocks are `{type, ...}` objects rendered in order:
   covers get text labels instead of page numbers.
 - `{"type": "contact"}` — notebook-style contact notes and message form from
   `site.json`.
+- `{"type": "tabs", "key": ..., "label": ..., "tabs": [...]}` — a tab bar with
+  one panel per tab. Each tab is `{id, hash, label, title, blocks}`; `blocks`
+  holds nested blocks rendered in that panel. The first tab is selected in the
+  HTML; `assets/js/site.js` switches panels, remembers the choice in
+  `sessionStorage` under `portfolio:tabs-<key>`, and mirrors it in the hash.
+  The Standards card uses `wg21` (C++) and `tc331` (Biodiversity).
 - `{"type": <dataset>, "select": {"collection": "name"}}` — collection
   selection, excluding hidden records.
 - `{"type": <dataset>, "select": {"ids": [...]}}` — explicit records in the

@@ -144,6 +144,27 @@
     ]
   },
   {
+    "id": "video-ardea-alba-2",
+    "collections": [
+      "rescues"
+    ],
+    "title": "Great Egret — Golf Cart",
+    "species": "Ardea alba",
+    "src": "assets/rescues/ardea_alba_2/ardea_alba_2.mp4",
+    "youtube": null,
+    "date": "2026-12-02",
+    "poster": "assets/rescues/ardea_alba_2/ardea_alba_2.jpeg",
+    "description": null,
+    "description_src": "rescues/ardea-alba-2.md",
+    "photos": [
+      "assets/rescues/ardea_alba_2/ardea_alba_2_golfcart.jpeg",
+      "assets/rescues/ardea_alba_2/ardea_alba_2_frame_1.jpeg",
+      "assets/rescues/ardea_alba_2/ardea_alba_2_frame_2.jpeg",
+      "assets/rescues/ardea_alba_2/ardea_alba_2_frame_3.jpeg",
+      "assets/rescues/ardea_alba_2/ardea_alba_2_frame_4.jpeg"
+    ]
+  },
+  {
     "id": "video-promo-anat-gal",
     "collections": [
       "podcast-promos"

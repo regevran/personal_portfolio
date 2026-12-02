@@ -1,0 +1,54 @@
+{
+  "title": "Standards",
+  "kicker": "ISO · WG21 & TC 331",
+  "family": "software",
+  "order": 2,
+  "status": "ready",
+  "mark": "standards-badge",
+  "audio": null,
+  "board": {
+    "x": 71,
+    "y": 31,
+    "tilt": -5,
+    "anchor": "lanyard"
+  },
+  "blocks": [
+    {
+      "type": "tabs",
+      "key": "standards",
+      "label": "Two committees",
+      "tabs": [
+        {
+          "id": "wg21",
+          "hash": "wg21",
+          "label": "WG21",
+          "title": "C++",
+          "blocks": [
+            {
+              "type": "prose",
+              "src": "wg21.md"
+            },
+            {
+              "type": "papers",
+              "select": {
+                "collection": "cpp-standards"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tc331",
+          "hash": "tc-331",
+          "label": "TC 331",
+          "title": "Biodiversity",
+          "blocks": [
+            {
+              "type": "prose",
+              "src": "tc331.md"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

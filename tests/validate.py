@@ -347,6 +347,75 @@ def _validate_block(
                 )
         return
 
+    if block_type == "tabs":
+        allowed = {"type", "key", "label", "tabs"}
+        extra = set(block) - allowed
+        if extra:
+            errors.append(f"{label}: unknown fields {sorted(extra)}")
+
+        for field in ("key", "label"):
+            if field in block:
+                value = block[field]
+                if not isinstance(value, str) or not value:
+                    errors.append(
+                        f"{label}: '{field}' must be a non-empty string"
+                    )
+
+        tabs = block.get("tabs")
+        if not isinstance(tabs, list) or not tabs:
+            errors.append(f"{label}: 'tabs' must be a non-empty list")
+            return
+
+        seen_ids = set()
+        seen_hashes = set()
+        for index, tab in enumerate(tabs):
+            tab_label = f"{label} tabs[{index}]"
+            if not isinstance(tab, dict):
+                errors.append(f"{tab_label}: expected an object")
+                continue
+
+            extra = set(tab) - {"id", "hash", "label", "title", "blocks"}
+            if extra:
+                errors.append(f"{tab_label}: unknown fields {sorted(extra)}")
+
+            for field in ("id", "hash", "label", "title"):
+                value = tab.get(field)
+                if not isinstance(value, str) or not value:
+                    errors.append(
+                        f"{tab_label}: '{field}' must be a non-empty string"
+                    )
+
+            tab_id = tab.get("id")
+            if isinstance(tab_id, str) and tab_id:
+                if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", tab_id):
+                    errors.append(
+                        f"{tab_label}: 'id' must be a lowercase slug"
+                    )
+                if tab_id in seen_ids:
+                    errors.append(f"{tab_label}: duplicate id {tab_id!r}")
+                seen_ids.add(tab_id)
+
+            tab_hash = tab.get("hash")
+            if isinstance(tab_hash, str) and tab_hash:
+                if tab_hash in seen_hashes:
+                    errors.append(f"{tab_label}: duplicate hash {tab_hash!r}")
+                seen_hashes.add(tab_hash)
+
+            blocks = tab.get("blocks")
+            if not isinstance(blocks, list) or not blocks:
+                errors.append(
+                    f"{tab_label}: 'blocks' must be a non-empty list"
+                )
+                continue
+            for nested_index, nested in enumerate(blocks):
+                _validate_block(
+                    errors,
+                    nested,
+                    card_dir,
+                    f"{tab_label} blocks[{nested_index}]",
+                )
+        return
+
     allowed = {"type", "select"}
     if block_type == "photos":
         allowed.add("group_by")
@@ -687,7 +756,7 @@ def validate_assets() -> list[str]:
         "assets/css/board.css",
         "assets/css/pages/podcast.css",
         "assets/css/pages/engineering.css",
-        "assets/css/pages/cpp-standards.css",
+        "assets/css/pages/standards.css",
         "assets/css/pages/talks.css",
         "assets/css/pages/ringing.css",
         "assets/css/pages/rescues.css",

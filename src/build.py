@@ -785,6 +785,17 @@ def render_card_mark(card: dict, root: str) -> str:
             f'src="{esc(asset_url(LEARNING_AID_ICON, root))}" '
             'alt="" aria-hidden="true">'
         )
+    if mark == "standards-badge":
+        return render_template(
+            read_template("partials/standards-badge.html"),
+            {
+                "ROBIN": esc(
+                    asset_url(
+                        "assets/general/closing_on_birds_robin.png", root
+                    )
+                )
+            },
+        )
     return ""
 
 
@@ -862,6 +873,20 @@ def render_board_card(card: dict, templates: dict[str, str]) -> str:
     else:
         rig = ""
 
+    mark = card.get("mark", "")
+    mark_html = ""
+    if mark == "standards-badge":
+        mark_html = render_template(
+            templates["standards_mark"],
+            {
+                "ROBIN": esc(
+                    asset_url(
+                        "assets/general/closing_on_birds_robin.png", ""
+                    )
+                )
+            },
+        )
+
     return render_template(
         templates["board_card"],
         {
@@ -870,7 +895,8 @@ def render_board_card(card: dict, templates: dict[str, str]) -> str:
             "ITEM_STYLE": board_item_style(board),
             "RIG": rig,
             "SCRAP": scrap,
-            "MARK": esc(card.get("mark", "")),
+            "MARK": esc(mark),
+            "MARK_HTML": mark_html,
             "SLUG": esc(card["slug"]),
             "KICKER": esc(card["kicker"]),
             "TITLE": esc(card["title"]),
@@ -979,6 +1005,54 @@ def render_book(block: dict, root: str) -> str:
     )
 
 
+def render_tabs(block: dict, card_dir: Path, site: dict, root: str) -> str:
+    tabs = block["tabs"]
+    label = block.get("label")
+    label_html = (
+        f'<p class="standards-switch-label">{esc(label)}</p>' if label else ""
+    )
+
+    buttons = []
+    panels = []
+    for index, tab in enumerate(tabs):
+        tab_id = tab["id"]
+        selected = index == 0
+        selected_attr = "true" if selected else "false"
+        tabindex = "0" if selected else "-1"
+        buttons.append(
+            f'<button type="button" class="standards-tab" id="tab-{esc(tab_id)}" '
+            f'role="tab" aria-selected="{selected_attr}" '
+            f'aria-controls="panel-{esc(tab_id)}" '
+            f'data-standards-tab="{esc(tab_id)}" '
+            f'data-standards-hash="{esc(tab["hash"])}" '
+            f'tabindex="{tabindex}">'
+            f'<span class="tab-kicker">{esc(tab["label"])}</span>'
+            f'<span class="tab-title">{esc(tab["title"])}</span>'
+            "</button>"
+        )
+
+        body = "\n".join(
+            render_block(nested, card_dir, site, root)
+            for nested in tab["blocks"]
+        )
+        hidden = "" if selected else " hidden"
+        panels.append(
+            f'<section class="standards-panel standards-panel--{esc(tab_id)}" '
+            f'id="panel-{esc(tab_id)}" role="tabpanel" '
+            f'aria-labelledby="tab-{esc(tab_id)}"{hidden}>\n{body}\n</section>'
+        )
+
+    key = block.get("key", "tabs")
+    return (
+        '<div class="standards-switch">'
+        f"{label_html}"
+        '<div class="standards-tabs" role="tablist" '
+        'aria-label="Committees" '
+        f'data-standards-key="{esc(key)}">'
+        f'{"".join(buttons)}</div></div>\n' + "\n".join(panels)
+    )
+
+
 def render_block(block: dict, card_dir: Path, site: dict, root: str) -> str:
     block_type = block.get("type")
     if block_type == "prose":
@@ -987,6 +1061,8 @@ def render_block(block: dict, card_dir: Path, site: dict, root: str) -> str:
         return render_contact(site, root)
     if block_type == "book":
         return render_book(block, root)
+    if block_type == "tabs":
+        return render_tabs(block, card_dir, site, root)
     if block_type in RENDERERS:
         return render_dataset(
             block_type,
@@ -1022,6 +1098,7 @@ def build() -> None:
         "board_card": read_template("partials/board-card.html"),
         "perch": read_template("partials/perch.html"),
         "lanyard": read_template("partials/lanyard.html"),
+        "standards_mark": read_template("partials/standards-mark.html"),
     }
 
     def write_page(
@@ -1164,6 +1241,26 @@ def build() -> None:
                 "holding" if card.get("holding") else card["slug"], root
             ),
         )
+
+    # The C++ page became the Standards page; keep the old URL working.
+    redirect = DIST / "cpp-standards"
+    redirect.mkdir(parents=True, exist_ok=True)
+    (redirect / "index.html").write_text(
+        "<!doctype html>\n"
+        '<html lang="en">\n'
+        "<head>\n"
+        '<meta charset="utf-8">\n'
+        '<meta http-equiv="refresh" content="0; url=../standards/index.html">\n'
+        '<link rel="canonical" href="../standards/index.html">\n'
+        "<title>Standards — Ran Regev</title>\n"
+        "</head>\n"
+        "<body>\n"
+        '<p>This page moved to '
+        '<a href="../standards/index.html">Standards</a>.</p>\n'
+        "</body>\n"
+        "</html>\n",
+        encoding="utf-8",
+    )
 
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
     index_path = (DIST / "index.html").resolve()

@@ -7,11 +7,11 @@
 | `assets/icons/spotify.svg` | podcast episode cards | Spotify platform logo |
 | `assets/icons/applepodcasts.svg` | podcast episode cards | Apple Podcasts platform logo |
 | `assets/icons/pocketcasts.svg` | podcast episode cards | Pocket Casts platform logo |
-| `assets/icons/lanyard.svg` | hub software notes, Public GitHub, C++ & Standards and Talks headers | narrow C05 lanyard + clip, no string |
+| `assets/icons/lanyard.svg` | hub software notes, Public GitHub, Standards and Talks headers | narrow C05 lanyard + clip, no string |
 | `assets/icons/conference-badge.svg` | Talks page header | full speaker badge: lanyard, clip, name tag, QR and name lines |
 | `assets/icons/conference-badge-mark.svg` | hub Talks card and talk-card rail | name-tag crop of the conference badge |
-| `assets/icons/cpp-logo.svg` | C++ & Standards header and paper rail, hub C++ & Standards card | official C++ hexagon logo, used unaltered; created by Jeremy Kratz, licensed by The Standard C++ Foundation; source `github.com/isocpp/logos` |
-| `assets/icons/paper.svg` | C++ & Standards paper cards | document link icon beside the C++ logo |
+| `assets/icons/cpp-logo.svg` | Standards WG21 paper rail | official C++ hexagon logo, used unaltered; created by Jeremy Kratz, licensed by The Standard C++ Foundation; source `github.com/isocpp/logos` |
+| `assets/icons/paper.svg` | Standards WG21 paper cards | document link icon beside the C++ logo |
 | `assets/icons/external.svg` | Talks fallback cards | external-link icon for a talk with no video or slides |
 | `assets/icons/youtube.svg` | Talks video cards | YouTube play mark for the watch link |
 | `assets/icons/github.svg` | Public GitHub header and hub card, repository-card rail | GitHub mark; the page/hub artifact and the repository link |
@@ -28,6 +28,10 @@
 | `assets/podcast/promo_shay_agmon_ringing.mp4` | podcast | 1080×1920, 65 s |
 | `assets/rescues/ardea_alba/ardea_alba.mp4` | rescues | 576×1024, 24 s |
 | `assets/rescues/ardea_alba/ardea_alba_frame_{1..6}.jpeg` | rescues, videos.json | extracted frames; 1–5 in the stack, 6 the poster |
+| `assets/rescues/ardea_alba_2/ardea_alba_2.mp4` | rescues | 576×1024, 13 s |
+| `assets/rescues/ardea_alba_2/ardea_alba_2_frame_{1..4}.jpeg` | rescues, videos.json | extracted frames; all four in the stack |
+| `assets/rescues/ardea_alba_2/ardea_alba_2.jpeg` | rescues, videos.json | portrait of the rescue; the video poster |
+| `assets/rescues/ardea_alba_2/ardea_alba_2_golfcart.jpeg` | rescues, videos.json | Great Egret in the golf cart; first still in the stack |
 | `assets/rescues/ciconia_ciconia/ciconia_ciconia.mp4` | rescues | 478×850, 27 s |
 | `assets/rescues/ciconia_ciconia/ciconia_ciconia_frame_{1..6}.jpeg` | rescues, videos.json | extracted frames; 1–5 in the stack, 6 the poster |
 | `assets/rescues/microcarbo_pygmeus/microcarbo_pygmeus.mp4` | rescues | 576×1024, 28 s |

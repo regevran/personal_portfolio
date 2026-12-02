@@ -17,6 +17,7 @@
 [x] Style the About page in the board's visual language — same title-and-photo holding page as Learning Aid
 [x] Style the Contact page in the board's visual language — same title-and-photo holding page as Learning Aid
 [x] Build the contact notebook / power-line interaction — two clipped notes under a static wire with a robin; notes straighten on hover/focus; fitted to one screen — [details](.ai/design-brief.md#contact-page)
+[x] Standards — one page with WG21 and TC 331 tabs, combined badge, old C++ URL redirect — [details](.ai/design-brief.md#standards-page)
 [x] Choose host and domain, then add a deploy step around `cmake --install` — GitHub Pages + R2 content media, [details](.ai/decisions.md)
 [ ] Move "Learning Aid" to software - after all, this is a software development effort more than birding
 [x] Keep page.md and unify it with the single page card (Rescues format); summary alone is not enough — Ringing was the only page that split header, prose and cards
@@ -34,6 +35,7 @@
 [ ] Add the gallery as a card — [details](.ai/decisions.md#deferred-items)
 [ ] Decide the learning-aid hosting strategy — [details](.ai/asset-inventory.md#missing-or-pending)
 [x] Replace all Lorem Ipsum with real content — removed the unused `intro` field from `site.json`
+[ ] Standards — refine the TC 331 copy and confirm the four working-group titles
 [ ] Add more content to each GitHub repository
 [ ] Add more content to Rescues cards
 [ ] Birding (phase 2, if ever) — add photos and field stories — [details](.ai/asset-inventory.md#missing-or-pending)

@@ -197,7 +197,7 @@ assets/            images, videos, documents, CSS and JS
   css/theme.css    palette, type, topbar and footer
   css/board.css    the hub board
   css/site.css     shared card pages
-  css/pages/       optional per-page styles (podcast.css, engineering.css, cpp-standards.css, talks.css, ringing.css, rescues.css)
+  css/pages/       optional per-page styles (podcast.css, engineering.css, standards.css, talks.css, ringing.css, rescues.css)
   icons/           platform, GitHub, C++, badge, nature, document and video marks; lanyard
   fonts/           Patrick Hand (OFL)
 tests/             all content, output and media-policy validation
@@ -228,9 +228,9 @@ dist/              generated output (ignored by git)
   links it after `site.css` on that page only. Podcast uses
   `assets/css/pages/podcast.css` for its dirty background and floating chapter
   cards; Public GitHub uses `assets/css/pages/engineering.css` for its
-  GitHub-logo header and pull-out repository cards; C++ & Standards uses
-  `assets/css/pages/cpp-standards.css` for its C++ logo header and paper
-  cards; Talks uses `assets/css/pages/talks.css` for its conference-badge
+  GitHub-logo header and pull-out repository cards; Standards uses
+  `assets/css/pages/standards.css` for its two committee tabs, combined badge
+  and WG21 paper cards; Talks uses `assets/css/pages/talks.css` for its conference-badge
   header, embedded-video talk boxes and click-to-play thumbnails; Ringing uses
   `assets/css/pages/ringing.css` for its robin-perch header, silver ring mark
   and fanned species decks; Rescues uses `assets/css/pages/rescues.css` for
@@ -318,6 +318,7 @@ in `card.json`; no code changes are needed. A block selects records with
 | Block | Renders |
 |---|---|
 | `{"type": "prose", "src": "page.md"}` | one Markdown fragment |
+| `{"type": "tabs", "tabs": [...]}` | committee tabs; each tab holds nested blocks |
 | `{"type": "papers", "select": {"collection": "cpp-standards"}}` | WG21 papers |
 | `{"type": "talks", "select": {"collection": "talks"}}` | talks |
 | `{"type": "episodes", "select": {"collection": "podcast"}}` | podcast episodes |
@@ -379,8 +380,8 @@ The site is intentionally a structural skeleton:
 - Cards are colour-coded by family (`software`, `nature`, `neutral`).
 - Software cards on the hub are portrait notes hanging from narrow lanyards,
   with a per-page artifact mark and the text grouped at the top, with space
-  below. Public GitHub uses the GitHub logo; C++ & Standards uses the official
-  C++ logo; Talks uses the conference badge. The repository rail keeps the
+  below. Public GitHub uses the GitHub logo; Standards uses the combined
+  robin/badge mark; Talks uses the conference badge. The repository rail keeps the
   small CMake build tag above the GitHub link. Nature cards remain landscape
   notes with their robin/perch treatment and carry a mark beside the text:
   bird ring (Ringing), podcast logo (Podcast), released bird (Rescues), open

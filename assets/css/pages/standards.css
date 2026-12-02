@@ -1,0 +1,478 @@
+/* Standards — C++ and biodiversity in one notebook.
+   Same dirty field and cream notes as Public GitHub, with the official C++
+   logo instead of the GitHub logo. */
+
+body[data-page="standards"] {
+  background: var(--sand) url("../../general/dirty-background.jpg") center /
+    cover no-repeat;
+}
+
+@media (min-width: 900px) {
+  body[data-page="standards"] {
+    background-attachment: fixed;
+  }
+}
+
+/* The sheet edge is half software blue, half nature olive: the two
+   committees on one page. */
+.card-page--standards::before {
+  background: linear-gradient(
+    90deg,
+    var(--software) 0 50%,
+    var(--nature-dark) 50% 100%
+  );
+}
+
+/* Header inside the standard sheet. The combined badge is the page artifact;
+   the old portrait note and lanyard are gone. */
+
+.card-page--standards .card-page-header {
+  --artifact: clamp(5rem, 8vw, 7.6rem);
+  position: relative;
+  padding-right: calc(var(--artifact) + 1.6rem);
+}
+
+.card-page--standards .standards-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: var(--artifact);
+  aspect-ratio: 120 / 150;
+}
+
+.card-page--standards .standards-badge-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.card-page--standards .standards-badge-robin {
+  position: absolute;
+  top: -12%;
+  left: 50%;
+  width: 46%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 5px rgba(47, 39, 20, 0.16));
+  transform: translateX(-50%);
+}
+
+.card-page--standards .eyebrow {
+  color: var(--software);
+}
+
+/* Committee tabs ---------------------------------------------------------- */
+
+.standards-switch {
+  margin: 0 0 clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.standards-switch-label {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.standards-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: rgba(239, 223, 192, 0.5);
+}
+
+.standards-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  align-items: flex-start;
+  padding: 0.9rem 1.1rem 0.8rem;
+  border: 0;
+  border-top: 0.22rem solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  transition: color 160ms ease, background-color 160ms ease,
+    box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.standards-tab[data-standards-tab="wg21"] {
+  border-top-color: rgba(62, 107, 137, 0.28);
+}
+
+.standards-tab[data-standards-tab="tc331"] {
+  border-top-color: rgba(95, 98, 50, 0.3);
+}
+
+.standards-tab:hover {
+  background: rgba(255, 249, 236, 0.55);
+  color: var(--ink);
+}
+
+.standards-tab:focus-visible {
+  outline: 2px dashed var(--ochre);
+  outline-offset: 2px;
+}
+
+.standards-tab[aria-selected="true"] {
+  background: var(--cream);
+  box-shadow: 0 3px 10px rgba(47, 39, 20, 0.12);
+  color: var(--ink);
+}
+
+.standards-tab[data-standards-tab="wg21"][aria-selected="true"] {
+  border-top-color: var(--software);
+}
+
+.standards-tab[data-standards-tab="tc331"][aria-selected="true"] {
+  border-top-color: var(--nature-dark);
+}
+
+.tab-kicker {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.standards-tab[aria-selected="true"][data-standards-tab="wg21"] .tab-kicker {
+  color: var(--software);
+}
+
+.standards-tab[aria-selected="true"][data-standards-tab="tc331"] .tab-kicker {
+  color: var(--nature-dark);
+}
+
+.tab-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.standards-panel[hidden] {
+  display: none;
+}
+
+.standards-panel {
+  animation: standards-panel-in 180ms ease;
+}
+
+@keyframes standards-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.standards-panel--wg21 .note-intro-figure {
+  color: var(--software);
+}
+
+.standards-panel--tc331 .note-intro-figure {
+  color: var(--nature-dark);
+}
+
+.standards-link {
+  margin: 1.5rem 0 0;
+}
+
+.standards-link p {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Intro prose ------------------------------------------------------------- */
+
+.card-page--standards .prose a {
+  color: var(--software);
+}
+
+.card-page--standards .prose a:hover,
+.card-page--standards .prose a:focus-visible {
+  color: var(--ink);
+}
+
+/* Paper cards ------------------------------------------------------------- */
+
+.card-page--standards .item-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: clamp(2.2rem, 4vw, 3rem) auto 0;
+  padding: 0;
+  border: none;
+  list-style: none;
+  gap: 1.1rem;
+}
+
+.card-page--standards .item-list .item {
+  position: relative;
+  display: grid;
+  grid-template-areas: none;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.25rem;
+  min-height: 7rem;
+  padding: 0.9rem 6.4rem 1rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-top: 0.35rem solid var(--software);
+  border-radius: 4px 10px 6px 8px;
+  background: var(--cream);
+  box-shadow: 0 12px 26px rgba(47, 39, 20, 0.16);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card-page--standards .item-list .item:hover,
+.card-page--standards .item-list .item:focus-within {
+  z-index: 1;
+  box-shadow: 0 22px 40px rgba(47, 39, 20, 0.24),
+    0 0 0 0.22rem rgba(62, 107, 137, 0.35);
+  transform: translateY(-6px) scale(1.02);
+}
+
+.card-page--standards .item-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 1rem;
+}
+
+.card-page--standards .item-title {
+  grid-area: auto;
+  grid-column: 1;
+  font-family: var(--serif);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.card-page--standards .item-title a {
+  border-bottom: 1px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.card-page--standards .item-title a:hover,
+.card-page--standards .item-title a:focus-visible {
+  border-bottom-color: var(--software);
+  color: var(--software);
+}
+
+.card-page--standards .item-meta {
+  grid-area: auto;
+  grid-column: 2;
+  margin: 0;
+  color: var(--software);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.card-page--standards .item-submeta {
+  grid-area: auto;
+  grid-column: 1;
+  margin-top: -0.1rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.card-page--standards .item-desc {
+  grid-area: auto;
+  grid-column: 1;
+  max-width: 72ch;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.card-page--standards .item-desc p {
+  margin: 0.25rem 0 0;
+}
+
+.card-page--standards .item-desc a {
+  color: var(--software);
+  text-decoration: underline;
+  text-decoration-color: rgba(62, 107, 137, 0.35);
+  text-underline-offset: 0.14em;
+}
+
+.card-page--standards .item-desc a:hover,
+.card-page--standards .item-desc a:focus-visible {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.card-page--standards .item-desc strong {
+  color: var(--ink);
+}
+
+.card-page--standards .item-desc code {
+  padding: 0.06em 0.28em;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: rgba(239, 223, 192, 0.55);
+  font-size: 0.86em;
+}
+
+.card-page--standards .paper-rail {
+  position: absolute;
+  top: 0.6rem;
+  right: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  width: 5rem;
+}
+
+.card-page--standards .paper-mark {
+  display: block;
+  width: 2.4rem;
+  height: 2.7rem;
+  background: url("../../icons/cpp-logo.svg") center / contain no-repeat;
+}
+
+.card-page--standards .paper-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--cream);
+  transition: transform 160ms ease, box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.card-page--standards .paper-link img {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+
+.card-page--standards .paper-link:hover,
+.card-page--standards .paper-link:focus-visible {
+  border-color: var(--software);
+  box-shadow: 0 4px 10px rgba(47, 39, 20, 0.18),
+    0 0 0 0.18rem rgba(62, 107, 137, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Pager ------------------------------------------------------------------- */
+
+.card-page--standards .pager a:hover,
+.card-page--standards .pager a:focus-visible {
+  border-bottom-color: var(--software);
+  color: var(--software);
+}
+
+/* Small screens ----------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .card-page--standards .card-page-header {
+    --artifact: 4.4rem;
+    padding-right: 5.4rem;
+  }
+
+  .standards-switch {
+    margin-bottom: 1.2rem;
+  }
+
+  .standards-tab {
+    padding: 0.75rem 0.8rem 0.65rem;
+  }
+
+  .tab-title {
+    font-size: 1.15rem;
+  }
+
+  .card-page--standards .item-list .item {
+    min-height: 6.4rem;
+    padding: 0.85rem 5.2rem 0.95rem 1rem;
+  }
+
+  .card-page--standards .item-head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
+  }
+
+  .card-page--standards .item-title,
+  .card-page--standards .item-meta,
+  .card-page--standards .item-submeta,
+  .card-page--standards .item-desc {
+    grid-column: 1;
+  }
+
+  .card-page--standards .item-meta {
+    text-align: left;
+    white-space: normal;
+  }
+
+  .card-page--standards .paper-rail {
+    top: 0.5rem;
+    right: 0.8rem;
+    width: 4rem;
+  }
+
+  .card-page--standards .paper-mark {
+    width: 2rem;
+    height: 2.25rem;
+  }
+
+  .card-page--standards .paper-link {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+
+  .card-page--standards .paper-link img {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .standards-tab {
+    transition: none;
+  }
+
+  .standards-panel {
+    animation: none;
+  }
+
+  .card-page--standards .item-list .item,
+  .card-page--standards .paper-link {
+    transition: none;
+  }
+
+  .card-page--standards .item-list .item:hover,
+  .card-page--standards .item-list .item:focus-within,
+  .card-page--standards .paper-link:hover,
+  .card-page--standards .paper-link:focus-visible {
+    transform: none;
+  }
+}
