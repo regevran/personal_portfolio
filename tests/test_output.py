@@ -429,7 +429,18 @@ class OutputValidationTest(unittest.TestCase):
         self.assertIn("The learning aid is a small application", learn)
         self.assertIn("I built it from start to finish", learn)
         self.assertIn("the pedagogy behind it", learn)
+        self.assertIn("The prompts are the Hebrew names", learn)
+        self.assertIn("English as an aid", learn)
         self.assertIn("at a pace that fits you", learn)
+        self.assertIn("How it works", learn)
+        self.assertIn("read the name and its parts", learn)
+        self.assertIn("match the parts to their meanings", learn)
+        self.assertIn("recognize the name among its relatives", learn)
+        self.assertIn("first with hints, then without", learn)
+        self.assertIn("There is no timer", learn)
+        self.assertIn("your progress is saved", learn)
+        self.assertIn("make a session from a search", learn)
+        self.assertIn("The app is built for a desktop browser", learn)
         self.assertIn('class="guest-pass"', learn)
         self.assertIn("Guest pass", learn)
         self.assertIn("Username: <code>guest</code>", learn)
@@ -460,6 +471,7 @@ class OutputValidationTest(unittest.TestCase):
         self.assertIn(".card-page--learn .learn-mark", learn_css)
         self.assertIn(".guest-pass", learn_css)
         self.assertIn(".app-button", learn_css)
+        self.assertIn(".app-note", learn_css)
         self.assertIn("prefers-reduced-motion", learn_css)
 
     def test_collaborations_page(self):
@@ -511,9 +523,17 @@ class OutputValidationTest(unittest.TestCase):
         )
         self.assertIn("prefers-reduced-motion", collaborations_css)
 
+        board_css = (DIST / "assets" / "css" / "board.css").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(".board #collaborate", board_css)
+        self.assertIn("width: 36cqh", board_css)
+
         hub = (DIST / "index.html").read_text(encoding="utf-8")
         self.assertEqual(hub.count('class="board-item'), 9)
         self.assertEqual(hub.count("board-item--neutral"), 1)
+        self.assertIn('id="collaborate"', hub)
+        self.assertIn("--x: 39.9%", hub)
         self.assertIn('href="collaborations/index.html"', hub)
         self.assertNotIn('href="about/index.html"', hub)
 

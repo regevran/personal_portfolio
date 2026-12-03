@@ -107,7 +107,8 @@ grid**: **nature is scattered on the left** (Ringing, Rescues, Podcast,
 Birds of Israel Index, Learning Aid) in a zigzag, **software is on the right**
 (Public GitHub, Standards, Talks) with varied x positions rather
 than one column, and the single neutral card (Collaborations) stays flat,
-centred at the bottom under the portrait. Hanging cards rotate up to roughly ±6° and
+centred at the bottom under the portrait and deliberately the largest card on
+the board. Hanging cards rotate up to roughly ±6° and
 pivot from their grommet; the rest of the board does not move. The whole
 yin-yang group is shifted 120 px right so nature gets more of the wall and
 software gets less. The tagline is a compact note in the kicker's mono
@@ -544,11 +545,17 @@ standard cream sheet on the dirty ink field, with the bird-name mark
 
 The copy is short and first person. It says what the application is, that Ran
 built it from start to finish — the program and the pedagogy — and that the
-names arrive gradually, at a pace that fits the learner. A guest-pass ticket
-carries the shared `guest` / `guest` credentials and the warning that progress
-on that account is visible to anyone else using it. The primary action is an
+prompts are the Hebrew names with English as an aid, while the answer is the
+Latin. A “How it works” section describes the chain: read the name and its
+parts, match the parts to their meanings, recognize the name among its
+relatives, then type it first with hints and then without. It also says there
+is no timer, that progress is saved, and that a session can be made from a
+search (a family, an order, a genus, or a word). A guest-pass ticket carries
+the shared `guest` / `guest` credentials and the warning that progress on that
+account is visible to anyone else using it. The primary action is an
 “Open the learning aid” button linking to
-<https://regevran.github.io/birds/> in a new tab. A closing section offers an
+<https://regevran.github.io/birds/> in a new tab; a small muted note beneath
+says the app is built for a desktop browser. A closing section offers an
 account of one’s own and links to Contact.
 
 The ticket is a small perforated pass: dashed ochre border, a punched hole on

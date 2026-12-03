@@ -104,6 +104,12 @@ body[data-page="learn"] {
   margin: 0;
 }
 
+.app-note {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .app-cta .app-button {
   display: inline-block;
   padding: 0.55rem 1rem 0.5rem;
