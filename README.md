@@ -144,17 +144,17 @@ serves the files verbatim.
 
 - `direction-a.html` — the 16:9 yin-yang poster. One dirty composite background
   (`assets/general/board-background.jpg`) carries a sharp Ran + owl
-  cutout with the owl's eye on the yin-yang eye. Eleven title-only cards
-  surround it: nature scattered on the left, software on the right, and About
-  and Contact as two flat, bottom-aligned cards. Hanging cards use varied
+  cutout with the owl's eye on the yin-yang eye. Nine title-only cards
+  surround it: nature scattered on the left, software on the right, and
+  Collaborations as a single flat, bottom-centred card. Hanging cards use varied
   rotations; the robins are rotated and mirrored and sit on their perches. The yin-yang group sits right of centre to give
   nature more room. Compact C05 lanyards sit above the software cards; compact
   N03 robin perches above the nature cards. The robins use the transparent PNG
   at `assets/general/closing_on_birds_robin.png` (56 × 72 px, `object-fit:
   contain`, bottom-aligned). The board fits the viewport
   when it can and pans horizontally when it cannot; there is no vertical page
-  scroll. A fixed title bar carries the name, email, phone, and the
-  About / Work / Nature / Contact navigation.
+  scroll. A fixed title bar carries the name, email, phone, and a single
+  Contact link to the Contact page.
 - `hooks.html` — ten anchor studies: five nature anchors (rope & nail, twig
   hook, robin perch, vine loop, wooden peg) and five computer anchors (cable
   loop, binder ring, pegboard hook, monitor arm, lanyard). N03 and C05 are
@@ -197,7 +197,7 @@ assets/            images, videos, documents, CSS and JS
   css/theme.css    palette, type, topbar and footer
   css/board.css    the hub board
   css/site.css     shared card pages
-  css/pages/       optional per-page styles (podcast.css, engineering.css, standards.css, talks.css, ringing.css, rescues.css)
+  css/pages/       optional per-page styles (podcast.css, engineering.css, standards.css, talks.css, ringing.css, rescues.css, contact.css, collaborations.css)
   icons/           platform, GitHub, C++, badge, nature, document and video marks; lanyard
   fonts/           Patrick Hand (OFL)
 tests/             all content, output and media-policy validation
@@ -235,13 +235,17 @@ dist/              generated output (ignored by git)
   `assets/css/pages/ringing.css` for its robin-perch header, silver ring mark
   and fanned species decks; Rescues uses `assets/css/pages/rescues.css` for
   the full-width stills | text | video rescue rows and vertical stills stack.
-  Contact uses `assets/css/pages/contact.css` for its clipped notebook notes,
-  static power line and robin. Cards with `holding: true` link the shared
-  `assets/css/pages/holding.css` instead; Learning Aid and About use it for
-  their title-and-photo holding pages.
-- **Pager:** card pages link to the adjacent cards in `order`. The sequence is
-  circular: the first card's Previous points to the last card, and the last
-  card's Next points back to the first.
+  Collaborations uses `assets/css/pages/collaborations.css` for its invitation
+  page; its notebook contact block and the Contact page share the component
+  styles in `site.css`, while `contact.css` keeps the Contact page's one-screen
+  layout. Learning Aid uses `assets/css/pages/learn.css` for its header mark,
+  guest-pass ticket and app button. Cards with `holding: true` link the shared
+  `assets/css/pages/holding.css` instead; no card currently uses it.
+- **Pager:** the hub cards link to the adjacent cards in `order`. The sequence
+  is circular: Public GitHub's Previous points to Collaborations, and
+  Collaborations' Next points back to Public GitHub. A `hub: false` page sits
+  outside the loop and gets one back link to the nearest preceding hub card
+  (Contact → Collaborations).
 - **Repository cards:** a full description is clamped to a preview with a
   `More…` toggle at the bottom of the card. Opening one expands it to its full
   height, changes the label to `Less…`, and closes any other open repository
@@ -309,7 +313,7 @@ dist/              generated output (ignored by git)
   YouTube thumbnail and icon links; slides live in the same box as the
   recording, and `url` is the fallback origin link.
 - **Identity and contact:** `content/data/site.json`; it also holds the footer
-  sentence under `footer`.
+  sentence under `footer` and the postal address under `address`.
 
 Blocks render **in array order**. To move a section, reorder the `blocks` array
 in `card.json`; no code changes are needed. A block selects records with

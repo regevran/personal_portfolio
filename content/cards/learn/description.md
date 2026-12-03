@@ -1,1 +1,1 @@
-A companion trainer for learning the birds of Israel, in development.
+A small application by Ran Regev for learning the Latin names of the birds of Israel.

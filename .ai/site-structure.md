@@ -36,13 +36,13 @@ personal_portfolio/
 │   ├── css/theme.css         palette, type, topbar and footer
 │   ├── css/board.css         hub board
 │   ├── css/site.css          shared card pages
-│   ├── css/pages/            optional per-page styles (podcast, engineering, standards, talks, ringing, rescues, book)
-│   ├── js/board.js           horizontal pan and nav shortcuts
-│   ├── js/site.js            contact form, repo accordions, talk videos, species decks, rescue stacks
+│   ├── css/pages/            optional per-page styles (podcast, engineering, standards, talks, ringing, rescues, book, learn, contact, collaborations)
+│   ├── js/board.js           horizontal pan
+│   ├── js/site.js            contact form, committee tabs, repo accordions, talk videos, species decks, rescue stacks
 │   ├── js/pages/book.js      pdflip controls, Go to page, and counter
 │   ├── vendor/pdflip/        BSD page-turn engine and pdf.js (pruned)
 │   ├── fonts/                Patrick Hand (OFL)
-│   ├── general/              board background, robin PNG, holding-page weaver photo, reference assets
+│   ├── general/              board background, robin PNG, weaver photo (retained, unreferenced), reference assets
 │   ├── documents/            CV and book PDF (R2-hosted; local backup)
 │   └── ringing/ rescues/ podcast/ documents/ ...
 ├── tests/                    all validation and date warnings
@@ -74,28 +74,35 @@ personal_portfolio/
 | 5 | rescues | Rescues | nature | ready |
 | 6 | podcast | Podcast | nature | ready |
 | 7 | book | Birds of Israel Index | nature | ready |
-| 8 | learn | Learning Aid | nature | under-construction |
-| 9 | about | About | neutral | placeholder |
-| 10 | contact | Contact | neutral | ready |
+| 8 | learn | Learning Aid | nature | ready |
+| 9 | collaborations | Collaborations | neutral | ready |
+| 10 | contact | Contact | neutral | ready (`hub: false`) |
 
 Ringing and Birding were one card. Ringing owns the existing ringing
 photographs (`"collections": ["ringing"]`). Birding was removed from the hub on
 2026-11-17 and is deferred to phase 2, if it returns at all.
 
-Learning Aid and About currently use the shared title-and-photo holding layout
-(`"holding": true`). Their real pages will replace it when the content is
-ready.
+Learning Aid is a full page now (`assets/css/pages/learn.css`); it no longer
+uses the shared holding layout, though that layout remains available for a
+future page. About became the Collaborations page on 2026-12-03.
+Contact is still built as a card page but carries `"hub": false`, so it is
+reachable from the topbar and the bottom of Collaborations, not from the
+board. The board therefore has nine cards.
 
 Adding a card: create `content/cards/<slug>/card.json` with the metadata,
 `board` placement and `blocks`, plus the prose files the prose blocks
 reference. The directory name is the slug; the tests and hub pick it up
 automatically. No renderer change is needed for a new card. The Previous/Next
-pager is circular: each card links to the adjacent cards in `order`, and the
-first and last wrap around.
+pager is circular over the **hub** cards only: each links to the adjacent
+cards in `order`, and the first and last wrap around. A `hub: false` page sits
+outside that loop and gets a single link back to the nearest preceding hub
+card (Contact → Collaborations).
 
 ## Data model
 
-- `site.json`: `name`, `tagline`, `email`, `phone`, `github`, `footer`.
+- `site.json`: `name`, `tagline`, `email`, `phone`, `address`, `github`,
+  `footer`. `address` is an optional list of lines for the postal address in
+  the contact notebook; it renders under the phone number (“Postal address”).
   `footer` is the sentence rendered after the copyright line on every page.
 - `cards/<slug>/card.json`: `{title, kicker, family, order, status, audio,
   board, blocks}`. `status` is one of `ready`, `under-construction`,
@@ -103,8 +110,11 @@ first and last wrap around.
   `neutral` and drives the card colours and anchors. `audio` is `null` or a
   path under `assets/`; optional `logo` and `logo_alt` add a page logo. Optional
   `holding: true` links the shared `assets/css/pages/holding.css` instead of a
-  per-slug stylesheet; Learning Aid and About use it. The slug is the
-  directory name. `board` holds the hub placement (see below).
+  per-slug stylesheet; no card currently uses it. Optional `hub: false`
+  keeps the page out of the hub board and out of the circular pager; it still
+  builds and gets one back link to the nearest preceding hub card. Contact
+  uses it. The slug is the directory name. `board` holds the hub placement
+  (see below); it is still validated for `hub: false` cards.
   `summary.md` supplies the visible lede; `description.md` supplies the meta
   description. Both are required and non-empty, with no JSON fallback.
 - Every dataset record has a stable `id` and a `collections` list. A collection
@@ -155,8 +165,8 @@ Every card carries its hub placement in `board`:
 - `tilt` — card rotation in degrees; positive is clockwise.
 - `anchor` — `perch` for nature, `lanyard` for software, `none` for neutral.
   Validation enforces the family match.
-- `id` — optional DOM id for the top-nav targets (`work`, `nature`, `about`,
-  `contact`).
+- `id` — optional DOM id for deep links. The topbar no longer uses these; the
+  old zone targets (`work`, `nature`) remain on the board cards.
 - `robin` — only for `perch`: `{tilt, flip}`. `tilt` is degrees; `flip`
   mirrors the image horizontally.
 
@@ -260,8 +270,9 @@ of CTest.
 3. Read `site.json` and every `content/cards/*/card.json`, sorted by `order`.
 4. Build the hub board: each card's `board` metadata produces its position,
    tilt, perch/lanyard rig and robin transform via the `board-card`, `perch`
-   and `lanyard` partials. Cards are grouped nature → software → neutral and
-   sorted top-down for DOM/tab order; each card links to its page.
+   and `lanyard` partials. Cards with `hub: false` are skipped. The rest are
+   grouped nature → software → neutral and sorted top-down for DOM/tab order;
+   each card links to its page.
 5. Render each card's blocks in order: prose via pandoc, contact from site
    data, datasets selected by collection or id and sorted latest-first.
 6. Compose `dist/<slug>/index.html` from `card.html` + `base.html`, including

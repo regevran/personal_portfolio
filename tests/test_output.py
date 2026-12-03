@@ -60,7 +60,12 @@ class OutputValidationTest(unittest.TestCase):
             self.assertIn('class="site-footer"', page)
             self.assertIn(expected, page)
 
-        self.assertIn('href="../index.html#nature"', card)
+        self.assertIn('href="contact/index.html"', hub)
+        self.assertIn('href="../contact/index.html"', card)
+        self.assertNotIn('href="../index.html#nature"', card)
+        self.assertNotIn(">About</a>", hub)
+        self.assertNotIn(">Work</a>", hub)
+        self.assertNotIn(">Nature</a>", hub)
 
     def test_card_summary_and_description_markdown(self):
         ringing = (DIST / "ringing" / "index.html").read_text(encoding="utf-8")
@@ -405,92 +410,108 @@ class OutputValidationTest(unittest.TestCase):
             )
         self.assertTrue((DIST / "assets" / "icons" / "download.svg").is_file())
 
-    def test_learning_aid_is_a_title_and_a_photo(self):
+    def test_learning_aid_page(self):
         learn = (DIST / "learn" / "index.html").read_text(encoding="utf-8")
 
         self.assertIn("<title>Learning Aid — Ran Regev</title>", learn)
         self.assertIn(
-            '<meta name="description" content="A companion trainer for learning '
-            'the birds of Israel, in development.">',
+            '<meta name="description" content="A small application by Ran Regev '
+            'for learning the Latin names of the birds of Israel.">',
             learn,
         )
-        self.assertIn("assets/css/pages/holding.css", learn)
+        self.assertIn("assets/css/pages/learn.css", learn)
         self.assertIn("card-page--learn", learn)
-        self.assertIn('class="learn-plate"', learn)
-        self.assertIn('class="construction-stamp"', learn)
-        self.assertIn("Under Construction", learn)
-        self.assertIn("assets/general/learning-aid-weaver.jpg", learn)
-        self.assertIn('width="1920" height="1280"', learn)
+        self.assertIn('class="learn-mark"', learn)
+        self.assertIn("assets/icons/learning-aid.svg", learn)
         self.assertIn(
-            "A male black-headed weaver hangs upside down beneath a half-built "
-            "grass nest.",
-            learn,
+            "A small application for learning the Latin names", learn
         )
-        self.assertIn('class="visually-hidden"', learn)
-        self.assertIn("CC BY-SA 4.0", learn)
-        self.assertIn("creativecommons.org/licenses/by-sa/4.0", learn)
+        self.assertIn("The learning aid is a small application", learn)
+        self.assertIn("I built it from start to finish", learn)
+        self.assertIn("the pedagogy behind it", learn)
+        self.assertIn("at a pace that fits you", learn)
+        self.assertIn('class="guest-pass"', learn)
+        self.assertIn("Guest pass", learn)
+        self.assertIn("Username: <code>guest</code>", learn)
+        self.assertIn("Password: <code>guest</code>", learn)
+        self.assertIn("The guest account is shared", learn)
+        self.assertIn("visible to anyone else using it", learn)
+        self.assertIn('class="app-button app-button--pending"', learn)
+        self.assertIn("Open the learning aid", learn)
+        self.assertIn("The link is coming shortly", learn)
+        self.assertIn("A user of your own", learn)
+        self.assertIn('href="../contact/index.html"', learn)
         self.assertIn('href="../book/index.html"', learn)
-        self.assertNotIn("construction-plate", learn)
-        self.assertNotIn("construction-strip", learn)
-        self.assertNotIn("One strand at a time", learn)
-        self.assertNotIn("The trainer is still being built", learn)
-        self.assertNotIn("The book is the list", learn)
+        self.assertNotIn("assets/css/pages/holding.css", learn)
+        self.assertNotIn('class="construction-stamp"', learn)
+        self.assertNotIn("Under Construction", learn)
+        self.assertNotIn("learning-aid-weaver.jpg", learn)
         self.assertNotIn("Lorem ipsum", learn)
         self.assertNotIn("placeholder", learn.lower())
 
         learn_css = (
-            DIST / "assets" / "css" / "pages" / "holding.css"
+            DIST / "assets" / "css" / "pages" / "learn.css"
         ).read_text(encoding="utf-8")
         self.assertIn("dirty-background.jpg", learn_css)
-        for hidden in (
-            ".card-page .back-link",
-            ".card-page .eyebrow",
-            ".card-page .lede",
-            ".card-page .badge",
-            ".card-page .learn-mark",
+        self.assertIn(".card-page--learn .learn-mark", learn_css)
+        self.assertIn(".guest-pass", learn_css)
+        self.assertIn(".app-button--pending", learn_css)
+        self.assertIn("prefers-reduced-motion", learn_css)
+
+    def test_collaborations_page(self):
+        collaborations = (DIST / "collaborations" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("<title>Collaborations — Ran Regev</title>", collaborations)
+        self.assertIn("nature technology, standards", collaborations)
+        self.assertIn("assets/css/pages/collaborations.css", collaborations)
+        self.assertIn("card-page--collaborations", collaborations)
+        self.assertIn("technology meets the living world", collaborations)
+        for heading in ("I am interested in", "I bring", "Background", "Contact"):
+            self.assertIn(heading, collaborations)
+        for area in (
+            "Measuring nature",
+            "A foot in the standard",
+            "Nature organizations",
+            "Agriculture and food-tech",
+            "Research and field data",
         ):
-            self.assertIn(hidden, learn_css)
-        self.assertIn("display: none", learn_css)
-        self.assertIn(".learn-plate", learn_css)
-        self.assertIn(".construction-stamp", learn_css)
-        self.assertIn("transform: rotate(-7deg)", learn_css)
-        self.assertIn("object-fit: cover", learn_css)
-        self.assertIn("height: 100%", learn_css)
-        self.assertIn("min-height: 0", learn_css)
-        self.assertTrue(
-            (DIST / "assets" / "general" / "learning-aid-weaver.jpg").is_file()
-        )
+            self.assertIn(area, collaborations)
+        self.assertIn("I leave the team more capable", collaborations)
+        self.assertIn("Download the full software CV (PDF)", collaborations)
+        self.assertIn("ran-regev-cv-2026.pdf", collaborations)
+        self.assertIn('class="cv-download"', collaborations)
+        self.assertIn('class="contact-panel"', collaborations)
+        self.assertIn('class="contact-wire"', collaborations)
+        self.assertIn('class="note-address"', collaborations)
+        self.assertIn("Kibbutz Beit-Alfa", collaborations)
+        self.assertIn("1080200", collaborations)
+        self.assertIn("<form", collaborations)
+        self.assertIn("data-clear-message", collaborations)
+        self.assertIn("mailto:", collaborations)
+        self.assertNotIn("assets/css/pages/holding.css", collaborations)
+        self.assertNotIn("Under Construction", collaborations)
+        self.assertNotIn("learning-aid-weaver.jpg", collaborations)
+        self.assertNotIn("Lorem ipsum", collaborations)
+        self.assertIn('href="../learn/index.html"', collaborations)
+        self.assertIn('href="../contact/index.html"', collaborations)
 
-    def test_about_is_a_holding_page(self):
-        about = (DIST / "about" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("<title>About — Ran Regev</title>", about)
-        self.assertIn(
-            '<meta name="description" content="About Ran Regev.">', about
-        )
-        self.assertIn("assets/css/pages/holding.css", about)
-        self.assertIn("card-page--about", about)
-        self.assertIn('class="learn-plate"', about)
-        self.assertIn('class="construction-stamp"', about)
-        self.assertIn("Under Construction", about)
-        self.assertIn("assets/general/learning-aid-weaver.jpg", about)
-        self.assertIn('class="visually-hidden"', about)
-        self.assertIn("CC BY-SA 4.0", about)
-        self.assertNotIn("contact-panel", about)
-        self.assertNotIn("Lorem ipsum", about)
-        self.assertNotIn("placeholder-note", about)
-        self.assertNotIn("construction-strip", about)
-        self.assertIn('href="../learn/index.html"', about)
-        self.assertIn('href="../contact/index.html"', about)
-
-        holding_css = (
-            DIST / "assets" / "css" / "pages" / "holding.css"
+        collaborations_css = (
+            DIST / "assets" / "css" / "pages" / "collaborations.css"
         ).read_text(encoding="utf-8")
-        for slug in ("learn", "about"):
-            self.assertIn(f'body[data-page="{slug}"]', holding_css)
-        self.assertNotIn('body[data-page="contact"]', holding_css)
-        self.assertIn(".card-page .back-link", holding_css)
-        self.assertIn(".learn-plate", holding_css)
-        self.assertIn(".construction-stamp", holding_css)
+        self.assertIn("dirty-background.jpg", collaborations_css)
+        self.assertIn(".card-page--collaborations .prose > h2", collaborations_css)
+        self.assertIn(".cv-download", collaborations_css)
+        self.assertIn(
+            ".card-page--collaborations .contact-panel", collaborations_css
+        )
+        self.assertIn("prefers-reduced-motion", collaborations_css)
+
+        hub = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(hub.count('class="board-item'), 9)
+        self.assertEqual(hub.count("board-item--neutral"), 1)
+        self.assertIn('href="collaborations/index.html"', hub)
+        self.assertNotIn('href="about/index.html"', hub)
 
     def test_contact_page_uses_the_notebook_and_wire(self):
         contact = (DIST / "contact" / "index.html").read_text(encoding="utf-8")
@@ -510,20 +531,28 @@ class OutputValidationTest(unittest.TestCase):
         self.assertIn('class="paper-note paper-note--form"', contact)
         self.assertIn('class="paper-clip"', contact)
         self.assertIn("<form", contact)
+        self.assertIn("Send via your mail app", contact)
+        self.assertNotIn("nothing is sent", contact)
         self.assertIn("data-clear-message", contact)
         self.assertIn(f'mailto:{site["email"]}', contact)
         self.assertIn(
             f'href="tel:{site["phone"].replace("-", "")}"', contact
         )
+        self.assertIn('class="note-address"', contact)
+        self.assertIn("Postal address", contact)
+        for line in site["address"]:
+            self.assertIn(
+                f'<span class="note-address-line">{line}</span>', contact
+            )
         self.assertNotIn("Under Construction", contact)
         self.assertNotIn("learning-aid-weaver.jpg", contact)
         self.assertNotIn("Lorem ipsum", contact)
-        self.assertIn('href="../about/index.html"', contact)
-        self.assertIn('href="../engineering/index.html"', contact)
+        self.assertIn('href="../collaborations/index.html"', contact)
+        self.assertNotIn('class="pager-next"', contact)
 
-        contact_css = (
-            DIST / "assets" / "css" / "pages" / "contact.css"
-        ).read_text(encoding="utf-8")
+        site_css = (DIST / "assets" / "css" / "site.css").read_text(
+            encoding="utf-8"
+        )
         for rule in (
             ".contact-wire",
             ".contact-robin",
@@ -531,8 +560,14 @@ class OutputValidationTest(unittest.TestCase):
             ".paper-clip",
             ".contact-form",
         ):
-            self.assertIn(rule, contact_css)
-        self.assertIn("prefers-reduced-motion", contact_css)
+            self.assertIn(rule, site_css)
+        self.assertIn("prefers-reduced-motion", site_css)
+
+        contact_css = (
+            DIST / "assets" / "css" / "pages" / "contact.css"
+        ).read_text(encoding="utf-8")
+        self.assertIn('body[data-page="contact"]', contact_css)
+        self.assertIn("card-page--contact", contact_css)
 
     def test_page_css_links_are_content_versioned(self):
         for slug in (
@@ -543,7 +578,7 @@ class OutputValidationTest(unittest.TestCase):
             "rescues",
             "book",
             "learn",
-            "about",
+            "collaborations",
             "contact",
         ):
             page = (DIST / slug / "index.html").read_text(encoding="utf-8")
@@ -563,7 +598,7 @@ class OutputValidationTest(unittest.TestCase):
             "podcast",
             "book",
             "learn",
-            "about",
+            "collaborations",
             "contact",
         ):
             page = (DIST / slug / "index.html").read_text(encoding="utf-8")
@@ -836,15 +871,17 @@ class OutputValidationTest(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn(
-            'class="pager-prev" href="../contact/index.html"', first
+            'class="pager-prev" href="../collaborations/index.html"', first
         )
         self.assertIn(
             'class="pager-next" href="../standards/index.html"', first
         )
 
-        last = (DIST / "contact" / "index.html").read_text(encoding="utf-8")
+        last = (DIST / "collaborations" / "index.html").read_text(
+            encoding="utf-8"
+        )
         self.assertIn(
-            'class="pager-prev" href="../about/index.html"', last
+            'class="pager-prev" href="../learn/index.html"', last
         )
         self.assertIn(
             'class="pager-next" href="../engineering/index.html"', last
@@ -855,8 +892,17 @@ class OutputValidationTest(unittest.TestCase):
             'class="pager-prev" href="../book/index.html"', home
         )
         self.assertIn(
-            'class="pager-next" href="../about/index.html"', home
+            'class="pager-next" href="../collaborations/index.html"', home
         )
+
+        # Contact is off the board: it gets a single way back, not a loop.
+        contact = (DIST / "contact" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            'class="pager-prev" href="../collaborations/index.html"', contact
+        )
+        self.assertNotIn('class="pager-next"', contact)
 
 
 if __name__ == "__main__":

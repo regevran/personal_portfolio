@@ -18,17 +18,20 @@ data-driven, because it will be updated from time to time.
 | Content model | `content/data/` holds canonical records, each with a stable `id` and a `collections` list. `content/cards/<slug>/card.json` holds page metadata and ordered `blocks`; page prose is sibling Markdown. Cards select data by collection or explicit ids — no duplicate membership index. `hidden` is a reserved collection for soft removal. |
 | Record prose | Episode descriptions live in `content/data/episodes/<slug>.md` and repository descriptions in `content/data/repos/<name>.md`, both referenced by `description_src`; the inline `description` remains the fallback for other datasets. An episode or repository needs one of the two. |
 | Toolchain | `cmake` 3.25+ + Ninja + `python3` standard library + `pandoc` (3.9.0.2). No Node/npm, no third-party Python packages. |
-| Visual design | Chosen: a 16:9 yin-yang poster. One dirty composite background with the sharp cutout; ten title-only cards around it — nature scattered on the left, software on the right, About/Contact bottom. No separate page texture and no tape. Compact C05 lanyards sit above the software cards; compact N03 robin perches above the nature cards. The poster fits the viewport when it can and pans horizontally when it cannot; there is no vertical page scroll. Every card links to its page. |
+| Visual design | Chosen: a 16:9 yin-yang poster. One dirty composite background with the sharp cutout; nine title-only cards around it — nature scattered on the left, software on the right, and the single neutral Collaborations card flat at the bottom centre. No separate page texture and no tape. Compact C05 lanyards sit above the software cards; compact N03 robin perches above the nature cards. The poster fits the viewport when it can and pans horizontally when it cannot; there is no vertical page scroll. Every card links to its page. |
 | Standards | One page with two committee tabs: **WG21 — C++** (default) and **TC 331 — Biodiversity**. A visible sand track with cream active tab; the active tab carries its committee colour. The choice is remembered in `sessionStorage` and mirrored in the hash (`#wg21`, `#tc-331`). The combined badge — blue/olive lanyard, robin on the clip, split cream tag — is the page artifact and the compact hub card mark, in the old C++ card slot; the hub card's top edge is split blue/olive like the page sheet. The C++ logo stays in the WG21 paper rail. The old `/cpp-standards/` URL redirects. TC 331 copy is a first draft. |
 | Tone | Playful / illustrated, not childish. Employer-facing. |
 | Interaction | Cards lift on hover and focus; clicking opens a separate page per card. Keyboard and touch must work; honor `prefers-reduced-motion`. |
 | Voice-over | English, added at the very end. Every card reserves an `audio` field and a transcript slot in the template from the start. |
 | Videos | Local files embedded during development. Data model supports switching each entry to a YouTube embed later. |
-| Contact | Implemented as two clipped notebook notes beneath a static power line, with a robin standing on the wire. The left note holds the public email and phone plus a Copy button; the right note holds a form that composes a `mailto:` with the typed message. The form asks only for a name and message: the sender's own mail account supplies the `From` address, so there is no redundant email field. The composed body is just the message; the mail context is enough. The form keeps a draft in `sessionStorage` for the tab session and offers a Clear button that empties the message after confirmation. The notes straighten on hover or keyboard focus; the wire does not move. The page fits between the topbar and footer without scrolling at standard desktop and mobile heights; mobile compacts the direct note into a strip and stacks the notes. A true one-click send would require a third-party endpoint or a backend; deferred. |
+| Contact | Implemented as two clipped notebook notes beneath a static power line, with a robin standing on the wire. The left note holds the public email and phone plus a Copy button, and the postal address (Kibbutz Beit-Alfa, 1080200, Israel) under a “Postal address” rule; the right note holds a form that composes a `mailto:` with the typed message. The form asks only for a name and message: the sender's own mail account supplies the `From` address, so there is no redundant email field. The composed body is just the message; the mail context is enough. The form keeps a draft in `sessionStorage` for the tab session and offers a Clear button that empties the message after confirmation. The notes straighten on hover or keyboard focus; the wire does not move. The page fits between the topbar and footer without scrolling at standard desktop and mobile heights; mobile compacts the direct note into a strip and stacks the notes. The page is not on the board (`hub: false`); it is reached from the topbar and from the bottom of Collaborations. The notebook component lives in `site.css` because Collaborations renders it too; the one-screen layout stays in `contact.css`. A true one-click send would require a third-party endpoint or a backend; deferred. |
 | Gallery | Deferred. The data model can accept it later, with per-photo text/audio. |
 | Book | Implemented as **Birds of Israel Index**: a PDF download and a right-to-left page-turn viewer built on the ready-made pdflip engine, flipping the PDF itself from R2. |
-| Holding pages | Learning Aid and About share the minimal title-and-photo layout: title, one large Black-headed Weaver building its nest (Charles J. Sharp, CC BY-SA 4.0, resized; attribution kept visually hidden), a tilted **Under Construction** stamp, and Previous/Next. No prose or visible status badge; fitted to the viewport without scrolling. `holding: true` links the shared `assets/css/pages/holding.css`. GitHub Pages cannot run the Python trainer; hosting/ports deferred. |
-| CV | Placeholder until the real CV is ready. |
+| Holding layout | The shared title-and-photo layout (`holding: true` + `assets/css/pages/holding.css`) remains available but no card uses it: Learning Aid became a full page on 2026-12-03. The CC BY-SA weaver photograph is retained but unreferenced. About was replaced by Collaborations on 2026-12-03. |
+| Learning Aid | Full page, nature family, status ready. First-person copy: a small application for the Latin names of the birds of Israel, built end to end (program and pedagogy), learned gradually at the learner's pace. A perforated “Guest pass” ticket carries `guest` / `guest` and warns that the guest account is shared. A closing section offers a private account and links to Contact. The app CTA is a disabled dashed span with “The link is coming shortly” until Ran supplies the public URL. The weaver holding photograph is no longer used; the page instead carries the learning-aid mark in the header. |
+| Collaborations | Replaced About on 2026-12-03 as the point of the site: cooperation leads, not biography. Neutral family, flat at the bottom centre of the hub, with the sections “I am interested in”, “I bring”, “Background” and “Contact” — plain statements, no question-form headings. “I bring” closes on the one Working-style sentence worth keeping: “I leave the team more capable than I found it.” Background links the full software CV as a secondary download; the CV is on R2 with an attachment disposition. Location is public: “Kibbutz Beit-Alfa, Israel”. The page ends with the shared contact notebook, so the natural next step is to write. The location is public but not in the lede: the full postal address (Kibbutz Beit-Alfa, 1080200, Israel) sits in the “Say hello” note in the shared contact notebook, framed as a letter address rather than a headline. |
+| Navigation | The topbar holds the name (back to the hub), the static email and phone, and exactly one nav item: Contact. The board itself is the navigation. About, Work and Nature were removed from the strip, and the Contact hub card was removed too (`hub: false`), leaving nine cards. The circular pager runs over the nine board cards only; Contact is outside the loop and gets a single back link to Collaborations, so Collaborations' Next wraps to Public GitHub. |
+| CV | `assets/documents/ran-regev-cv-2026.pdf`, three pages, served from R2 with `Content-Disposition: attachment`. The CV is a secondary download under Collaborations → Background, not a hub card. |
 | Git | No LFS. Ignore `tags`, `*.swp`, `dist/`, Python caches. |
 
 ## Deferred items
@@ -38,9 +41,8 @@ data-driven, because it will be updated from time to time.
 2. YouTube channel and upload of the six video clips.
 3. Book PDF readiness; where the PDF lives.
 4. Learning-aid hosting strategy.
-5. Real CV (email and phone are supplied).
-6. Gallery as a first-class card.
-7. Voice-over recording and transcripts.
+5. Gallery as a first-class card.
+6. Voice-over recording and transcripts.
 
 ## Notes
 
@@ -60,17 +62,17 @@ data-driven, because it will be updated from time to time.
   yin-yang group is shifted 120 px right, so the owl's eye stays on the
   yin-yang's light eye at (927.5, 285); the extra left wall gives nature more
   room.
-- The ten cards are title-only (kicker + title); descriptions, statuses and
+- The nine cards are title-only (kicker + title); descriptions, statuses and
   content live in the card pages. The poster is not a grid: nature cards are
   scattered on the left in a zigzag, software cards vary their x position on the
-  right, and About and Contact stay flat and bottom-aligned. Card rotations run
+  right, and Collaborations stays flat, centred at the bottom. Card rotations run
   to roughly ±6°, with hanging cards pivoting from their grommet. Robins are
   rotated and mirrored per card and sit on the perch branch rather than above
   it.
 - The poster scales to the viewport height and fits when the resulting width
   fits; otherwise the board pans horizontally on both desktop and mobile. The
-  nav items are zone shortcuts (Nature left, Work right, About/Contact centre).
-- The ten card anchors were studied in `design/hooks.html`. Selected: **C05
+  board is the navigation; the topbar has no zone shortcuts.
+- The card anchors were studied in `design/hooks.html`. Selected: **C05
   lanyard** (computer) and **N03 robin perch** (nature). On the board, compact
   versions sit above every card in each family: the lanyard V points down
   (apex at the badge clip) with the straps running up as if from the neck, and
@@ -86,11 +88,11 @@ data-driven, because it will be updated from time to time.
   another anchor and added mass. The title bar and tagline note carry the name
   and pitch. The tagline uses the kicker's mono uppercase style, is sized to
   its longest line with a small margin, sits left of centre above the yin-yang
-  curve with the same 2% spacing from the top that About/Contact have from the
+  curve with the same 2% spacing from the top that Collaborations has from the
   bottom, and carries a full gold border.
-- The title bar is fixed at the top: name, email, phone, and a provisional
-  About / Work / Nature / Contact navigation. The nav targets are zone
-  shortcuts for now; real page routes arrive with the card pages.
+- The title bar is fixed at the top: the name, email, phone, and a single
+  Contact nav item. About, Work and Nature were removed from the strip once the
+  board became the navigation.
 - The C05 lanyard straps use the software blue and the N03 perch uses the nature
   green, matching the card family rules. The perch's earlier ochre/green/ink
   three-colour mix was collapsed to the one green. The straps are thinner and
@@ -153,8 +155,9 @@ data-driven, because it will be updated from time to time.
   the current file is `pelecanus_onocrotalus_3.jpeg`.
 - The approved hub placement is stored per card in `content/cards/<slug>/card.json`
   under `board` (`x`, `y` or `bottom`, `tilt`, `anchor`, `robin` for the perch,
-  and optional nav `id`). Validation ties the anchor to the family. The values
-  mirror `design/direction-a.html`.
+  and optional `id` for deep links). Validation ties the anchor to the family.
+  The values mirror `design/direction-a.html`. `hub: false` keeps a card out of
+  the board; Contact uses it.
 - The board is the real hub as of 2026-11-09: `templates/base-board.html` +
   `templates/index.html`, `assets/css/board.css`, `assets/js/board.js`, and the
   `board-card`/`perch`/`lanyard` partials. Every board card links to its page.

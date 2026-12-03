@@ -187,6 +187,18 @@ def validate_site() -> list[str]:
         for key in REQUIRED_SITE:
             if not site.get(key):
                 errors.append(f"site.json: missing or empty '{key}'")
+        address = site.get("address")
+        if address is not None and (
+            not isinstance(address, list)
+            or not address
+            or any(
+                not isinstance(line, str) or not line.strip()
+                for line in address
+            )
+        ):
+            errors.append(
+                "site.json: 'address' must be a non-empty list of strings"
+            )
     return errors
 
 
@@ -491,6 +503,9 @@ def validate_cards() -> list[str]:
         if "holding" in card and not isinstance(card["holding"], bool):
             errors.append(f"{label}: 'holding' must be a boolean")
 
+        if "hub" in card and not isinstance(card["hub"], bool):
+            errors.append(f"{label}: 'hub' must be a boolean")
+
         if card.get("audio"):
             _file_exists(errors, card["audio"], label)
 
@@ -761,6 +776,7 @@ def validate_assets() -> list[str]:
         "assets/css/pages/ringing.css",
         "assets/css/pages/rescues.css",
         "assets/css/pages/book.css",
+        "assets/css/pages/collaborations.css",
         "assets/js/site.js",
         "assets/js/board.js",
         "assets/js/pages/book.js",

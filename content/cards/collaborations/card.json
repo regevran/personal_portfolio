@@ -1,22 +1,24 @@
 {
-  "title": "About",
-  "kicker": "Profile",
+  "title": "Collaborations",
+  "kicker": "Work with me",
   "family": "neutral",
   "order": 9,
-  "status": "placeholder",
-  "holding": true,
+  "status": "ready",
   "audio": null,
   "board": {
-    "x": 36.5,
+    "x": 42.7,
     "bottom": 2,
     "tilt": 0,
     "anchor": "none",
-    "id": "about"
+    "id": "collaborate"
   },
   "blocks": [
     {
       "type": "prose",
       "src": "page.md"
+    },
+    {
+      "type": "contact"
     }
   ]
 }

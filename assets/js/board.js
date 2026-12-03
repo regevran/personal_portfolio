@@ -44,18 +44,4 @@
   window.addEventListener('load', centerBoard);
   window.addEventListener('resize', centerBoard);
   viewport.addEventListener('wheel', panFromWheel, { passive: false });
-
-  document.querySelectorAll('.topnav a').forEach(function (link) {
-    link.addEventListener('click', function (event) {
-      var id = link.getAttribute('href').slice(1);
-      if (!document.getElementById(id)) return;
-      event.preventDefault();
-      var max = viewport.scrollWidth - viewport.clientWidth;
-      var target = centeredLeft();
-      if (id === 'nature') target = 0;
-      if (id === 'work') target = max - Math.min(48, max / 4);
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      viewport.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
-    });
-  });
 })();

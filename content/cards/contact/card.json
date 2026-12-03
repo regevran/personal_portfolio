@@ -4,6 +4,7 @@
   "family": "neutral",
   "order": 10,
   "status": "ready",
+  "hub": false,
   "audio": null,
   "board": {
     "x": 53.5,

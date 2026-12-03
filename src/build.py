@@ -713,10 +713,7 @@ def render_topbar(site: dict, home: str, nav_root: str) -> str:
         {
             "SITE_NAME": esc(site["name"]),
             "HOME": esc(home),
-            "NAV_ABOUT": esc(f"{nav_root}#about"),
-            "NAV_WORK": esc(f"{nav_root}#work"),
-            "NAV_NATURE": esc(f"{nav_root}#nature"),
-            "NAV_CONTACT": esc(f"{nav_root}#contact"),
+            "NAV_CONTACT": esc(f"{nav_root}contact/index.html"),
             "EMAIL": esc(site["email"]),
             "PHONE": esc(site["phone"]),
             "PHONE_TEL": esc(phone_tel(site["phone"])),
@@ -814,6 +811,21 @@ def page_stylesheet(slug: str, root: str) -> str:
 def render_contact(site: dict, root: str = "") -> str:
     template = read_template("partials/contact.html")
     phone = str(site["phone"])
+    address_lines = [
+        str(line) for line in site.get("address") or [] if str(line).strip()
+    ]
+    address = ""
+    if address_lines:
+        lines = "".join(
+            f'<span class="note-address-line">{esc(line)}</span>'
+            for line in address_lines
+        )
+        address = (
+            '<address class="note-address">'
+            '<span class="note-kicker note-address-label">'
+            "Postal address</span>"
+            f"{lines}</address>"
+        )
     return render_template(
         template,
         {
@@ -821,6 +833,7 @@ def render_contact(site: dict, root: str = "") -> str:
             "EMAIL": esc(site["email"]),
             "PHONE": esc(phone),
             "PHONE_TEL": esc(phone_tel(phone)),
+            "ADDRESS": address,
             "ROBIN": esc(
                 asset_url("assets/general/closing_on_birds_robin.png", root)
             ),
@@ -1134,7 +1147,7 @@ def build() -> None:
     board_cards = "".join(
         render_board_card(card, board_templates)
         for card in sorted(
-            cards,
+            (card for card in cards if card.get("hub", True)),
             key=lambda card: (
                 board_order[card["family"]],
                 card["board"].get("y", 100),
@@ -1165,8 +1178,16 @@ def build() -> None:
     )
     (DIST / "index.html").write_text(hub_page, encoding="utf-8")
 
-    card_topbar = render_topbar(site, "../index.html", "../index.html")
+    card_topbar = render_topbar(site, "../index.html", "../")
     card_footer = render_footer(site, year)
+
+    # The pager follows the board, so pages kept off the hub (Contact) are not
+    # part of the loop.
+    pager_cards = [card for card in cards if card.get("hub", True)]
+    pager_index = {
+        pager_card["slug"]: index
+        for index, pager_card in enumerate(pager_cards)
+    }
 
     for position, card in enumerate(cards):
         root = "../"
@@ -1191,17 +1212,40 @@ def build() -> None:
             )
 
         pager = []
-        if len(cards) > 1:
-            previous = cards[(position - 1) % len(cards)]
-            following = cards[(position + 1) % len(cards)]
-            pager.append(
-                f'<a class="pager-prev" href="../{esc(previous["slug"])}/index.html">'
-                f'&larr; {esc(previous["title"])}</a>'
+        if card.get("hub", True):
+            if len(pager_cards) > 1:
+                index = pager_index[card["slug"]]
+                previous = pager_cards[(index - 1) % len(pager_cards)]
+                following = pager_cards[(index + 1) % len(pager_cards)]
+                pager.append(
+                    f'<a class="pager-prev" '
+                    f'href="../{esc(previous["slug"])}/index.html">'
+                    f'&larr; {esc(previous["title"])}</a>'
+                )
+                pager.append(
+                    f'<a class="pager-next" '
+                    f'href="../{esc(following["slug"])}/index.html">'
+                    f'{esc(following["title"])} &rarr;</a>'
+                )
+        else:
+            # An off-board page gets one way back into the board: the nearest
+            # preceding page that is on it.
+            preceding = next(
+                (
+                    cards[(position - offset) % len(cards)]
+                    for offset in range(1, len(cards))
+                    if cards[(position - offset) % len(cards)].get(
+                        "hub", True
+                    )
+                ),
+                None,
             )
-            pager.append(
-                f'<a class="pager-next" href="../{esc(following["slug"])}/index.html">'
-                f'{esc(following["title"])} &rarr;</a>'
-            )
+            if preceding is not None:
+                pager.append(
+                    f'<a class="pager-prev" '
+                    f'href="../{esc(preceding["slug"])}/index.html">'
+                    f'&larr; {esc(preceding["title"])}</a>'
+                )
 
         summary_html = markdown_to_html(
             card_markdown(card, "summary.md"), root

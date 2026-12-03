@@ -99,15 +99,15 @@ The main page is a **16:9 poster**, not a scrolling document:
 
 1. `board-background.jpg` — the dirty ink yin-yang with the sharp Ran + owl
    cutout baked in at 380 px wide.
-2. The data on top — a tagline note and ten title-only cards placed around
+2. The data on top — a tagline note and nine title-only cards placed around
    the portrait.
 
 The spatial grammar follows the original jpeg but is deliberately **not a
 grid**: **nature is scattered on the left** (Ringing, Rescues, Podcast,
 Birds of Israel Index, Learning Aid) in a zigzag, **software is on the right**
 (Public GitHub, Standards, Talks) with varied x positions rather
-than one column, and the two neutral cards (About, Contact) stay flat and
-bottom-aligned under the portrait. Hanging cards rotate up to roughly ±6° and
+than one column, and the single neutral card (Collaborations) stays flat,
+centred at the bottom under the portrait. Hanging cards rotate up to roughly ±6° and
 pivot from their grommet; the rest of the board does not move. The whole
 yin-yang group is shifted 120 px right so nature gets more of the wall and
 software gets less. The tagline is a compact note in the kicker's mono
@@ -124,12 +124,11 @@ The board scales with the viewport height. When the resulting width fits, the
 whole poster is visible with no scroll; when it does not fit (narrow laptop,
 tablet, phone), the same board pans **horizontally** — never vertically. On
 desktop the wheel is mapped to horizontal pan; on touch it is native swipe.
-The nav items are zone shortcuts: Nature pans left, Work pans right, About and
-Contact pan to the centre.
+The topbar no longer carries zone shortcuts; its only nav item is Contact.
 
-The title bar is fixed at the top and carries the name, email, phone, and the
-About / Work / Nature / Contact navigation. The nav targets are anchors to the
-corresponding cards for now; real page routes arrive with the card pages.
+The title bar is fixed at the top and carries the name, email, phone, and a
+single Contact link. The name returns to the hub; Contact opens the contact
+page. The board itself is the navigation: every card links to its page.
 
 The cards carry a family-coloured top rule: software `#3E6B89`, nature
 `#5F6232`, neutral ochre. The card surfaces stay cream so the text remains
@@ -198,12 +197,13 @@ The card page is the **opened note** from the board:
   robin on the wire; the notes straighten on hover or keyboard focus and the
   fields use underlines.
 - Palette, type, topbar and footer are shared in `assets/css/theme.css`.
-  `assets/css/site.css` holds the card-page rules only.
+  `assets/css/site.css` holds the shared card-page rules, including the
+  contact notebook component used by Contact and Collaborations.
 
 The first target was Podcast because it combines a video grid, prose and an
 episode list. Public GitHub followed for the repository list and the software
-variant. Ringing, Standards, Contact and About were checked as the other
-block types.
+variant. Ringing, Standards, Collaborations, Contact and Learning Aid were
+checked as the other block types.
 
 ### Podcast page
 
@@ -534,31 +534,41 @@ and grammar; bold carries facts and contrasts, italics carry names such as
 carries the phrase to remember. The classes live in `site.css`; no new block
 type, card metadata or per-page intro CSS was needed.
 
-### Holding pages — Learning Aid and About
+### Learning Aid page
 
-These two cards are still in development, so their pages share a deliberately
-minimal holding layout: the card title, one large photograph of a male
-Black-headed Weaver hanging beneath a half-built grass nest, a tilted **Under
-Construction** stamp in the sky, and the Previous/Next pager. There is no prose,
-status badge, construction strip or visible caption. The layout fills the
-viewport with the photo and does not scroll at normal desktop and mobile sizes.
-The CC BY-SA 4.0 attribution remains in a visually hidden figcaption, because
-the image requires it.
+The learning aid is a small application for learning the Latin names of the
+birds of Israel; the page is called Learning Aid. It is now a real card page
+rather than a holding page: the
+standard cream sheet on the dirty ink field, with the bird-name mark
+(`assets/icons/learning-aid.svg`) in the header instead of a photograph.
 
-The cards set `holding: true`, which links the shared
-`assets/css/pages/holding.css` instead of a per-slug stylesheet. The real
-Learning Aid and About pages will replace the shared treatment when their
-content is ready.
+The copy is short and first person. It says what the application is, that Ran
+built it from start to finish — the program and the pedagogy — and that the
+names arrive gradually, at a pace that fits the learner. A guest-pass ticket
+carries the shared `guest` / `guest` credentials and the warning that progress
+on that account is visible to anyone else using it. The primary action is an
+“Open the learning aid” button; its URL is still pending, so the button is a
+dashed, non-interactive span with “The link is coming shortly” beside it. A
+closing section offers an account of one’s own and links to Contact.
 
-The alternative **Coming Soon** treatment was not used because the
-nest-building photograph is clearer and shows the work in progress.
+The ticket is a small perforated pass: dashed ochre border, a punched hole on
+the left, the mono “Guest pass” kicker, and the credentials in inline code.
+The page keeps its rules in `assets/css/pages/learn.css`; the dirty background,
+header mark, ticket and button live there.
+
+The shared holding layout (`holding.css`) is no longer used by any card. It
+remains in the tree for a future page, and the CC BY-SA weaver photograph is
+retained but unreferenced; about was replaced by Collaborations on
+2026-12-03.
 
 ### Contact page
 
 Contact is no longer a holding page. It carries two notebook notes clipped to
 the cream sheet beneath a static power line, with the transparent robin from
 the board perched near the right end. The left note holds the email address,
-the phone number and the Copy button; the right note holds the message form.
+the phone number and the Copy button, then the postal address under a dashed
+rule, labelled “Postal address” — the same address for letters as for
+parcels. The right note holds the message form.
 The notes hang at slight angles and straighten on hover or keyboard focus. The
 wire and robin stay still, so there is no separate page script: `site.js`
 still composes the `mailto:` message and copies the address. It also keeps the
@@ -566,16 +576,48 @@ draft in `sessionStorage` while the tab is open, so moving to another page and
 back does not lose the message; the Clear button empties it after a
 confirmation and returns focus to the message field.
 The sheet fills the space between the topbar and footer, and the pager sits at
-its bottom edge, so the page fits one screen without scrolling at standard
-desktop and mobile heights. On mobile the wire shortens, the direct note
-becomes a compact contact strip, the duplicate note headings are dropped and
-the notes stack; the robin stays on the line. The robin also resets the shared
+its bottom edge with a single link back to Collaborations — Contact is not in
+the board's circular pager — so the page fits one screen without scrolling at
+standard desktop and mobile heights. On mobile the wire shortens, the direct note
+becomes a compact contact strip, the duplicate note headings are dropped, and
+the “Postal address” label and the comma-separated address sit on two short
+lines; the notes stack, and the robin stays on the line. On shorter phones the wire and the message box trim
+a little so the pager still sits above the footer. The robin also resets the shared
 `.prose img` margin, radius and box-shadow, so only the bird's silhouette
-casts a shadow rather than its image box. The rules live in
-`assets/css/pages/contact.css`; the shared contact styles were moved out of
-`site.css`.
+casts a shadow rather than its image box. The one-screen layout rules live in
+`assets/css/pages/contact.css`; the shared notebook component (panel, wire,
+robin, notes, clip and form) lives in `site.css`, because both Contact and
+Collaborations render it. Contact is not on the hub board: it carries
+`hub: false` and is reached from the topbar and the bottom of Collaborations.
+
+### Collaborations page
+
+Collaborations replaced About on 2026-12-03 and is the point of the site: it
+is the one card in the neutral family and sits flat at the bottom centre of
+the hub. The page is an offer of cooperation, not a biography. Four plain
+sections carry it, with no question-form headings:
+
+- **I am interested in** — measuring nature in the field, a foot in the
+  standard for organizations that need one, nature organizations, agriculture
+  and food-tech, and research or field-data projects.
+- **I bring** — device, pipeline and dashboard; standard and ballot work;
+  translation between engineers, biologists and funders; writing the project
+  down; and the close “I leave the team more capable than I found it.”
+- **Background** — one paragraph on the twenty-five years across real-time
+  embedded, server infrastructure, storage and safety-critical medical
+  devices, followed by a CV download button.
+- **Contact** — a short invitation to write, then the shared notebook contact
+  panel at the bottom of the page, so the page closes on the action.
+
+The page keeps its own rules in `assets/css/pages/collaborations.css`: the
+dirty background, the rule above each section heading, the list grid and the
+CV button. The CV is `assets/documents/ran-regev-cv-2026.pdf`, served from R2
+with an attachment disposition so it downloads rather than opens in place.
+The page location is public — “Kibbutz Beit-Alfa, Israel” — so field projects
+elsewhere can judge the distance.
 
 ## Next step
 
-Contact is built. Learning Aid and About remain holding pages until their
-content is ready. Voice-over comes last.
+Contact, Collaborations and Learning Aid are built. The only piece still
+missing from Learning Aid is the public application URL. Voice-over comes
+last.

@@ -1,0 +1,85 @@
+/* Collaborations — the invitation page. Neutral palette, cream sheet, and
+   the shared notebook contact component at the bottom. */
+
+body[data-page="collaborations"] {
+  background: var(--sand) url("../../general/dirty-background.jpg") center /
+    cover no-repeat;
+}
+
+@media (min-width: 900px) {
+  body[data-page="collaborations"] {
+    background-attachment: fixed;
+  }
+}
+
+/* Sections ---------------------------------------------------------------- */
+
+/* Direct children only: the contact panel also sits inside the prose wrapper
+   and carries its own note headings. */
+.card-page--collaborations .prose > h2 {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: clamp(1rem, 2vw, 1.4rem);
+  border-top: 1px solid var(--rule);
+}
+
+.card-page--collaborations .prose > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.card-page--collaborations .prose ul {
+  display: grid;
+  gap: 0.55rem;
+  padding-left: 1.25rem;
+}
+
+.card-page--collaborations .prose li {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.card-page--collaborations .prose li strong {
+  color: var(--ink);
+}
+
+/* CV download ------------------------------------------------------------- */
+
+.card-page--collaborations .cv-download {
+  margin-top: 1.2rem;
+}
+
+.card-page--collaborations .cv-download p {
+  margin: 0;
+}
+
+.card-page--collaborations .cv-download a {
+  display: inline-block;
+  padding: 0.42rem 0.75rem 0.38rem;
+  border: 1px solid var(--ochre);
+  border-radius: 3px;
+  color: var(--ochre);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.card-page--collaborations .cv-download a:hover,
+.card-page--collaborations .cv-download a:focus-visible {
+  background: var(--ochre);
+  color: var(--cream);
+}
+
+/* The contact block is the page's conclusion. */
+.card-page--collaborations .contact-panel {
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-page--collaborations .cv-download a {
+    transition: none;
+  }
+}

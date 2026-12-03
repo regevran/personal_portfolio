@@ -13,10 +13,11 @@
 [x] Style the Ringing page in the board's visual language — [details](.ai/design-brief.md#ringing-page)
 [x] Style the Rescues page in the board's visual language
 [x] Style the Birds of Israel Index page in the board's visual language — PDF download, RTL pdflip viewer, Go to page — [details](.ai/design-brief.md#book-page--birds-of-israel-index)
-[x] Style the Learning Aid page in the board's visual language — title, licensed weaver photo with tilted Under Construction stamp, Previous/Next, no scrolling
-[x] Style the About page in the board's visual language — same title-and-photo holding page as Learning Aid
-[x] Style the Contact page in the board's visual language — same title-and-photo holding page as Learning Aid
+[x] Build the Learning Aid page — real copy, guest pass, account link, app CTA, header mark — [details](.ai/design-brief.md#learning-aid-page)
+[x] Replace About with Collaborations — four plain sections, CV download, Contact at the bottom, one neutral hub card — [details](.ai/design-brief.md#collaborations-page)
+[x] Style the Contact page in the board's visual language — notebook notes under a static wire, fitted to one screen
 [x] Build the contact notebook / power-line interaction — two clipped notes under a static wire with a robin; notes straighten on hover/focus; fitted to one screen — [details](.ai/design-brief.md#contact-page)
+[x] Remove About/Work/Nature from the topbar and the Contact hub card — nav is Contact only; the board is the navigation
 [x] Standards — one page with WG21 and TC 331 tabs, combined badge, old C++ URL redirect — [details](.ai/design-brief.md#standards-page)
 [x] Choose host and domain, then add a deploy step around `cmake --install` — GitHub Pages + R2 content media, [details](.ai/decisions.md)
 [ ] Move "Learning Aid" to software - after all, this is a software development effort more than birding
@@ -29,7 +30,8 @@
 [x] Add the Common Chiffchaff photos to `content/data/photos.json`
 [x] Decide the podcast promo-video block position (first or after episodes)
 [x] Fill missing dates (2 talks, 4 rescue videos, 10 photos) — full list in the build warnings, [notes](.ai/asset-inventory.md#missing-or-pending)
-[ ] Add the real CV PDF — [details](.ai/asset-inventory.md#missing-or-pending)
+[x] Add the real CV PDF as a secondary download under Collaborations → Background — [details](.ai/asset-inventory.md#missing-or-pending)
+[ ] Add the Learning Aid app URL and enable the “Open the learning aid” button — waiting for Ran
 [x] Publish the book PDF — [details](.ai/asset-inventory.md#missing-or-pending)
 [x] Upload the videos to YouTube and set their `youtube` IDs — [details](.ai/decisions.md#deferred-items)
 [ ] Add the gallery as a card — [details](.ai/decisions.md#deferred-items)
@@ -52,3 +54,4 @@
 [ ] Add a "keep/hidden" marker for media intentionally stored in R2 but not referenced by the site, so the audit can distinguish it from stale objects
 [x] Delete the stale R2 objects: `assets/book/pages/*` (98 page JPEGs) and `assets/documents/israel_birds_one_file.pdf` (old PDF name).
 [ ] Add the robin to every nature page header, and a matching badge to the engineering pages — deferred to the end; Ringing's page robin is removed for now
+[ ] Remove the unused holding layout and weaver photo if no future page needs them

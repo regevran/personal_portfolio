@@ -1,13 +1,6 @@
 /* Portfolio hub — the yin-yang field board.
    Shared palette, type, topbar and footer live in theme.css. */
 
-#about,
-#work,
-#nature,
-#contact {
-  scroll-margin-top: 86px;
-}
-
 /* Notes and cards -------------------------------------------------------- */
 
 .scrap {

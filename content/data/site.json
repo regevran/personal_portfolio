@@ -3,6 +3,11 @@
   "tagline": "Software engineer. Systems thinker. Nature enthusiast.",
   "email": "regev.ran@gmail.com",
   "phone": "+972-50-389-1316",
+  "address": [
+    "Kibbutz Beit-Alfa",
+    "1080200",
+    "Israel"
+  ],
   "github": "https://github.com/regevran",
   "footer": "All Rights Reserved."
 }

@@ -1,10 +1,9 @@
 {
   "title": "Learning Aid",
-  "kicker": "In progress",
+  "kicker": "Latin names",
   "family": "nature",
   "order": 8,
-  "status": "under-construction",
-  "holding": true,
+  "status": "ready",
   "mark": "learning-aid",
   "audio": null,
   "board": {

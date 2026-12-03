@@ -1,14 +1,12 @@
 /* Holding pages — a title and one photograph, fitted to the screen. */
 
-body[data-page="learn"],
-body[data-page="about"] {
+body[data-page="learn"] {
   background: var(--sand) url("../../general/dirty-background.jpg") center /
     cover no-repeat;
 }
 
 @media (min-width: 900px) {
-  body[data-page="learn"],
-  body[data-page="about"] {
+  body[data-page="learn"] {
     background-attachment: fixed;
   }
 }

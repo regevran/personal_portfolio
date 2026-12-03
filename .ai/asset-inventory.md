@@ -19,11 +19,12 @@
 | `assets/icons/rescue.svg` | hub Rescues card | released bird above a cupped hand |
 | `assets/icons/book.svg` | Birds of Israel Index page header and hub card | open book with a bird perched on the page |
 | `assets/documents/birds-of-israel-index.pdf` | Birds of Israel Index download and viewer, repository card | 5.0 MB, 98-page Hebrew edition (2026); R2-hosted, untracked (local copy is the backup) |
+| `assets/documents/ran-regev-cv-2026.pdf` | Collaborations → Background download | 3 pages, 66 KB software CV (2026); R2-hosted with `Content-Disposition: attachment`, untracked (local copy is the backup) |
 | `assets/vendor/pdflip/` | Birds of Israel Index page | vendored pdflip 0.1.0 (BSD) and pruned pdf.js; local to Pages |
 | `assets/icons/download.svg` | Birds of Israel Index download button | down arrow onto a base line |
-| `assets/icons/learning-aid.svg` | hub Learning Aid card | bird-name cards with a check mark |
+| `assets/icons/learning-aid.svg` | hub Learning Aid card and Learning Aid page header | bird-name cards with a check mark |
 | `assets/general/github-qr.svg` | Public GitHub page header | real QR code for `https://github.com/regevran`; beside the GitHub logo, white background and CSS quiet zone |
-| `assets/general/learning-aid-weaver.jpg` | Learning Aid and About holding pages | Black-headed Weaver building its nest, 1920 × 1280; photo Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons, resized; attribution kept in a visually hidden figcaption |
+| `assets/general/learning-aid-weaver.jpg` | Retained; no page references it after Learning Aid became a full page | Black-headed Weaver building its nest, 1920 × 1280; photo Charles J. Sharp, CC BY-SA 4.0, via Wikimedia Commons, resized. The attribution lived in the old holding page's visually hidden figcaption. |
 | `assets/podcast/promo_anat_gal_birds_in_the_city.mp4` | podcast | 1080×1920, 27 s |
 | `assets/podcast/promo_shay_agmon_ringing.mp4` | podcast | 1080×1920, 65 s |
 | `assets/rescues/ardea_alba/ardea_alba.mp4` | rescues | 576×1024, 24 s |
@@ -63,9 +64,9 @@
 | Item | Status |
 |---|---|
 | Robin PNG | **integrated.** `assets/general/closing_on_birds_robin.png` (359 × 356 RGBA) is used at 56 × 72 px above every nature card and 104 × 132 px in the N03 study. |
-| CV PDF | pending; card shows a placeholder |
+| CV PDF | **integrated.** `assets/documents/ran-regev-cv-2026.pdf` is the secondary download under Collaborations → Background; R2-only and untracked. |
 | Bird book PDF | **integrated.** `assets/documents/birds-of-israel-index.pdf` (5.0 MB, 98 PDF pages, 87 numbered, third edition 2026) is R2-only and untracked. The **Birds of Israel Index** page flips the PDF itself with pdflip; there are no page images or render step. |
-| Learning-aid build | design phase only in `~/dev/ran/birds/learn` |
+| Learning-aid app | Built; the public URL is pending. The Learning Aid page's CTA is a disabled placeholder until Ran supplies the link. |
 | Photo/video capture dates | not present in EXIF or QuickTime metadata; the `date` fields are supplied in the data files. The Common Kestrel and Black Kite videos are still null and warn. |
 | YouTube URLs | local files for now |
 
@@ -76,7 +77,7 @@
 | `design/assets/img/ran-otus.png` | concept SVG | cutout of Ran + scops owl; colour image + alpha mask |
 | `design/assets/textures/ink-yinyang.jpg` | concept SVG | dirty ink yin-yang background |
 | `assets/general/board-background.jpg` | composite | **the 1600 × 900 poster background**: ink image with the sharp cutout baked in at 380 px; owl eye aligned to the yin-yang eye |
-| `assets/general/dirty-background.jpg` | podcast and Public GitHub pages | dirty ink yin-yang texture without the cutout, 1280 × 720 |
+| `assets/general/dirty-background.jpg` | podcast, Public GitHub and Collaborations pages | dirty ink yin-yang texture without the cutout, 1280 × 720 |
 | `assets/general/closing_on_birds_circle.png` | podcast title | full circular podcast logo, 2025 × 2531 RGBA |
 | `assets/general/closing_on_birds_logo.png` | podcast chapter cards, hub Podcast card | robin on the vintage microphone, 720 × 884 RGBA |
 | `design/assets/textures/field-background.jpg` | composite | earlier 1280 × 720 composite for the scrolling board; retained but no longer used by the poster |
