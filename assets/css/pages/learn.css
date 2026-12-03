@@ -1,0 +1,157 @@
+/* Learning Aid — a small trainer for the Latin names of the birds of Israel. */
+
+body[data-page="learn"] {
+  background: var(--sand) url("../../general/dirty-background.jpg") center /
+    cover no-repeat;
+}
+
+@media (min-width: 900px) {
+  body[data-page="learn"] {
+    background-attachment: fixed;
+  }
+}
+
+/* Header ----------------------------------------------------------------- */
+
+.card-page--learn .card-page-header {
+  position: relative;
+  padding-right: clamp(3.4rem, 5vw, 4.4rem);
+}
+
+.card-page--learn .learn-mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: block;
+  width: clamp(3rem, 4.4vw, 4rem);
+  height: auto;
+  transform: rotate(-4deg);
+  filter: drop-shadow(0 4px 6px rgba(47, 39, 20, 0.16));
+}
+
+.card-page--learn .eyebrow {
+  color: var(--nature-dark);
+}
+
+/* Guest pass ------------------------------------------------------------- */
+
+.guest-pass {
+  position: relative;
+  max-width: 30rem;
+  margin: clamp(1.5rem, 3vw, 2.2rem) 0;
+  padding: clamp(1.1rem, 2.2vw, 1.5rem) clamp(1.2rem, 2.4vw, 1.6rem);
+  border: 1px dashed var(--ochre);
+  border-radius: 4px 14px 5px 11px;
+  background: #fffdf5;
+  box-shadow: 0 14px 26px rgba(47, 39, 20, 0.12);
+  transform: rotate(-0.7deg);
+}
+
+.guest-pass::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -0.45rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid var(--ochre);
+  border-radius: 50%;
+  background: var(--cream);
+  transform: translateY(-50%);
+}
+
+.guest-pass p {
+  margin: 0.2rem 0;
+}
+
+.guest-pass .guest-pass-kicker {
+  margin: 0 0 0.45rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.guest-pass .guest-pass-note {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--rule);
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.guest-pass code {
+  padding: 0.08rem 0.3rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: rgba(236, 182, 82, 0.12);
+  font-size: 0.9em;
+}
+
+/* App call to action ----------------------------------------------------- */
+
+.app-cta {
+  margin: clamp(1.4rem, 3vw, 2rem) 0;
+}
+
+.app-cta p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.app-cta .app-button {
+  display: inline-block;
+  padding: 0.55rem 1rem 0.5rem;
+  border: 1px solid var(--nature-dark);
+  border-radius: 3px;
+  background: var(--nature-dark);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.app-cta .app-button:hover,
+.app-cta .app-button:focus-visible {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+}
+
+@media (max-width: 620px) {
+  .card-page--learn .card-page-header {
+    padding-right: clamp(2.8rem, 18vw, 3.6rem);
+  }
+
+  .card-page--learn .learn-mark {
+    width: clamp(2.6rem, 15vw, 3.2rem);
+  }
+
+  .guest-pass {
+    transform: none;
+  }
+
+  .app-cta p {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-cta .app-button {
+    transition: none;
+  }
+}

@@ -66,7 +66,7 @@
 | Robin PNG | **integrated.** `assets/general/closing_on_birds_robin.png` (359 × 356 RGBA) is used at 56 × 72 px above every nature card and 104 × 132 px in the N03 study. |
 | CV PDF | **integrated.** `assets/documents/ran-regev-cv-2026.pdf` is the secondary download under Collaborations → Background; R2-only and untracked. |
 | Bird book PDF | **integrated.** `assets/documents/birds-of-israel-index.pdf` (5.0 MB, 98 PDF pages, 87 numbered, third edition 2026) is R2-only and untracked. The **Birds of Israel Index** page flips the PDF itself with pdflip; there are no page images or render step. |
-| Learning-aid app | Built; the public URL is pending. The Learning Aid page's CTA is a disabled placeholder until Ran supplies the link. |
+| Learning-aid app | **integrated.** <https://regevran.github.io/birds/> — the Learning Aid page's “Open the learning aid” button links to it and opens a new tab. |
 | Photo/video capture dates | not present in EXIF or QuickTime metadata; the `date` fields are supplied in the data files. The Common Kestrel and Black Kite videos are still null and warn. |
 | YouTube URLs | local files for now |
 

@@ -547,9 +547,9 @@ built it from start to finish — the program and the pedagogy — and that the
 names arrive gradually, at a pace that fits the learner. A guest-pass ticket
 carries the shared `guest` / `guest` credentials and the warning that progress
 on that account is visible to anyone else using it. The primary action is an
-“Open the learning aid” button; its URL is still pending, so the button is a
-dashed, non-interactive span with “The link is coming shortly” beside it. A
-closing section offers an account of one’s own and links to Contact.
+“Open the learning aid” button linking to
+<https://regevran.github.io/birds/> in a new tab. A closing section offers an
+account of one’s own and links to Contact.
 
 The ticket is a small perforated pass: dashed ochre border, a punched hole on
 the left, the mono “Guest pass” kicker, and the credentials in inline code.

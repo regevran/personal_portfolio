@@ -436,9 +436,13 @@ class OutputValidationTest(unittest.TestCase):
         self.assertIn("Password: <code>guest</code>", learn)
         self.assertIn("The guest account is shared", learn)
         self.assertIn("visible to anyone else using it", learn)
-        self.assertIn('class="app-button app-button--pending"', learn)
+        self.assertIn('class="app-button"', learn)
+        self.assertIn(
+            'href="https://regevran.github.io/birds/"', learn
+        )
         self.assertIn("Open the learning aid", learn)
-        self.assertIn("The link is coming shortly", learn)
+        self.assertIn('target="_blank"', learn)
+        self.assertIn('rel="noopener"', learn)
         self.assertIn("A user of your own", learn)
         self.assertIn('href="../contact/index.html"', learn)
         self.assertIn('href="../book/index.html"', learn)
@@ -455,7 +459,7 @@ class OutputValidationTest(unittest.TestCase):
         self.assertIn("dirty-background.jpg", learn_css)
         self.assertIn(".card-page--learn .learn-mark", learn_css)
         self.assertIn(".guest-pass", learn_css)
-        self.assertIn(".app-button--pending", learn_css)
+        self.assertIn(".app-button", learn_css)
         self.assertIn("prefers-reduced-motion", learn_css)
 
     def test_collaborations_page(self):

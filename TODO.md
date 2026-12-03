@@ -31,7 +31,7 @@
 [x] Decide the podcast promo-video block position (first or after episodes)
 [x] Fill missing dates (2 talks, 4 rescue videos, 10 photos) — full list in the build warnings, [notes](.ai/asset-inventory.md#missing-or-pending)
 [x] Add the real CV PDF as a secondary download under Collaborations → Background — [details](.ai/asset-inventory.md#missing-or-pending)
-[ ] Add the Learning Aid app URL and enable the “Open the learning aid” button — waiting for Ran
+[x] Add the Learning Aid app URL and enable the “Open the learning aid” button — <https://regevran.github.io/birds/>
 [x] Publish the book PDF — [details](.ai/asset-inventory.md#missing-or-pending)
 [x] Upload the videos to YouTube and set their `youtube` IDs — [details](.ai/decisions.md#deferred-items)
 [ ] Add the gallery as a card — [details](.ai/decisions.md#deferred-items)

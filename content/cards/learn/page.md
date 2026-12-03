@@ -16,8 +16,7 @@ Password: `guest`
 :::
 
 <div class="app-cta">
-  <button type="button" class="app-button app-button--pending" disabled>Open the learning aid</button>
-  <span class="app-pending">The link is coming shortly.</span>
+  <a class="app-button" href="https://regevran.github.io/birds/">Open the learning aid</a>
 </div>
 
 ## A user of your own
