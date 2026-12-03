@@ -1,18 +1,15 @@
-This directory contains context for AI.
-It is the place to save data for AI and it is the place the AI itself saves data for context.
+# .ai — context for AI sessions
 
-Files:
+Read this first. Each topic has one owner below; update the owner, not a copy.
 
-- `ran-regev-portfolio-chat-notes.md` — the original ChatGPT reconstruction of
-  the portfolio discussion. Left untouched.
-- `decisions.md` — agreed decisions, deferred items, and the working agreement.
-- `site-structure.md` — the tree, card inventory, data model, and build
-  pipeline.
-- `asset-inventory.md` — what exists, what is missing, and where each asset is
-  used.
-- `design-brief.md` — the chosen yin-yang field board, its single composite
-  background, palette, type, and the anchor studies.
+- `decisions.md` — the working agreement and the agreed decisions.
+- `site-structure.md` — repo tree, card inventory, data model, board fields,
+  sorting, build pipeline, deployment and rendering conventions.
+- `design-brief.md` — visual language and per-page design intent.
+- `asset-inventory.md` — what each asset is and whether it is in use.
+- `../TODO.md` — open work and deferred items.
 
-When a decision changes, update `decisions.md`; when the structure changes,
-update `site-structure.md`. Keep this directory as the source of context for
-new sessions.
+Rules of the house: structure and decisions come before content and design;
+content, data and view stay separate; every visitor-facing word lives in
+Markdown; and when something changes, update its owner here rather than
+repeating it in another document.

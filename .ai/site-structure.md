@@ -31,7 +31,7 @@ personal_portfolio/
 │   ├── base-board.html       hub shell
 │   ├── index.html            hub board fragment
 │   ├── card.html             card page fragment
-│   └── partials/             topbar, footer, board-card, perch, lanyard, contact
+│   └── partials/             topbar, footer, board-card, perch, lanyard, standards badge, contact
 ├── assets/
 │   ├── css/theme.css         palette, type, topbar and footer
 │   ├── css/board.css         hub board
@@ -85,9 +85,9 @@ photographs (`"collections": ["ringing"]`). Birding was removed from the hub on
 Learning Aid is a full page now (`assets/css/pages/learn.css`); it no longer
 uses the shared holding layout, though that layout remains available for a
 future page. About became the Collaborations page on 2026-12-03.
-Contact is still built as a card page but carries `"hub": false`, so it is
-reachable from the topbar and the bottom of Collaborations, not from the
-board. The board therefore has nine cards.
+Contact is built as a card page but carries `"hub": false`, so it is reachable
+from the topbar and the bottom of Collaborations, not from the board. The board
+therefore has nine cards.
 
 Adding a card: create `content/cards/<slug>/card.json` with the metadata,
 `board` placement and `blocks`, plus the prose files the prose blocks
@@ -122,19 +122,24 @@ card (Contact → Collaborations).
   in several. `hidden` is reserved — a record carrying it is excluded from
   collection selection, and removing it restores the record.
 - `papers.json`: `{id, collections, wg21, title, role, year, link,
-  description}`.
-- `talks.json`: `{id, collections, title, url, description, date, sort_date}`.
-  `date` is the display label; `sort_date` is ISO `YYYY-MM-DD` or null.
+  description, description_src}`.
+- `talks.json`: `{id, collections, title, url, description, description_src,
+  date, sort_date, youtube, slides}`. `youtube` is a video ID or URL; `slides`
+  is a URL; `url` is the fallback origin link. `date` is the display label;
+  `sort_date` is ISO `YYYY-MM-DD` or null.
 - `episodes.json`: `{id, collections, title, url, date, sort_date,
   description_src, links}`. `url` is the primary (Spotify) link; `links` holds
-  the per-platform URLs `spotify`, `apple`, `pocketcasts`. `description_src`
-  points into `content/data/episodes/`; an inline `description` is the fallback
-  for other datasets.
+  the per-platform URLs `spotify`, `apple`, `pocketcasts`; a missing platform
+  link falls back to the show page. `description_src` points into
+  `content/data/episodes/`; an inline `description` is the fallback for other
+  datasets.
 - `repos.json`: `{id, collections, name, url, description_src, pushed_at}`.
   `description_src` points into `content/data/repos/`; an inline `description`
   is still accepted as a fallback (`description_src` is preferred now). The
   Markdown body renders inside the repository card, including headings,
-  lists, links and inline code. `pushed_at` is refreshed from the GitHub API by
+  lists, links and inline code. The first paragraph doubles as the scan line;
+  use `##` and below for subheadings, not `#`. `pushed_at` is refreshed from
+  the GitHub API by
   `fetch_repos.py` and is an ISO timestamp or null.
 - `videos.json`: `{id, collections, title, species, src, youtube, date,
   poster, description, description_src, photos}`. `youtube` takes precedence
@@ -171,7 +176,7 @@ Every card carries its hub placement in `board`:
   mirrors the image horizontally.
 
 The values mirror the approved design preview in `design/direction-a.html`.
-The hub renderer will read them when the board is integrated.
+The hub renderer reads them; the board is the site hub.
 
 Blocks are `{type, ...}` objects rendered in order:
 
@@ -198,6 +203,9 @@ Blocks are `{type, ...}` objects rendered in order:
   given order; hidden records are still rendered when named.
 
 Dataset block types: `papers`, `talks`, `episodes`, `repos`, `videos`, `photos`.
+A `photos` block may add `"group_by": "species"` to render one deck per value;
+a `videos` block may add `"layout": "rescue-rows"` for the full-width
+stills | text | video rows.
 
 ## Sorting
 
@@ -331,12 +339,22 @@ inventory command because it uses the S3 API token.
   the main column scrolls between them. The footer sentence comes from
   `site.json`, not from a template.
 - **Data and view are separate.** `content/data/` holds domain records and the
-  prose that belongs to a record (episode show notes). `content/cards/` holds
-  page metadata, page prose and composition. A card points at data; it does not
-  copy it.
+  prose that belongs to a record (episode show notes, repository bodies, rescue
+  stories). `content/cards/` holds page metadata, page prose and composition.
+  A card points at data; it does not copy it.
+- **All visitor-facing text is Markdown.** Page prose, card summaries and meta
+  descriptions, episode/repository descriptions, species notes and rescue
+  stories live in `.md`. JSON carries ids, links, dates and structured metadata
+  only; do not put prose inline in JSON even when it is short.
 - **No front matter.** Card metadata is the sidecar `card.json`; Markdown files
   contain prose only.
-- **Placeholders are explicit.** Lorem ipsum, a disabled CV link, and no book
-  PDF yet. Email and phone are real and live in `site.json`.
+- **Links.** Markdown paths are written relative to the site root
+  (`assets/...`); the renderer adds the page prefix (`../` on card pages).
+  External http(s) links open in a new tab with `rel="noopener"`; internal
+  navigation (hub cards, back link, pager) stays in the same tab.
+- **Sorting.** Every collection renders latest-first; a `null` date sorts last
+  and keeps source order. Undated entries warn but do not fail the build.
 - **Validation lives in `tests/`.** The build does not duplicate it; the
-  renderer only fails on structural errors it cannot continue past.
+  renderer only fails on structural errors it cannot continue past. Content
+  media is real: a missing local video is a hard error unless the entry has a
+  `youtube` value.

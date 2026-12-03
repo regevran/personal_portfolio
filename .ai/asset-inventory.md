@@ -10,7 +10,7 @@
 | `assets/icons/lanyard.svg` | hub software notes, Public GitHub, Standards and Talks headers | narrow C05 lanyard + clip, no string |
 | `assets/icons/conference-badge.svg` | Talks page header | full speaker badge: lanyard, clip, name tag, QR and name lines |
 | `assets/icons/conference-badge-mark.svg` | hub Talks card and talk-card rail | name-tag crop of the conference badge |
-| `assets/icons/cpp-logo.svg` | Standards WG21 paper rail | official C++ hexagon logo, used unaltered; created by Jeremy Kratz, licensed by The Standard C++ Foundation; source `github.com/isocpp/logos` |
+| `assets/icons/cpp-logo.svg` | Standards WG21 paper rail | official C++ hexagon logo, used unaltered alongside standardized C++ materials without implying endorsement; created by Jeremy Kratz, licensed by The Standard C++ Foundation; source `github.com/isocpp/logos` |
 | `assets/icons/paper.svg` | Standards WG21 paper cards | document link icon beside the C++ logo |
 | `assets/icons/external.svg` | Talks fallback cards | external-link icon for a talk with no video or slides |
 | `assets/icons/youtube.svg` | Talks video cards | YouTube play mark for the watch link |
@@ -54,21 +54,20 @@
 | `assets/ringing/otus_scops_{1,2,3,4}.jpeg` | ringing, photos.json | Eurasian Scops Owl |
 | `assets/ringing/phyloscopus_collybita_{2,3,4}.jpeg` | ringing, photos.json | Common Chiffchaff; note `content/data/species/phyloscopus_collybita.md` |
 | `assets/ringing/sylvia_atricapilla_{1,2,3}.jpeg` | ringing, photos.json | Eurasian Blackcap; note `content/data/species/sylvia-atricapilla.md` |
-| `assets/ringing/pycnonotus_xanthopygos_{1,2}.jpeg` | ringing, photos.json | White-spectacled Bulbul; note `content/data/species/pycnonotus-xanthopygos.md` is empty pending Ran's field note |
+| `assets/ringing/pycnonotus_xanthopygos_{1,2}.jpeg` | ringing, photos.json | White-spectacled Bulbul; note `content/data/species/pycnonotus-xanthopygos.md` |
 | `assets/ringing/saxicola_maurus.jpeg` | ringing, photos.json | Siberian Stonechat |
 | `assets/ringing/upupa_epops_{1,2}.jpeg` | ringing, photos.json | Eurasian Hoopoe |
 | `design/assets/img/main_page_concept.{jpeg,svg}` | design session only | mood reference, moved out of `assets/` so it is not published. The SVG is a flattened Canva export: 3.1 MB, 16,844 elements, 15 embedded rasters, no semantic labels, text outlined. |
 
-## Missing or pending
+## Status notes
 
-| Item | Status |
-|---|---|
-| Robin PNG | **integrated.** `assets/general/closing_on_birds_robin.png` (359 × 356 RGBA) is used at 56 × 72 px above every nature card and 104 × 132 px in the N03 study. |
-| CV PDF | **integrated.** `assets/documents/ran-regev-cv-2026.pdf` is the secondary download under Collaborations → Background; R2-only and untracked. |
-| Bird book PDF | **integrated.** `assets/documents/birds-of-israel-index.pdf` (5.0 MB, 98 PDF pages, 87 numbered, third edition 2026) is R2-only and untracked. The **Birds of Israel Index** page flips the PDF itself with pdflip; there are no page images or render step. |
-| Learning-aid app | **integrated.** <https://regevran.github.io/birds/> — the Learning Aid page's “Open the learning aid” button links to it and opens a new tab. |
-| Photo/video capture dates | not present in EXIF or QuickTime metadata; the `date` fields are supplied in the data files. The Common Kestrel and Black Kite videos are still null and warn. |
-| YouTube URLs | local files for now |
+- All listing dates are supplied; the build currently has no date warnings.
+- Videos are R2-hosted local files. A record may switch to a YouTube embed with
+  `youtube`; `src` is then ignored.
+- The holding layout and `assets/general/learning-aid-weaver.jpg` are retained
+  but unused (see `../TODO.md`).
+- The Learning Aid app is external and live at
+  <https://regevran.github.io/birds/>; it is not an asset in this tree.
 
 ## Design assets
 
@@ -77,14 +76,14 @@
 | `design/assets/img/ran-otus.png` | concept SVG | cutout of Ran + scops owl; colour image + alpha mask |
 | `design/assets/textures/ink-yinyang.jpg` | concept SVG | dirty ink yin-yang background |
 | `assets/general/board-background.jpg` | composite | **the 1600 × 900 poster background**: ink image with the sharp cutout baked in at 380 px; owl eye aligned to the yin-yang eye |
-| `assets/general/dirty-background.jpg` | podcast, Public GitHub and Collaborations pages | dirty ink yin-yang texture without the cutout, 1280 × 720 |
+| `assets/general/dirty-background.jpg` | most card pages | dirty ink yin-yang texture without the cutout, 1280 × 720 |
 | `assets/general/closing_on_birds_circle.png` | podcast title | full circular podcast logo, 2025 × 2531 RGBA |
 | `assets/general/closing_on_birds_logo.png` | podcast chapter cards, hub Podcast card | robin on the vintage microphone, 720 × 884 RGBA |
 | `design/assets/textures/field-background.jpg` | composite | earlier 1280 × 720 composite for the scrolling board; retained but no longer used by the poster |
 | `design/assets/textures/paper-dirty.jpg` | concept SVG | clean wall patch; retained but no longer used (the separate paper layer was removed) |
-| `design/assets/img/robin.png` | book cover PDF | interim raster robin; no longer used on the board — waiting for the creator's transparent PNG |
+| `design/assets/img/robin.png` | book cover PDF | interim raster robin; no longer used on the board — superseded by `closing_on_birds_robin.png` |
 | `design/assets/img/robin-logo.png` | book cover PDF | full robin + microphone + Hebrew podcast mark; reference only |
-| `design/assets/img/anchors-preview.svg` | original | three anchor studies used on the design index |
+| `design/assets/img/anchors-preview.svg` | original | anchor-study sheet used on the design index |
 | `design/assets/fonts/PatrickHand-Regular.ttf` | Google Fonts (OFL) | handwritten labels; licence in `OFL.txt` |
 | `design/assets/motifs/*.svg` | original | line-art birds, sign, monitor, yin-yang, interlock |
 
