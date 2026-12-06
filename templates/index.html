@@ -1,9 +1,33 @@
 <main class="page">
   <h1 class="visually-hidden">{{SITE_NAME}} — {{TAGLINE}}</h1>
-  <div class="board-viewport" tabindex="0" aria-label="Portfolio board. Scroll horizontally to explore.">
-    <div class="board">
-      <p class="board-tagline scrap">{{TAGLINE_LINES}}</p>
-{{BOARD_CARDS}}
+  <div class="board">
+    <div class="board-portrait">
+      <img src="assets/general/ran-owl-macintosh.png" width="526" height="700"
+           alt="{{SITE_NAME}} holding a miniature Macintosh and an owl">
+      <button class="board-hotspot board-hotspot--software" type="button" data-family="software"
+              aria-controls="board-software" aria-pressed="false" hidden>
+        <span>Tech <span aria-hidden="true">→</span></span>
+      </button>
+      <button class="board-hotspot board-hotspot--nature" type="button" data-family="nature"
+              aria-controls="board-nature" aria-pressed="false" hidden>
+        <span><span aria-hidden="true">←</span> Nature</span>
+      </button>
     </div>
+
+    <nav id="board-software" class="board-tags board-tags--software" aria-label="Tech projects">
+{{SOFTWARE_CARDS}}
+    </nav>
+    <nav id="board-nature" class="board-tags board-tags--nature" aria-label="Nature projects">
+{{NATURE_CARDS}}
+    </nav>
   </div>
+  <section class="board-invitation" aria-labelledby="board-invitation-title">
+    <div>
+      <h2 id="board-invitation-title">{{INVITATION_TITLE}}</h2>
+{{INVITATION_BODY}}
+    </div>
+    <div class="board-actions">
+{{NEUTRAL_CARDS}}
+    </div>
+  </section>
 </main>

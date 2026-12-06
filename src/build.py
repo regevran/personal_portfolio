@@ -796,12 +796,15 @@ def render_card_mark(card: dict, root: str) -> str:
     return ""
 
 
+def versioned_asset_url(relative: str, root: str) -> str:
+    digest = hashlib.sha1((ROOT / relative).read_bytes()).hexdigest()[:10]
+    return asset_url(f"{relative}?v={digest}", root)
+
+
 def stylesheet_link(relative: str, root: str) -> str:
-    path = ROOT / relative
-    if not path.is_file():
+    if not (ROOT / relative).is_file():
         return ""
-    digest = hashlib.sha1(path.read_bytes()).hexdigest()[:10]
-    return f'<link rel="stylesheet" href="{esc(asset_url(f"{relative}?v={digest}", root))}">'
+    return f'<link rel="stylesheet" href="{esc(versioned_asset_url(relative, root))}">'
 
 
 def page_stylesheet(slug: str, root: str) -> str:
@@ -841,50 +844,16 @@ def render_contact(site: dict, root: str = "") -> str:
     )
 
 
-def fmt_num(value) -> str:
-    number = float(value)
-    return str(int(number)) if number.is_integer() else str(number)
-
-
-def tagline_lines(tagline: str) -> str:
-    parts = [part.strip() for part in tagline.split(".") if part.strip()]
-    return "<br>".join(esc(part + ".") for part in parts)
-
-
-def board_item_style(board: dict) -> str:
-    parts = [f"--x: {fmt_num(board['x'])}%"]
-    if "y" in board:
-        parts.append(f"--y: {fmt_num(board['y'])}%")
-    else:
-        parts.append(f"--bottom: {fmt_num(board['bottom'])}%")
-    parts.append(f"--tilt: {fmt_num(board['tilt'])}deg")
-    return "; ".join(parts) + ";"
-
-
 def render_board_card(card: dict, templates: dict[str, str]) -> str:
     board = card["board"]
     family = card["family"]
-    item_class = {
-        "nature": " board-item--nature",
-        "software": " board-item--software",
-        "neutral": " board-item--neutral board-item--bottom",
-    }[family]
     item_id = f' id="{esc(board["id"])}"' if board.get("id") else ""
     scrap = {"nature": "sign", "software": "monitor", "neutral": "plain"}[family]
-
-    anchor = board["anchor"]
-    if anchor == "perch":
-        robin = board["robin"]
-        robin_style = f"--robin-tilt: {fmt_num(robin['tilt'])}deg"
-        if robin["flip"]:
-            robin_style += "; --robin-flip: -1"
-        rig = render_template(
-            templates["perch"], {"ROBIN_STYLE": robin_style, "ROOT": ""}
-        )
-    elif anchor == "lanyard":
-        rig = templates["lanyard"]
-    else:
-        rig = ""
+    is_collaborations = card["slug"] == "collaborations"
+    kicker = (
+        "" if is_collaborations
+        else f'<span class="card-kicker">{esc(card["kicker"])}</span>'
+    )
 
     mark = card.get("mark", "")
     mark_html = ""
@@ -903,16 +872,14 @@ def render_board_card(card: dict, templates: dict[str, str]) -> str:
     return render_template(
         templates["board_card"],
         {
-            "ITEM_CLASS": item_class,
+            "FAMILY": esc(family),
             "ITEM_ID": item_id,
-            "ITEM_STYLE": board_item_style(board),
-            "RIG": rig,
             "SCRAP": scrap,
             "MARK": esc(mark),
             "MARK_HTML": mark_html,
             "SLUG": esc(card["slug"]),
-            "KICKER": esc(card["kicker"]),
-            "TITLE": esc(card["title"]),
+            "KICKER_HTML": kicker,
+            "TITLE": esc(card["kicker"] if is_collaborations else card["title"]),
         },
     )
 
@@ -1109,8 +1076,6 @@ def build() -> None:
     card_template = read_template("card.html")
     board_templates = {
         "board_card": read_template("partials/board-card.html"),
-        "perch": read_template("partials/perch.html"),
-        "lanyard": read_template("partials/lanyard.html"),
         "standards_mark": read_template("partials/standards-mark.html"),
     }
 
@@ -1143,25 +1108,24 @@ def build() -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(page, encoding="utf-8")
 
-    board_order = {"nature": 0, "software": 1, "neutral": 2}
-    board_cards = "".join(
-        render_board_card(card, board_templates)
-        for card in sorted(
-            (card for card in cards if card.get("hub", True)),
-            key=lambda card: (
-                board_order[card["family"]],
-                card["board"].get("y", 100),
-                card["board"]["x"],
-            ),
-        )
-    )
+    board_cards = {"software": [], "nature": [], "neutral": []}
+    for card in cards:
+        if card.get("hub", True):
+            board_cards[card["family"]].append(render_board_card(card, board_templates))
+
+    collaborations = next(card for card in cards if card["slug"] == "collaborations")
+    invitation_title = markdown_to_text(card_markdown(collaborations, "summary.md"))
+    invitation_body = markdown_to_html(card_markdown(collaborations, "homepage.md"))
     index_body = render_template(
         index_template,
         {
             "SITE_NAME": esc(site["name"]),
             "TAGLINE": esc(site["tagline"]),
-            "TAGLINE_LINES": tagline_lines(site["tagline"]),
-            "BOARD_CARDS": board_cards,
+            "INVITATION_TITLE": esc(invitation_title),
+            "INVITATION_BODY": invitation_body,
+            "SOFTWARE_CARDS": "".join(board_cards["software"]),
+            "NATURE_CARDS": "".join(board_cards["nature"]),
+            "NEUTRAL_CARDS": "".join(board_cards["neutral"]),
         },
     )
     hub_page = render_template(
@@ -1174,6 +1138,7 @@ def build() -> None:
             "FOOTER": render_footer(site, year),
             "THEME_CSS": stylesheet_link("assets/css/theme.css", ""),
             "BOARD_CSS": stylesheet_link("assets/css/board.css", ""),
+            "BOARD_JS": esc(versioned_asset_url("assets/js/board.js", "")),
         },
     )
     (DIST / "index.html").write_text(hub_page, encoding="utf-8")

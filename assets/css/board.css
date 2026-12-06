@@ -1,470 +1,288 @@
-/* Portfolio hub — the yin-yang field board.
-   Shared palette, type, topbar and footer live in theme.css. */
-
-/* Notes and cards -------------------------------------------------------- */
-
-.scrap {
-  position: relative;
-  padding: 24px 24px 22px;
-  border-radius: 4px 12px 5px 10px;
-  background: var(--cream);
-  box-shadow: 0 12px 28px rgba(47, 39, 20, 0.15);
-  transform: rotate(var(--tilt, 0deg));
-}
-
-.scrap--monitor {
-  border-top: 4px solid var(--software);
-}
-
-.scrap--sign {
-  border-top: 4px solid var(--nature-dark);
-}
-
-.scrap--plain {
-  border-top: 4px solid var(--ochre);
-}
-
-.scrap .card-kicker {
-  margin: 0 0 4px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.scrap .card-title {
-  margin: 0;
-  font-family: var(--hand);
-  font-size: 1.62rem;
-  font-weight: 400;
-  line-height: 1.05;
-}
-
-/* Software reads as the formal half of the board. */
-.scrap--monitor .card-title {
-  font-family: var(--serif);
-  font-size: 1.32rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.15;
-}
-
-.hang-rig {
-  display: block;
-  flex: 0 0 auto;
-  width: 100px;
-  height: 70px;
-  overflow: visible;
-}
-
-.hang-rig--perch {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 120px;
-  height: auto;
-}
-
-.hang-rig--perch svg {
-  display: block;
-  width: 120px;
-  height: 36px;
-  margin-top: -4px;
-  overflow: visible;
-}
-
-.card-eye {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  width: 13px;
-  height: 13px;
-  border: 3px solid var(--ochre);
-  border-radius: 50%;
-  background: var(--sand);
-  transform: translateX(-50%);
-}
-
-.robin-img {
-  display: block;
-  width: 104px;
-  height: 132px;
-  object-fit: contain;
-  object-position: bottom center;
-  transform: translateY(var(--robin-drop, 2px))
-             rotate(var(--robin-tilt, 0deg))
-             scaleX(var(--robin-flip, 1));
-  transform-origin: bottom center;
-  filter: drop-shadow(0 6px 10px rgba(47, 39, 20, 0.16));
-}
-
-.robin-img--sm {
-  width: 56px;
-  height: 72px;
-}
-
-/* Poster board ----------------------------------------------------------- */
+/* Portfolio hub. Shared palette, type and chrome live in theme.css. */
 
 body.dir-a {
   display: flex;
   flex-direction: column;
-  height: 100svh;
-  overflow: hidden;
-  background-color: var(--sand);
+  min-height: 100svh;
 }
 
-.dir-a .topbar--fixed {
-  flex: 0 0 auto;
-}
-
-.page {
-  display: flex;
-  flex: 1 1 auto;
-  min-height: 0;
-}
-
-.board-viewport {
-  display: flex;
-  flex: 1 1 auto;
-  align-items: center;
-  min-height: 0;
-  padding: 16px 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--ochre) transparent;
-}
-
-.board-viewport:focus-visible {
-  outline: 2px dashed var(--ochre);
-  outline-offset: -6px;
+.dir-a .page {
+  flex: 1;
+  background: var(--cream);
 }
 
 .board {
   position: relative;
-  flex: 0 0 auto;
-  height: 100%;
-  aspect-ratio: 16 / 9;
-  margin: 0 auto;
-  background: url("../general/board-background.jpg") center / cover no-repeat;
-  container-type: size;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: 22px;
+  background: radial-gradient(ellipse at 53% 42%, #fffaf0, #ede5d2 61%, #e0d1b3);
 }
 
-.board-item {
-  position: absolute;
-  top: var(--y);
-  left: var(--x);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 28cqh;
-}
-
-.board-item--software {
-  width: 20cqh;
-}
-
-.board-item--neutral {
-  width: 26cqh;
-}
-
-/* Collaborations is the point of the board, so its card is the largest
-   thing on it. The x in card.json keeps it centred at the wider size. */
-.board #collaborate {
-  width: 36cqh;
-}
-
-.board #collaborate .scrap {
-  padding: 2.8cqh 2.9cqh 2.6cqh;
-  border-top-width: 1.1cqh;
-  box-shadow: 0 18px 38px rgba(47, 39, 20, 0.2);
-}
-
-.board #collaborate .card-kicker {
-  margin-bottom: 0.8cqh;
-  font-size: 1.5cqh;
-}
-
-.board #collaborate .card-title {
-  font-size: 3.6cqh;
-}
-
-.board-item--bottom {
-  top: auto;
-  bottom: var(--bottom, 2%);
-}
-
-.board-item--bottom .scrap {
-  transform-origin: bottom center;
-}
-
-.board-item .scrap {
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 2cqh 2.1cqh;
-  color: inherit;
-  text-decoration: none;
-  transition: transform 160ms ease, box-shadow 160ms ease;
-}
-
-/* Hanging cards pivot from the grommet, so the twine stays connected. */
-.board-item:not(.board-item--neutral) .scrap {
-  transform-origin: top center;
-}
-
-.board .scrap--monitor,
-.board .scrap--sign,
-.board .scrap--plain {
-  border-top-width: 0.6cqh;
-}
-
-/* Software notes share a narrow, tall container with no punched hole and a
-   per-page artifact mark above the text. The QR mark is the Talks artifact. */
-.board-item--software .scrap {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  aspect-ratio: 0.92;
-  padding: 2.4cqh 2.1cqh 2.2cqh;
-}
-
-.board .scrap--monitor {
-  border-top-width: 0.9cqh;
-}
-
-.board-item--software .scrap::before {
-  content: "";
-  width: 6.2cqh;
-  height: 3.1cqh;
-  margin-bottom: 0.8cqh;
-  background: url("../icons/conference-badge-mark.svg") left top / contain
-    no-repeat;
-}
-
-.board-item--software .scrap[data-mark="conference-badge"]::before {
-  width: 4.2cqh;
-  height: 5.3cqh;
-}
-
-.board-item--software .scrap[data-mark="github-logo"]::before {
-  width: 4.8cqh;
-  height: 4.8cqh;
-  background-image: url("../icons/github.svg");
-}
-
-.board-item--software .scrap[data-mark="cpp-logo"]::before {
-  width: 4.4cqh;
-  height: 5cqh;
-  background-image: url("../icons/cpp-logo.svg");
-}
-
-.board-item--software .scrap[data-mark="cpp-logo"] .card-kicker {
-  font-size: 1.05cqh;
-  letter-spacing: 0.08em;
-  line-height: 1.35;
-}
-
-/* The Standards card carries the combined badge as its mark: a compact
-   lanyard tag with the robin on the clip. Its top edge is split like the
-   page sheet — software blue on the left, nature olive on the right. */
-.board-item--software .scrap[data-mark="standards-badge"] {
-  border-top-color: transparent;
-  background:
-    linear-gradient(90deg, var(--software) 0 50%, var(--nature-dark) 50% 100%)
-      top / 100% 0.9cqh no-repeat,
-    var(--cream);
-  background-origin: border-box;
-  background-clip: border-box;
-}
-
-.board-item--software .scrap[data-mark="standards-badge"]::before {
-  display: none;
-}
-
-.board-item--software .scrap[data-mark="standards-badge"] .card-kicker {
-  font-size: 1.05cqh;
-  letter-spacing: 0.08em;
-  line-height: 1.35;
-}
-
-.board-item--software .scrap .standards-mark {
+.board-portrait {
   position: relative;
-  display: block;
-  flex: 0 0 auto;
-  width: 4.8cqh;
-  aspect-ratio: 72 / 100;
-  margin-bottom: 0.8cqh;
+  width: min(100%, 360px);
+  margin: max(-63px, -17.5vw) auto 0;
 }
 
-.board-item--software .scrap .standards-mark-svg {
-  display: block;
+.board-portrait img {
   width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.board-item--software .scrap .standards-mark-robin {
-  position: absolute;
-  top: -8%;
-  left: 50%;
-  width: 48%;
   height: auto;
-  margin: 0;
-  border-radius: 0;
-  box-shadow: none;
-  filter: drop-shadow(0 2px 3px rgba(47, 39, 20, 0.16));
-  transform: translateX(-50%);
+  mask-image: linear-gradient(#000 80%, transparent 99%);
 }
 
-.board-item--software .card-eye {
-  display: none;
-}
-
-/* Nature notes keep the robin perch above the card, and each one carries its
-   own mark beside the text, the way the software notes carry theirs. */
-.board-item--nature .scrap {
-  display: grid;
-  grid-template-columns: 5.2cqh minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  column-gap: 1.2cqh;
-  align-items: center;
-}
-
-.board-item--nature .scrap::before {
-  content: "";
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  justify-self: center;
-  align-self: center;
-  width: 5cqh;
-  height: 5cqh;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: contain;
-  opacity: 0.95;
-}
-
-.board-item--nature .scrap .card-kicker {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: end;
-}
-
-.board-item--nature .scrap .card-title {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: start;
-}
-
-.board-item--nature .scrap[data-mark="ringing-station"]::before {
-  width: 2.8cqh;
-  height: 5.2cqh;
-  background-image: url("../icons/bird-ring.svg");
-}
-
-.board-item--nature .scrap[data-mark="podcast-logo"]::before {
-  width: 4cqh;
-  height: 5.2cqh;
-  background-image: url("../general/closing_on_birds_logo.png");
-}
-
-.board-item--nature .scrap[data-mark="rescue"]::before {
-  background-image: url("../icons/rescue.svg");
-}
-
-.board-item--nature .scrap[data-mark="book"]::before {
-  background-image: url("../icons/book.svg");
-}
-
-.board-item--nature .scrap[data-mark="learning-aid"]::before {
-  background-image: url("../icons/learning-aid.svg");
-}
-
-.board .scrap .card-kicker {
-  margin: 0 0 0.5cqh;
-  font-size: 1.35cqh;
-  letter-spacing: 0.14em;
-}
-
-.board .scrap .card-title {
-  margin: 0;
-  font-size: 2.8cqh;
-  line-height: 1.02;
-}
-
-.board .card-eye {
-  top: 0.7cqh;
-  width: 1.7cqh;
-  height: 1.7cqh;
-  border-width: 0.38cqh;
-}
-
-.board .hang-rig--lanyard {
-  width: 9cqh;
-  height: 7.5cqh;
-}
-
-.board .hang-rig--perch {
-  width: 13.3cqh;
-}
-
-.board .hang-rig--perch svg {
-  width: 13.3cqh;
-  height: 3.99cqh;
-}
-
-.board .robin-img--sm {
-  width: 6.2cqh;
-  height: 8cqh;
-}
-
-.board-tagline {
+.board-hotspot:not([hidden]) {
   position: absolute;
-  top: 2%;
-  left: 36%;
-  z-index: 6;
-  width: max-content;
-  margin: 0;
-  padding: 1.6cqh 2.1cqh;
-  border: 0.4cqh solid var(--gold);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 1.35cqh;
-  line-height: 1.5;
-  letter-spacing: 0.14em;
+  z-index: 2;
+  display: grid;
+  place-items: end center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  color: var(--hotspot-color);
+  background: transparent;
+  cursor: pointer;
+  font: 700 0.75rem/1 var(--mono);
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.board a.scrap:hover,
-.board a.scrap:focus-visible {
-  transform: rotate(var(--tilt, 0deg)) translateY(-0.5cqh);
-  box-shadow: 0 20px 38px rgba(47, 39, 20, 0.24);
+.board-hotspot--software {
+  --hotspot-color: var(--software);
+  top: 51%;
+  left: 43%;
+  width: 18%;
+  height: 13%;
 }
 
-.board a.scrap:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 0.4cqh;
+.board-hotspot--nature {
+  --hotspot-color: var(--nature-dark);
+  top: 29%;
+  left: 70%;
+  width: 26%;
+  height: 19%;
 }
 
-html.using-pointer .board-viewport:focus-visible,
-html.using-pointer .board a.scrap:focus-visible {
-  outline: none;
+.board-hotspot > span {
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: var(--cream);
+  box-shadow: 0 2px 7px rgba(47, 39, 20, 0.25);
+  transform: translateY(45%);
+}
+
+.board-hotspot:is(:hover, [aria-pressed="true"]) > span {
+  color: var(--cream);
+  background: var(--hotspot-color);
+}
+
+.board-tags {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: min(calc(100% - 28px), 400px);
+  margin: 8px auto 0;
+  transition: transform 320ms ease, visibility 320ms;
+}
+
+.board-tags--software { --closed-x: calc(-50vw - 55%); }
+.board-tags--nature { --closed-x: calc(50vw + 55%); }
+
+@media (width < 46rem) {
+  .board[data-active] .board-tags {
+    position: absolute;
+    z-index: 3;
+    inset-inline: 0;
+    bottom: 12px;
+    transform: translateX(var(--closed-x));
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .board[data-active="software"] .board-tags--software,
+  .board[data-active="nature"] .board-tags--nature {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
+
+.scrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 8px;
+  border-top: 3px solid var(--ochre);
+  border-radius: 5px 8px 5px 8px;
+  color: var(--ink);
+  background: var(--cream);
+  box-shadow: 0 3px 8px rgba(47, 39, 20, 0.15);
+  text-align: center;
+  text-decoration: none;
+}
+
+.scrap--sign { border-top-color: var(--nature-dark); }
+.scrap--monitor { border-top-color: var(--software); }
+.scrap .card-title { font: 400 1rem/1.05 var(--hand); }
+.scrap--monitor .card-title { font: 700 0.9rem/1.15 var(--serif); }
+.scrap .card-kicker, .scrap .standards-mark { display: none; }
+
+.scrap:hover .card-title { text-decoration: underline; }
+
+:is(.board-hotspot, .scrap):focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+.board-invitation {
+  display: grid;
+  align-items: center;
+  gap: 15px;
+  padding: 18px max(18px, calc((100% - 1080px) / 2)) 22px;
+  border-top: 1px solid var(--rule);
+  background: #f1e8d5;
+}
+
+.board-invitation h2 {
+  margin: 0 0 6px;
+  font: 700 clamp(1.25rem, 3vw, 1.8rem)/1.15 var(--serif);
+}
+
+.board-invitation p {
+  margin: 0;
+  font: 0.875rem/1.45 system-ui, sans-serif;
+}
+
+.board-actions {
+  display: grid;
+  gap: 8px;
+}
+
+#collaborate .scrap {
+  position: relative;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 14px 16px 9px;
+  border-top-width: 5px;
+  box-shadow: 0 4px 14px rgba(47, 39, 20, 0.18);
+}
+
+#collaborate .scrap::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--ochre);
+  border-radius: 50%;
+  background: var(--sand);
+}
+
+#collaborate .scrap::after {
+  content: "→" / "";
+}
+
+#collaborate .card-title { font-size: 1.45rem; }
+
+@media (min-width: 46rem) {
+  .board { padding-bottom: 0; }
+  .board-portrait { width: min(47%, 367px); margin-top: -64px; }
+
+  .board .board-tags {
+    position: absolute;
+    top: 50%;
+    bottom: auto;
+    inset-inline: auto;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: clamp(145px, 20%, 185px);
+    margin: 0;
+  }
+
+  .board .board-tags--software { left: max(3%, calc(50% - 460px)); }
+  .board .board-tags--nature { right: max(3%, calc(50% - 460px)); }
+
+  .board .board-tags {
+    transform: translate(0, -50%);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .board[data-active="software"] .board-tags--software {
+    transform: translate(clamp(20px, 3.8vw, 42px), -50%);
+  }
+
+  .board[data-active="nature"] .board-tags--nature {
+    transform: translate(clamp(-42px, -3.8vw, -20px), -50%);
+  }
+
+  .board-item--software .scrap,
+  .board-item--nature .scrap {
+    grid-template-columns: 24px minmax(0, 1fr);
+    display: grid;
+    gap: 2px 8px;
+    min-height: 48px;
+    text-align: left;
+  }
+
+  .board-tags .card-kicker {
+    display: block;
+    grid-column: 2;
+    align-self: end;
+    color: var(--muted);
+    font: 0.6rem/1.1 var(--mono);
+    text-transform: uppercase;
+  }
+
+  .board-tags .card-title {
+    grid-column: 2;
+    align-self: start;
+  }
+
+  .board-tags .scrap::before,
+  .board-tags .standards-mark {
+    display: block;
+    grid-area: 1 / 1 / span 2;
+    width: 24px;
+    height: 24px;
+    background: var(--card-icon) center / contain no-repeat;
+  }
+
+  .board-tags .scrap::before { content: ""; }
+  .board-tags .standards-mark { position: relative; }
+  .board-tags .standards-mark-svg { width: 100%; height: 100%; }
+  .board-tags .standards-mark-robin {
+    position: absolute;
+    top: -2px;
+    left: 34%;
+    width: 8px;
+  }
+
+  .scrap[data-mark="standards-badge"] {
+    border-top: 0;
+    background: linear-gradient(90deg, var(--software) 50%, var(--nature-dark) 50%) top / 100% 3px no-repeat, var(--cream);
+  }
+
+  .board-tags .scrap[data-mark="standards-badge"]::before { display: none; }
+  .scrap[data-mark="github-logo"] { --card-icon: url("../icons/github.svg"); }
+  .scrap[data-mark="cpp-logo"] { --card-icon: url("../icons/cpp-logo.svg"); }
+  .scrap[data-mark="conference-badge"] { --card-icon: url("../icons/conference-badge-mark.svg"); }
+  .scrap[data-mark="ringing-station"] { --card-icon: url("../icons/bird-ring.svg"); }
+  .scrap[data-mark="podcast-logo"] { --card-icon: url("../general/closing_on_birds_logo.png"); }
+  .scrap[data-mark="rescue"] { --card-icon: url("../icons/rescue.svg"); }
+  .scrap[data-mark="book"] { --card-icon: url("../icons/book.svg"); }
+  .scrap[data-mark="learning-aid"] { --card-icon: url("../icons/learning-aid.svg"); }
+
+  .board-invitation {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 30%);
+    gap: 24px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .board a.scrap {
-    transition: none;
-  }
-
-  .board a.scrap:hover,
-  .board a.scrap:focus-visible {
-    transform: rotate(var(--tilt, 0deg));
-  }
+  .board .board-tags { transition: none; }
 }

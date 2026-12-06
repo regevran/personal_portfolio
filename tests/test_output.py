@@ -15,7 +15,12 @@ class OutputValidationTest(unittest.TestCase):
         hub = (DIST / "index.html").read_text(encoding="utf-8")
         self.assertIn('class="board"', hub)
         self.assertIn('class="board-item', hub)
-        self.assertIn("board-background", (DIST / "assets" / "css" / "board.css").read_text())
+        portrait = "assets/general/ran-owl-macintosh.png"
+        self.assertIn(f'src="{portrait}"', hub)
+        self.assertTrue((DIST / portrait).is_file())
+        for group in ("software", "nature"):
+            self.assertIn(f'aria-controls="board-{group}"', hub)
+            self.assertIn(f'id="board-{group}"', hub)
         self.assertNotIn('class="card-grid"', hub)
 
     def test_hub_nature_cards_have_their_own_marks(self):
@@ -526,14 +531,15 @@ class OutputValidationTest(unittest.TestCase):
         board_css = (DIST / "assets" / "css" / "board.css").read_text(
             encoding="utf-8"
         )
-        self.assertIn(".board #collaborate", board_css)
-        self.assertIn("width: 36cqh", board_css)
+        self.assertIn("#collaborate .scrap", board_css)
 
         hub = (DIST / "index.html").read_text(encoding="utf-8")
         self.assertEqual(hub.count('class="board-item'), 9)
         self.assertEqual(hub.count("board-item--neutral"), 1)
         self.assertIn('id="collaborate"', hub)
-        self.assertIn("--x: 39.9%", hub)
+        self.assertIn('id="board-invitation-title"', hub)
+        self.assertIn("I am looking for work where technology meets the living world.", hub)
+        self.assertIn('<span class="card-title">Work with me</span>', hub)
         self.assertIn('href="collaborations/index.html"', hub)
         self.assertNotIn('href="about/index.html"', hub)
 
