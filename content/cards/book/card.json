@@ -2,7 +2,7 @@
   "title": "Birds of Israel Index",
   "kicker": "Print",
   "family": "nature",
-  "order": 7,
+  "order": 8,
   "status": "ready",
   "mark": "book",
   "audio": null,
@@ -24,7 +24,7 @@
     {
       "type": "book",
       "pdf": "assets/documents/birds-of-israel-index.pdf",
-      "note": "5.0 MB · 98 pages",
+      "note": "5.0 MB \u00b7 98 pages",
       "page_offset": 6,
       "numbered_pages": 87
     }

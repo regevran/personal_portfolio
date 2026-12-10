@@ -1,0 +1,23 @@
+{
+  "title": "C++ standards",
+  "kicker": "ISO · WG21",
+  "family": "software",
+  "order": 2,
+  "status": "ready",
+  "mark": "cpp-logo",
+  "style": "standards",
+  "page_class": "card-page--standards",
+  "audio": null,
+  "blocks": [
+    {
+      "type": "prose",
+      "src": "wg21.md"
+    },
+    {
+      "type": "papers",
+      "select": {
+        "collection": "cpp-standards"
+      }
+    }
+  ]
+}

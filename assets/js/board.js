@@ -1,59 +1,54 @@
 (function () {
-  const board = document.querySelector('.board');
-  if (!board) return;
+  const panelsRoot = document.querySelector(".hub-panels");
+  if (!panelsRoot) return;
 
-  const desktop = window.matchMedia('(min-width: 46rem)');
-  const buttons = [...board.querySelectorAll('.board-hotspot')];
-  const menus = new Map(buttons.map((button) => [
-    button.dataset.family,
-    document.getElementById(button.getAttribute('aria-controls')),
-  ]));
-  let pinned = '';
-  let hovered = '';
+  const tablist = document.querySelector(".family-switch");
+  const tabs = [...document.querySelectorAll('.family-switch [role="tab"]')];
+  const panels = new Map(
+    tabs.map((tab) => [
+      tab.dataset.family,
+      document.getElementById(tab.getAttribute("aria-controls")),
+    ]),
+  );
+  let active = "software";
 
   function render() {
-    const active = hovered || pinned;
-    board.dataset.active = active;
-    for (const button of buttons) {
-      const family = button.dataset.family;
-      button.setAttribute('aria-pressed', String(pinned === family));
-      menus.get(family).inert = !desktop.matches && family !== active;
+    panelsRoot.dataset.active = active;
+    for (const tab of tabs) {
+      const family = tab.dataset.family;
+      const selected = family === active;
+      const panel = panels.get(family);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panel.hidden = !selected;
+      panel.inert = !selected;
     }
   }
 
-  for (const button of buttons) {
-    const family = button.dataset.family;
-    const menu = menus.get(family);
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      pinned = pinned === family ? '' : family;
-      hovered = '';
-      render();
-    });
-
-    button.addEventListener('pointerenter', (event) => {
-      if (event.pointerType !== 'mouse') return;
-      hovered = family;
-      render();
-    });
-    for (const target of [button, menu]) {
-      target.addEventListener('pointerleave', (event) => {
-        if (event.pointerType !== 'mouse' || hovered !== family) return;
-        if (button.contains(event.relatedTarget) || menu.contains(event.relatedTarget)) return;
-        hovered = '';
-        render();
-      });
-    }
-  }
-
-  board.addEventListener('keydown', (event) => {
-    if (event.key !== 'Escape' || !board.dataset.active) return;
-    const button = buttons.find((item) => item.dataset.family === board.dataset.active);
-    pinned = '';
-    hovered = '';
+  function select(family, moveFocus) {
+    active = family;
     render();
-    button.focus();
+    if (moveFocus) {
+      tabs.find((tab) => tab.dataset.family === family).focus();
+    }
+  }
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => select(tab.dataset.family));
+  }
+
+  tablist.addEventListener("keydown", (event) => {
+    const index = tabs.findIndex((tab) => tab.dataset.family === active);
+    let next = null;
+    if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+    else if (event.key === "ArrowLeft")
+      next = (index - 1 + tabs.length) % tabs.length;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = tabs.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    select(tabs[next].dataset.family, true);
   });
-  desktop.addEventListener('change', render);
+
   render();
 })();

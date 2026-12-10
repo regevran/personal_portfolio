@@ -5,6 +5,13 @@ is `.ai/design-brief.md`.
 
 ## Next
 
+- [ ] Prune the superseded hub leftovers: remove `ran-owl-macintosh.png` (unused
+  after the mobile-first hub) and, if the original board studies are no longer
+  needed, `board-background.jpg`; remove the legacy `board` placement fields
+  (`x`, `y`, `bottom`, `tilt`, `anchor`, `robin`) from the remaining cards and
+  the validator (placement is no longer required). Also remove the dead
+  `templates/partials/perch.html` and `lanyard.html` and the unused
+  `assets/icons/lanyard.svg`.
 - [ ] Decide whether Learning Aid moves to the software family — it is a
   software project more than a birding one.
 - [ ] Standards: refine the TC 331 copy and confirm the four working-group

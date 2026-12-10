@@ -1,23 +1,23 @@
-# Design brief — the yin-yang field board
+# Design brief — the field-notebook portfolio
 
-Date: 2026-11-08. Last reviewed: 2026-12-03.
+Date: 2026-11-08. Last reviewed: 2026-12-10.
 
-The board is the site hub; every card links to a page. All ten card pages are
-designed, nine of them on the board. Open work lives in
+The mobile-first hub is the site entry; every card links to a page. All ten card
+pages are designed, nine of them linked from the hub. Open work lives in
 [`../TODO.md`](../TODO.md).
 
 ## Direction
 
 A **dirty field notebook collage**: one dirty ink image as the whole page,
 with the data placed on top. Nothing else — no separate page texture, no taped
-photo frame, no tape. The pages are notes on the board, not a grid.
+photo frame, no tape. The pages are notes from the field, not a grid.
 
 The card page is the **opened note**: a cream sheet on the same sand field,
-with the board's kicker, title, family colour and fixed topbar/footer.
+with the hub's kicker, title, family colour and fixed topbar/footer.
 
 **Constraints.** Static HTML/CSS with no runtime network; English; book palette
 and type; one bundled OFL font; motion stays light, with a reduced-motion
-fallback. The board was the first surface; card pages reuse its palette and
+fallback. The hub was the first surface; card pages reuse its palette and
 type.
 
 ## Palette
@@ -36,22 +36,23 @@ type.
 
 ## Typography
 
-- Display, kickers and metadata: `Noto Sans Mono`.
+- Kickers, metadata and navigation: `Noto Sans Mono`.
 - Prose: `Noto Serif`.
-- Handwritten labels and nature/neutral card titles: Patrick Hand (bundled,
-  OFL). Software titles use the formal serif.
-- Fallbacks: `ui-monospace`, Georgia, cursive.
+- Display headings, note labels and nature/neutral card titles: Quintessential
+  (bundled, OFL) — a calligraphic serif; warm and playful without reading as
+  handwriting. Software titles use the formal serif.
+- Fallbacks: `ui-monospace`, Palatino/Georgia for the display face, Georgia for
+  prose.
 
 ## Source artwork
 
 The Canva SVG is a flattened export, not separable artwork, but it contained
 the pieces used here:
 
-- `assets/general/board-background.jpg` — the **1600 × 900 poster
+- `assets/general/board-background.jpg` — the old **1600 × 900 poster
   background**: the dirty ink yin-yang with the sharp Ran + owl cutout baked in
-  at 380 px wide, placed at (647, 118). The owl's eye lands at (927.5, 285) on
-  the yin-yang's light eye; the whole group is shifted 120 px right to give
-  nature more room.
+  at 380 px wide. The mobile-first hub no longer uses it; it remains the
+  original board study's backdrop.
 - `assets/general/closing_on_birds_robin.png` — the transparent European
   robin (359 × 356 RGBA), used on the board and the N03 study.
 - `design/assets/img/ran-otus.png`, `design/assets/textures/ink-yinyang.jpg` —
@@ -63,9 +64,10 @@ the pieces used here:
 
 The earlier `bird-circuit` motif was rejected and removed.
 
-## Board
+## Board (superseded 2026-12-10)
 
-The hub is a **16:9 poster**, not a scrolling document:
+The original hub is a **16:9 poster**, not a scrolling document. It is kept
+here as the design record; the mobile-first hub below replaces it.
 
 1. `board-background.jpg` — the dirty ink field with the cutout.
 2. The data on top: a tagline note and nine title-only cards placed around the
@@ -106,13 +108,41 @@ bottom row's 2% bottom spacing.
 **Files.** `design/index.html` (chooser), `design/direction-a.html` (board),
 `design/hooks.html` (anchor studies), `design/assets/`.
 
+## Hub — mobile-first (built 2026-12-10)
+
+The 16:9 board above is superseded. The hub is study **B** from
+`design/hub-options/`, built in `templates/index.html`, `assets/css/board.css`
+and `assets/js/board.js`:
+
+1. Portrait first, then the **Work with me** invitation — the headline and the
+   Collaborations button. The answer to “what do you want from me?” comes
+   before the project lists; the scope paragraph lives at the top of the
+   Collaborations page.
+2. A visible **Tech/Nature** switch at every width shows one family at a time,
+   centred under the hero. The two interests are always named on screen, so
+   nothing depends on guessing which part of the photo is clickable. The switch
+   is a tablist with arrow-key support; without JavaScript both families are
+   shown.
+3. The **conference badge** (Tech) and **robin on a perch** (Nature) are the
+   family marks. No arrows on the portrait, the family heads or the work card.
+4. Portrait: `assets/ringing/otus_scops_1.jpeg` (R2), unadorned. No vintage
+   Macintosh and no device illustration or overlay — the photograph stays
+   simple. Tech and Nature are carried by the family marks, not by props in the
+   image.
+5. The page sits on the dirty ink yin-yang texture
+   (`assets/general/dirty-background.jpg`, no cutout) under a sand veil, so the
+   field is visible without fighting the text.
+6. Each family's switch label, heading and summary live in
+   `content/families/<family>.md`; project rows and marks come from the cards
+   in order. The old board placement fields are no longer used for layout.
+
 ## Card pages
 
 Shared rules:
 
 - One cream sheet on the sand field; fixed topbar and footer, with the sheet
   scrolling between them.
-- Header: mono kicker, Patrick Hand title (formal serif on software pages),
+- Header: mono kicker, Quintessential title (formal serif on software pages),
   serif summary, and the page artifact at the top right. The sheet's top edge
   carries the family colour; a status badge is a small dashed stamp.
 - Prose is serif at a readable measure. Datasets use ledger rows; videos and
@@ -140,16 +170,23 @@ GitHub mark. Long descriptions start clamped with `More…` and expand to the
 full height; only one is open at a time. Hover pulls the card out slightly with
 a blue glow; there is no rotation.
 
-### Standards
+### Standards — WG21 and TC 331
 
-`assets/css/pages/standards.css`. Cream sheet with a split blue/olive top edge
-and the combined badge as the page artifact: blue and olive lanyard straps, a
-cream tag split between the committees, and the robin on the clip. A sand tab
-track holds **WG21 — C++** (default) and **TC 331 — Biodiversity**; the active
-tab is cream with its committee-coloured top edge. The choice persists in
-`sessionStorage` and the hash. WG21 keeps the paper cards with the official
-C++ logo in each rail; TC 331 is prose and a working-group ledger, with copy
-still in first draft. No ISO logo. `/cpp-standards/` redirects here.
+Split on 2026-12-10 into two pages sharing `assets/css/pages/standards.css`
+(via the card `style` field) and the `card-page--standards` class (via
+`page_class`):
+
+- **`/wg21/` — C++ standards.** Software-blue sheet edge, kicker `ISO · WG21`,
+  official C++ logo as the header artifact, then the split note-intro and the
+  paper cards with the C++ logo in each rail. Papers stay in the
+  `cpp-standards` collection.
+- **`/tc331/` — Biodiversity standards.** Olive sheet edge and `TC 331` kicker,
+  robin as the header artifact, the split note-intro and prose with the ISO/TC
+  331 link. It stays in the Tech panel — the standards work is the junction —
+  while its accents are nature olive.
+
+No ISO logo. `/standards/` and `/cpp-standards/` redirect to `/wg21/`. The old
+shared summary is gone; each page has its own lede and meta description.
 
 ### Talks
 

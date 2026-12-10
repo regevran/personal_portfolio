@@ -172,6 +172,46 @@ def card_markdown(card: dict, filename: str) -> Path:
     return path
 
 
+def markdown_string_to_html(text: str, root: str = "") -> str:
+    result = subprocess.run(
+        ["pandoc", "-f", "markdown+smart", "-t", "html5", "--wrap=none"],
+        input=text,
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return open_external_links_in_new_tabs(
+        rewrite_markdown_links(result.stdout.strip(), root)
+    )
+
+
+FAMILIES_DIR = ROOT / "content" / "families"
+
+
+def load_family(family: str, root: str = "") -> dict[str, str]:
+    """Read a hub family's label, title and summary from Markdown.
+
+    The file starts with `# Label`, then `## Title`, then the summary prose.
+    """
+    path = FAMILIES_DIR / f"{family}.md"
+    text = path.read_text(encoding="utf-8").strip()
+    match = re.fullmatch(
+        r"# (?P<label>[^\n]+)\n+## (?P<title>[^\n]+)\n+(?P<summary>.+)",
+        text,
+        re.DOTALL,
+    )
+    if not match:
+        raise SystemExit(
+            f"build.py: {path.relative_to(ROOT)} needs '# Label', "
+            "'## Title', then a summary"
+        )
+    return {
+        "label": match.group("label").strip(),
+        "title": match.group("title").strip(),
+        "summary": markdown_string_to_html(match.group("summary").strip(), root),
+    }
+
+
 def iso_date(value):
     """Return a date for sorting, or None when the value is absent/invalid."""
     if not value:
@@ -250,6 +290,7 @@ YOUTUBE_ICON = "assets/icons/youtube.svg"
 BOOK_ICON = "assets/icons/book.svg"
 DOWNLOAD_ICON = "assets/icons/download.svg"
 LEARNING_AID_ICON = "assets/icons/learning-aid.svg"
+ROBIN = "assets/general/closing_on_birds_robin.png"
 
 
 def paper_rail(paper: dict, root: str) -> str:
@@ -782,16 +823,10 @@ def render_card_mark(card: dict, root: str) -> str:
             f'src="{esc(asset_url(LEARNING_AID_ICON, root))}" '
             'alt="" aria-hidden="true">'
         )
-    if mark == "standards-badge":
-        return render_template(
-            read_template("partials/standards-badge.html"),
-            {
-                "ROBIN": esc(
-                    asset_url(
-                        "assets/general/closing_on_birds_robin.png", root
-                    )
-                )
-            },
+    if mark == "robin":
+        return (
+            f'<img class="robin-mark" src="{esc(asset_url(ROBIN, root))}" '
+            'alt="" aria-hidden="true">'
         )
     return ""
 
@@ -844,42 +879,38 @@ def render_contact(site: dict, root: str = "") -> str:
     )
 
 
-def render_board_card(card: dict, templates: dict[str, str]) -> str:
-    board = card["board"]
-    family = card["family"]
-    item_id = f' id="{esc(board["id"])}"' if board.get("id") else ""
-    scrap = {"nature": "sign", "software": "monitor", "neutral": "plain"}[family]
-    is_collaborations = card["slug"] == "collaborations"
-    kicker = (
-        "" if is_collaborations
-        else f'<span class="card-kicker">{esc(card["kicker"])}</span>'
-    )
+PROJECT_MARKS = {
+    "github-logo": GITHUB_ICON,
+    "cpp-logo": CPP_LOGO,
+    "conference-badge": "assets/icons/conference-badge-mark.svg",
+    "ringing-station": BIRD_RING,
+    "podcast-logo": "assets/general/closing_on_birds_logo.png",
+    "rescue": RESCUE_ICON,
+    "book": BOOK_ICON,
+    "learning-aid": LEARNING_AID_ICON,
+    "robin": ROBIN,
+}
 
+
+def render_project_row(card: dict, templates: dict[str, str]) -> str:
     mark = card.get("mark", "")
-    mark_html = ""
-    if mark == "standards-badge":
-        mark_html = render_template(
-            templates["standards_mark"],
-            {
-                "ROBIN": esc(
-                    asset_url(
-                        "assets/general/closing_on_birds_robin.png", ""
-                    )
-                )
-            },
+    if mark in PROJECT_MARKS:
+        mark_html = (
+            f'<img class="project-mark" '
+            f'src="{esc(asset_url(PROJECT_MARKS[mark], ""))}" '
+            'alt="" aria-hidden="true">'
         )
+    else:
+        mark_html = '<span class="project-mark" aria-hidden="true"></span>'
 
     return render_template(
-        templates["board_card"],
+        templates["project_row"],
         {
-            "FAMILY": esc(family),
-            "ITEM_ID": item_id,
-            "SCRAP": scrap,
-            "MARK": esc(mark),
+            "FAMILY": esc(card["family"]),
             "MARK_HTML": mark_html,
             "SLUG": esc(card["slug"]),
-            "KICKER_HTML": kicker,
-            "TITLE": esc(card["kicker"] if is_collaborations else card["title"]),
+            "KICKER": esc(card["kicker"]),
+            "TITLE": esc(card["title"]),
         },
     )
 
@@ -1054,6 +1085,27 @@ def render_block(block: dict, card_dir: Path, site: dict, root: str) -> str:
     raise SystemExit(f"build.py: unknown block type {block_type!r}")
 
 
+def write_redirect(slug: str, target: str, label: str, site_name: str) -> None:
+    directory = DIST / slug
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / "index.html").write_text(
+        "<!doctype html>\n"
+        '<html lang="en">\n'
+        "<head>\n"
+        '<meta charset="utf-8">\n'
+        f'<meta http-equiv="refresh" content="0; url={target}">\n'
+        f'<link rel="canonical" href="{target}">\n'
+        f"<title>{esc(label)} — {esc(site_name)}</title>\n"
+        "</head>\n"
+        "<body>\n"
+        '<p>This page moved to '
+        f'<a href="{target}">{esc(label)}</a>.</p>\n'
+        "</body>\n"
+        "</html>\n",
+        encoding="utf-8",
+    )
+
+
 def build() -> None:
     site = load_site()
     cards = load_cards()
@@ -1075,8 +1127,7 @@ def build() -> None:
     index_template = read_template("index.html")
     card_template = read_template("card.html")
     board_templates = {
-        "board_card": read_template("partials/board-card.html"),
-        "standards_mark": read_template("partials/standards-mark.html"),
+        "project_row": read_template("partials/project-row.html"),
     }
 
     def write_page(
@@ -1108,24 +1159,36 @@ def build() -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(page, encoding="utf-8")
 
-    board_cards = {"software": [], "nature": [], "neutral": []}
+    project_rows = {"software": [], "nature": []}
     for card in cards:
-        if card.get("hub", True):
-            board_cards[card["family"]].append(render_board_card(card, board_templates))
+        if card.get("hub", True) and card["family"] in project_rows:
+            project_rows[card["family"]].append(
+                render_project_row(card, board_templates)
+            )
 
+    families = {name: load_family(name) for name in ("software", "nature")}
     collaborations = next(card for card in cards if card["slug"] == "collaborations")
     invitation_title = markdown_to_text(card_markdown(collaborations, "summary.md"))
-    invitation_body = markdown_to_html(card_markdown(collaborations, "homepage.md"))
     index_body = render_template(
         index_template,
         {
             "SITE_NAME": esc(site["name"]),
             "TAGLINE": esc(site["tagline"]),
+            "INVITATION_KICKER": esc(collaborations["kicker"]),
             "INVITATION_TITLE": esc(invitation_title),
-            "INVITATION_BODY": invitation_body,
-            "SOFTWARE_CARDS": "".join(board_cards["software"]),
-            "NATURE_CARDS": "".join(board_cards["nature"]),
-            "NEUTRAL_CARDS": "".join(board_cards["neutral"]),
+            "INVITATION_LABEL": esc(collaborations["kicker"]),
+            "COLLABORATIONS_TITLE": esc(collaborations["title"]),
+            "PORTRAIT": esc(
+                asset_url("assets/ringing/otus_scops_1.jpeg", "")
+            ),
+            "SOFTWARE_LABEL": esc(families["software"]["label"]),
+            "SOFTWARE_TITLE": esc(families["software"]["title"]),
+            "SOFTWARE_SUMMARY": families["software"]["summary"],
+            "NATURE_LABEL": esc(families["nature"]["label"]),
+            "NATURE_TITLE": esc(families["nature"]["title"]),
+            "NATURE_SUMMARY": families["nature"]["summary"],
+            "SOFTWARE_CARDS": "".join(project_rows["software"]),
+            "NATURE_CARDS": "".join(project_rows["nature"]),
         },
     )
     hub_page = render_template(
@@ -1228,6 +1291,7 @@ def build() -> None:
                 "FAMILY": esc(card["family"]),
                 "TITLE": esc(card["title"]),
                 "SUMMARY": summary_html,
+                "PAGE_CLASS": esc(card.get("page_class", "")),
                 "MARK": render_card_mark(card, root),
                 "LOGO": render_logo(card, root),
                 "STATUS": status_badge(card["status"]),
@@ -1247,28 +1311,19 @@ def build() -> None:
             card_footer,
             card["slug"],
             page_stylesheet(
-                "holding" if card.get("holding") else card["slug"], root
+                card.get("style")
+                or ("holding" if card.get("holding") else card["slug"]),
+                root,
             ),
         )
 
-    # The C++ page became the Standards page; keep the old URL working.
-    redirect = DIST / "cpp-standards"
-    redirect.mkdir(parents=True, exist_ok=True)
-    (redirect / "index.html").write_text(
-        "<!doctype html>\n"
-        '<html lang="en">\n'
-        "<head>\n"
-        '<meta charset="utf-8">\n'
-        '<meta http-equiv="refresh" content="0; url=../standards/index.html">\n'
-        '<link rel="canonical" href="../standards/index.html">\n'
-        "<title>Standards — Ran Regev</title>\n"
-        "</head>\n"
-        "<body>\n"
-        '<p>This page moved to '
-        '<a href="../standards/index.html">Standards</a>.</p>\n'
-        "</body>\n"
-        "</html>\n",
-        encoding="utf-8",
+    # The old combined Standards page split into WG21 and TC 331; both old
+    # URLs point at the WG21 page.
+    write_redirect(
+        "cpp-standards", "../wg21/index.html", "C++ standards", site["name"]
+    )
+    write_redirect(
+        "standards", "../wg21/index.html", "C++ standards", site["name"]
     )
 
     (DIST / ".nojekyll").write_text("", encoding="utf-8")

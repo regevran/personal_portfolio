@@ -1,33 +1,76 @@
-<main class="page">
-  <h1 class="visually-hidden">{{SITE_NAME}} — {{TAGLINE}}</h1>
-  <div class="board">
-    <div class="board-portrait">
-      <img src="assets/general/ran-owl-macintosh.png" width="526" height="700"
-           alt="{{SITE_NAME}} holding a miniature Macintosh and an owl">
-      <button class="board-hotspot board-hotspot--software" type="button" data-family="software"
-              aria-controls="board-software" aria-pressed="false" hidden>
-        <span>Tech <span aria-hidden="true">→</span></span>
-      </button>
-      <button class="board-hotspot board-hotspot--nature" type="button" data-family="nature"
-              aria-controls="board-nature" aria-pressed="false" hidden>
-        <span><span aria-hidden="true">←</span> Nature</span>
-      </button>
+<main class="page hub">
+  <section class="hub-hero" aria-labelledby="invitation-title">
+    <div class="hub-portrait">
+      <img src="{{PORTRAIT}}" width="1512" height="2016"
+           alt="{{SITE_NAME}} holding a scops owl in the field">
     </div>
 
-    <nav id="board-software" class="board-tags board-tags--software" aria-label="Tech projects">
-{{SOFTWARE_CARDS}}
-    </nav>
-    <nav id="board-nature" class="board-tags board-tags--nature" aria-label="Nature projects">
-{{NATURE_CARDS}}
-    </nav>
-  </div>
-  <section class="board-invitation" aria-labelledby="board-invitation-title">
-    <div>
-      <h2 id="board-invitation-title">{{INVITATION_TITLE}}</h2>
-{{INVITATION_BODY}}
-    </div>
-    <div class="board-actions">
-{{NEUTRAL_CARDS}}
+    <div class="hub-invite">
+      <p class="invite-kicker">{{INVITATION_KICKER}}</p>
+      <h1 id="invitation-title">{{INVITATION_TITLE}}</h1>
+      <a class="work-card" href="collaborations/index.html">
+        <span>{{INVITATION_LABEL}}</span>
+        <span class="work-note">{{COLLABORATIONS_TITLE}}</span>
+      </a>
     </div>
   </section>
+
+  <div class="family-switch" role="tablist" aria-label="Project families">
+    <button type="button" role="tab" id="tab-software" aria-selected="true"
+            aria-controls="panel-software" data-family="software">
+      <img src="assets/icons/conference-badge.svg" alt=""> {{SOFTWARE_LABEL}}
+    </button>
+    <button type="button" role="tab" id="tab-nature" aria-selected="false"
+            aria-controls="panel-nature" data-family="nature" tabindex="-1">
+      <img src="assets/general/closing_on_birds_robin.png" alt=""> {{NATURE_LABEL}}
+    </button>
+  </div>
+
+  <div class="hub-panels" data-active="software">
+    <section class="hub-family" id="panel-software" role="tabpanel"
+             aria-labelledby="tab-software" data-family="software">
+      <header class="family-head">
+        <img class="family-badge" src="assets/icons/conference-badge.svg" alt="" aria-hidden="true">
+        <div class="family-copy">
+          <p class="family-eyebrow">{{SOFTWARE_LABEL}}</p>
+          <h2>{{SOFTWARE_TITLE}}</h2>
+          <div class="family-summary">{{SOFTWARE_SUMMARY}}</div>
+        </div>
+      </header>
+      <ul class="project-list">
+{{SOFTWARE_CARDS}}
+      </ul>
+    </section>
+
+    <section class="hub-family" id="panel-nature" role="tabpanel"
+             aria-labelledby="tab-nature" data-family="nature" hidden>
+      <header class="family-head">
+        <div class="perch" aria-hidden="true">
+          <img src="assets/general/closing_on_birds_robin.png" alt="">
+          <svg viewBox="0 0 120 36" focusable="false">
+            <path d="M8 4 C40 -4 86 10 112 2" fill="none" stroke="#5F6232" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M40 0 C46 -10 56 -12 62 -6" fill="none" stroke="#5F6232" stroke-width="3" stroke-linecap="round"/>
+            <path d="M54 -6 C54 -16 62 -22 68 -12 C72 -6 64 0 54 -6 Z" fill="#5F6232" opacity=".7"/>
+            <path d="M52 6 C54 20 54 30 55 40" fill="none" stroke="#5F6232" stroke-width="1.5"/>
+            <path d="M68 6 C66 20 66 30 65 40" fill="none" stroke="#5F6232" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="family-copy">
+          <p class="family-eyebrow">{{NATURE_LABEL}}</p>
+          <h2>{{NATURE_TITLE}}</h2>
+          <div class="family-summary">{{NATURE_SUMMARY}}</div>
+        </div>
+      </header>
+      <ul class="project-list">
+{{NATURE_CARDS}}
+      </ul>
+    </section>
+  </div>
+
+  <noscript>
+    <style>
+      .family-switch { display: none; }
+      .hub-family[hidden] { display: block; }
+    </style>
+  </noscript>
 </main>

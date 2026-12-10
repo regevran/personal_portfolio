@@ -2,8 +2,8 @@
    Loaded before board.css on the hub and before site.css on card pages. */
 
 @font-face {
-  font-family: "Patrick Hand";
-  src: url("../fonts/PatrickHand-Regular.ttf") format("truetype");
+  font-family: "Quintessential";
+  src: url("../fonts/Quintessential-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -24,7 +24,7 @@
   --rule: rgba(47, 39, 20, 0.2);
   --mono: "Noto Sans Mono", ui-monospace, "Liberation Mono", Consolas, monospace;
   --serif: "Noto Serif", Georgia, "Liberation Serif", serif;
-  --hand: "Patrick Hand", "Comic Sans MS", cursive;
+  --hand: "Quintessential", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 * {

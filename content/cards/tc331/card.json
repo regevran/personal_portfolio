@@ -1,0 +1,17 @@
+{
+  "title": "Biodiversity standards",
+  "kicker": "ISO · TC 331",
+  "family": "software",
+  "order": 3,
+  "status": "ready",
+  "mark": "robin",
+  "style": "standards",
+  "page_class": "card-page--standards",
+  "audio": null,
+  "blocks": [
+    {
+      "type": "prose",
+      "src": "tc331.md"
+    }
+  ]
+}

@@ -41,7 +41,6 @@ REQUIRED_CARD = (
     "order",
     "status",
     "audio",
-    "board",
     "blocks",
 )
 CARD_TEXT_FILES = ("summary.md", "description.md")
@@ -787,7 +786,7 @@ def validate_assets() -> list[str]:
         "assets/vendor/pdflip/pdfjs/pdf.min.mjs",
         "assets/vendor/pdflip/pdfjs/pdf.worker.min.mjs",
         "assets/vendor/pdflip/pdfjs/LICENSE",
-        "assets/fonts/PatrickHand-Regular.ttf",
+        "assets/fonts/Quintessential-Regular.ttf",
         "assets/general/board-background.jpg",
         "assets/general/dirty-background.jpg",
         "assets/general/closing_on_birds_circle.png",

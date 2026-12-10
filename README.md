@@ -82,9 +82,11 @@ The full tree, card inventory and data model are in
 ## Content
 
 - **Cards:** `content/cards/<slug>/card.json` holds the title, kicker, family,
-  order, status, optional `mark`/`logo`, board placement and ordered `blocks`.
+  order, status, optional `mark`/`logo` and ordered `blocks`.
   `summary.md` is the visible lede; `description.md` is the meta description.
   Both are required and non-empty.
+- **Hub families:** `content/families/<family>.md` holds the switch label, the
+  family heading and its one-line summary.
 - **All prose is Markdown.** Page prose, summaries, descriptions, species notes,
   rescue stories and record descriptions live in `.md`; JSON carries ids,
   links, dates and structured metadata only.
@@ -96,17 +98,17 @@ The full tree, card inventory and data model are in
 - **Per-page CSS** is auto-discovered from `assets/css/pages/<slug>.css`.
 - **Sorting** is latest-first for every collection; undated entries sort last.
 
-Block types, dataset fields, board fields and the build pipeline are in
+Block types, dataset fields and the build pipeline are in
 [`.ai/site-structure.md`](.ai/site-structure.md).
 
 ## Design
 
-The hub is the dirty yin-yang field board; card pages are cream notes on the
-same field, sharing the book palette and typography. The design record,
-including the per-page treatments, is
-[`.ai/design-brief.md`](.ai/design-brief.md). The reference previews live in
-`design/` (`direction-a.html` for the board, `hooks.html` for the anchor
-studies) and are not part of the site build.
+The hub is a mobile-first field-notebook page: a portrait, the Work with me
+invitation, and a Tech/Nature switch over the project rows. Card pages are
+cream notes on the same field, sharing the book palette and typography. The
+design record, including the per-page treatments, is
+[`.ai/design-brief.md`](.ai/design-brief.md). Reference previews live in
+`design/` and are not part of the site build.
 
 ## Tests
 

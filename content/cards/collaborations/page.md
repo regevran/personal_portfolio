@@ -1,3 +1,5 @@
+Wildlife tracking, field sensors, conservation, and agtech. I can build the device, the data pipeline, and the dashboard.
+
 ## I am interested in
 
 - **Measuring nature.** Projects that put technology in the field — small devices on animals, remote monitors, sensors, and the data pipelines that turn the readings into something useful.

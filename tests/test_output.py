@@ -11,37 +11,23 @@ class OutputValidationTest(unittest.TestCase):
         errors = validate_output()
         self.assertEqual(errors, [], "\n".join(errors))
 
-    def test_hub_uses_board_layout(self):
+    def test_hub_uses_mobile_first_layout(self):
         hub = (DIST / "index.html").read_text(encoding="utf-8")
-        self.assertIn('class="board"', hub)
-        self.assertIn('class="board-item', hub)
-        portrait = "assets/general/ran-owl-macintosh.png"
-        self.assertIn(f'src="{portrait}"', hub)
-        self.assertTrue((DIST / portrait).is_file())
+        self.assertIn('class="page hub"', hub)
+        self.assertIn('class="hub-hero"', hub)
+        self.assertIn("otus_scops_1.jpeg", hub)
+        self.assertNotIn("ran-owl-macintosh.png", hub)
         for group in ("software", "nature"):
-            self.assertIn(f'aria-controls="board-{group}"', hub)
-            self.assertIn(f'id="board-{group}"', hub)
+            self.assertIn(f'aria-controls="panel-{group}"', hub)
+            self.assertIn(f'id="panel-{group}"', hub)
+        self.assertIn('class="family-switch"', hub)
+        self.assertIn('class="project project--software"', hub)
+        self.assertIn('class="project project--nature"', hub)
         self.assertNotIn('class="card-grid"', hub)
 
     def test_hub_nature_cards_have_their_own_marks(self):
         hub = (DIST / "index.html").read_text(encoding="utf-8")
-        for mark in (
-            "ringing-station",
-            "podcast-logo",
-            "rescue",
-            "book",
-            "learning-aid",
-        ):
-            self.assertIn(f'data-mark="{mark}"', hub)
-        self.assertIn("board-item--nature", hub)
-        self.assertIn('id="nature"', hub)
-        self.assertNotIn("birding/index.html", hub)
-        self.assertNotIn("Birding", hub)
-        self.assertFalse((DIST / "birding").exists())
-
-        board_css = (DIST / "assets" / "css" / "board.css").read_text(
-            encoding="utf-8"
-        )
+        self.assertEqual(hub.count('class="project-item project-item--nature"'), 5)
         for icon in (
             "bird-ring.svg",
             "closing_on_birds_logo.png",
@@ -49,9 +35,12 @@ class OutputValidationTest(unittest.TestCase):
             "book.svg",
             "learning-aid.svg",
         ):
-            self.assertIn(icon, board_css)
+            self.assertIn(f'src="assets/{"general" if icon.endswith("png") else "icons"}/{icon}"', hub)
+        self.assertNotIn("birding/index.html", hub)
+        self.assertNotIn("Birding", hub)
+        self.assertFalse((DIST / "birding").exists())
 
-        for icon in ("rescue.svg", "book.svg", "learning-aid.svg"):
+        for icon in ("rescue.svg", "book.svg", "learning-aid.svg", "bird-ring.svg"):
             self.assertTrue((DIST / "assets" / "icons" / icon).is_file())
 
     def test_shared_chrome_and_footer_data(self):
@@ -152,15 +141,13 @@ class OutputValidationTest(unittest.TestCase):
         site_css = (DIST / "assets/css/site.css").read_text(encoding="utf-8")
         board_css = (DIST / "assets/css/board.css").read_text(encoding="utf-8")
         self.assertIn(".card-page--software .card-page-header h1", site_css)
-        self.assertIn(".scrap--monitor .card-title", board_css)
-        self.assertIn(".board-item--software .scrap", board_css)
-        self.assertIn("conference-badge-mark.svg", board_css)
+        self.assertIn(".project--software .project-title", board_css)
         self.assertNotIn("build-mark.svg", board_css)
-        self.assertIn("github.svg", board_css)
-        self.assertIn('[data-mark="github-logo"]', board_css)
 
         hub = (DIST / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-mark="github-logo"', hub)
+        self.assertIn('class="project project--software"', hub)
+        self.assertIn("assets/icons/github.svg", hub)
+        self.assertIn("assets/icons/conference-badge-mark.svg", hub)
 
         qr = (DIST / "assets/general/github-qr.svg").read_text(encoding="utf-8")
         self.assertIn("https://github.com/regevran", qr)
@@ -168,62 +155,72 @@ class OutputValidationTest(unittest.TestCase):
         podcast = (DIST / "podcast" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("pages/engineering.css", podcast)
 
-    def test_standards_page_specific_design(self):
-        standards = (DIST / "standards" / "index.html").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("assets/css/pages/standards.css", standards)
-        self.assertIn("card-page--standards", standards)
-        self.assertIn("ISO · WG21", standards)
-        self.assertIn("TC 331", standards)
-        self.assertIn("standards-badge", standards)
-        self.assertIn("standards-badge-robin", standards)
-        self.assertIn('class="standards-tabs"', standards)
-        self.assertIn('role="tab"', standards)
-        self.assertIn('data-standards-tab="wg21"', standards)
-        self.assertIn('data-standards-tab="tc331"', standards)
-        self.assertIn('id="panel-tc331"', standards)
-        self.assertIn("paper.svg", standards)
-        self.assertIn("data-paper=", standards)
-        self.assertIn('class="paper-rail"', standards)
-        self.assertIn('class="paper-link"', standards)
-        self.assertIn("ISO/TC 331", standards)
-        self.assertIn("ISO/TC 331 (Biodiversity)", standards)
-        self.assertIn("P-member", standards)
-        self.assertIn("ballot monitor", standards)
-        self.assertNotIn("pages/engineering.css", standards)
+    def test_wg21_page_specific_design(self):
+        page = (DIST / "wg21" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("assets/css/pages/standards.css", page)
+        self.assertIn("card-page--standards", page)
+        self.assertIn("card-page--wg21", page)
+        self.assertIn("ISO · WG21", page)
+        self.assertIn('class="cpp-logo"', page)
+        self.assertIn("paper.svg", page)
+        self.assertIn("data-paper=", page)
+        self.assertIn('class="paper-rail"', page)
+        self.assertIn('class="paper-link"', page)
+        self.assertNotIn("standards-tabs", page)
+        self.assertNotIn("pages/engineering.css", page)
 
         standards_css = (
             DIST / "assets/css/pages/standards.css"
         ).read_text(encoding="utf-8")
-        self.assertNotIn("icons/lanyard.svg", standards_css)
-        self.assertIn('body[data-page="standards"]', standards_css)
+        self.assertIn('body[data-page="wg21"]', standards_css)
+        self.assertIn('body[data-page="tc331"]', standards_css)
         self.assertIn("dirty-background.jpg", standards_css)
-        self.assertNotIn(".card-page--standards .prose > p", standards_css)
-        self.assertIn("icons/cpp-logo.svg", standards_css)
+        self.assertIn(
+            ".card-page--wg21 .card-page-header > .cpp-logo", standards_css
+        )
         self.assertIn("padding-right: calc(var(--artifact)", standards_css)
-        self.assertIn("position: absolute", standards_css)
-        self.assertIn("right: 0", standards_css)
         self.assertIn("translateY(-6px) scale(1.02)", standards_css)
-        self.assertIn("linear-gradient", standards_css)
-        self.assertIn(".standards-tabs", standards_css)
-        self.assertIn(".standards-badge", standards_css)
-        self.assertIn(".standards-panel", standards_css)
+        self.assertNotIn(".standards-tabs", standards_css)
+        self.assertNotIn("standards-badge", standards_css)
 
         hub = (DIST / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-mark="standards-badge"', hub)
-        self.assertIn('class="standards-mark"', hub)
-        self.assertIn("standards-mark-robin", hub)
+        self.assertIn("ISO · WG21", hub)
+        self.assertIn("C++ standards", hub)
+        self.assertIn("assets/icons/cpp-logo.svg", hub)
+        self.assertNotIn("standards-mark", hub)
 
-        board_css = (DIST / "assets/css/board.css").read_text(encoding="utf-8")
-        self.assertIn('[data-mark="standards-badge"]', board_css)
-        self.assertIn(".standards-mark", board_css)
-        self.assertIn("linear-gradient", board_css)
+    def test_tc331_page_specific_design(self):
+        page = (DIST / "tc331" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("assets/css/pages/standards.css", page)
+        self.assertIn("card-page--standards", page)
+        self.assertIn("card-page--tc331", page)
+        self.assertIn("ISO · TC 331", page)
+        self.assertIn('class="robin-mark"', page)
+        self.assertIn("ISO/TC 331 (Biodiversity)", page)
+        self.assertIn("P-member", page)
+        self.assertIn("ballot monitor", page)
+        self.assertNotIn("paper-rail", page)
+        self.assertNotIn("standards-tabs", page)
 
-        redirect = (DIST / "cpp-standards" / "index.html").read_text(
-            encoding="utf-8"
+        standards_css = (
+            DIST / "assets/css/pages/standards.css"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            ".card-page--tc331 .card-page-header > .robin-mark", standards_css
         )
-        self.assertIn("url=../standards/index.html", redirect)
+        self.assertIn("--family-color: var(--nature-dark)", standards_css)
+
+        hub = (DIST / "index.html").read_text(encoding="utf-8")
+        self.assertIn("ISO · TC 331", hub)
+        self.assertIn("Biodiversity standards", hub)
+
+    def test_old_standards_urls_redirect(self):
+        for slug in ("cpp-standards", "standards"):
+            redirect = (DIST / slug / "index.html").read_text(
+                encoding="utf-8"
+            )
+            self.assertIn("url=../wg21/index.html", redirect)
+            self.assertIn('href="../wg21/index.html"', redirect)
 
     def test_talks_page_specific_design(self):
         talks = (DIST / "talks" / "index.html").read_text(encoding="utf-8")
@@ -272,15 +269,13 @@ class OutputValidationTest(unittest.TestCase):
         self.assertIn('createElement("iframe")', site_js)
 
         hub = (DIST / "index.html").read_text(encoding="utf-8")
-        self.assertIn('data-mark="conference-badge"', hub)
-
-        board_css = (DIST / "assets" / "css" / "board.css").read_text(encoding="utf-8")
-        self.assertIn('[data-mark="conference-badge"]', board_css)
+        self.assertIn("assets/icons/conference-badge-mark.svg", hub)
 
     def test_prose_pages_share_the_split_note_intro(self):
         for slug in (
             "engineering",
-            "standards",
+            "wg21",
+            "tc331",
             "talks",
             "ringing",
             "rescues",
@@ -528,20 +523,26 @@ class OutputValidationTest(unittest.TestCase):
         )
         self.assertIn("prefers-reduced-motion", collaborations_css)
 
+        self.assertIn(
+            "Wildlife tracking, field sensors, conservation, and agtech.",
+            collaborations,
+        )
+
         board_css = (DIST / "assets" / "css" / "board.css").read_text(
             encoding="utf-8"
         )
-        self.assertIn("#collaborate .scrap", board_css)
+        self.assertIn(".work-card", board_css)
 
         hub = (DIST / "index.html").read_text(encoding="utf-8")
-        self.assertEqual(hub.count('class="board-item'), 9)
-        self.assertEqual(hub.count("board-item--neutral"), 1)
-        self.assertIn('id="collaborate"', hub)
-        self.assertIn('id="board-invitation-title"', hub)
-        self.assertIn("I am looking for work where technology meets the living world.", hub)
-        self.assertIn('<span class="card-title">Work with me</span>', hub)
+        self.assertEqual(hub.count('class="project-item'), 9)
+        self.assertIn('id="invitation-title"', hub)
+        self.assertIn(
+            "I am looking for work where technology meets the living world.", hub
+        )
+        self.assertIn('<span class="work-note">Collaborations</span>', hub)
         self.assertIn('href="collaborations/index.html"', hub)
         self.assertNotIn('href="about/index.html"', hub)
+        self.assertNotIn("Wildlife tracking", hub)
 
     def test_contact_page_uses_the_notebook_and_wire(self):
         contact = (DIST / "contact" / "index.html").read_text(encoding="utf-8")
@@ -602,7 +603,8 @@ class OutputValidationTest(unittest.TestCase):
     def test_page_css_links_are_content_versioned(self):
         for slug in (
             "engineering",
-            "standards",
+            "wg21",
+            "tc331",
             "talks",
             "ringing",
             "rescues",
@@ -621,7 +623,8 @@ class OutputValidationTest(unittest.TestCase):
 
         for slug in (
             "engineering",
-            "standards",
+            "wg21",
+            "tc331",
             "talks",
             "ringing",
             "rescues",
@@ -830,7 +833,7 @@ class OutputValidationTest(unittest.TestCase):
             self.assertIn(needle, site_js)
 
     def test_listings_are_latest_first(self):
-        cpp = (DIST / "standards" / "index.html").read_text(encoding="utf-8")
+        cpp = (DIST / "wg21" / "index.html").read_text(encoding="utf-8")
         self.assertLess(
             cpp.index("Structured Binding Assignment"), cpp.index("Contract concerns")
         )
@@ -904,7 +907,25 @@ class OutputValidationTest(unittest.TestCase):
             'class="pager-prev" href="../collaborations/index.html"', first
         )
         self.assertIn(
-            'class="pager-next" href="../standards/index.html"', first
+            'class="pager-next" href="../wg21/index.html"', first
+        )
+
+        cpp = (DIST / "wg21" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(
+            'class="pager-prev" href="../engineering/index.html"', cpp
+        )
+        self.assertIn(
+            'class="pager-next" href="../tc331/index.html"', cpp
+        )
+
+        biodiversity = (DIST / "tc331" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(
+            'class="pager-prev" href="../wg21/index.html"', biodiversity
+        )
+        self.assertIn(
+            'class="pager-next" href="../talks/index.html"', biodiversity
         )
 
         last = (DIST / "collaborations" / "index.html").read_text(

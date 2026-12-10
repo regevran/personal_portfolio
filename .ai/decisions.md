@@ -1,6 +1,6 @@
 # Portfolio — agreed decisions
 
-Date: 2026-11-08. Last reviewed: 2026-12-03.
+Date: 2026-11-08. Last reviewed: 2026-12-10.
 
 ## Working agreement
 
@@ -19,12 +19,14 @@ live in `site-structure.md` and `design-brief.md`, not here.
 | Build | **CMake + Ninja + Python standard library + Pandoc**, producing `dist/`. Offline by default; refresh, upload and media checks are explicit targets. Details: [site-structure.md#build-pipeline](site-structure.md#build-pipeline). |
 | Content model | `content/data/` holds records with stable `id` and `collections`; `content/cards/` holds page metadata, blocks and prose. Cards select by collection or ids; `hidden` soft-removes. Details: [site-structure.md#data-model](site-structure.md#data-model). |
 | All prose in Markdown | Every visitor-facing word lives in `.md`: page prose, summaries, descriptions, species notes, rescue stories. JSON carries ids, links, dates and structured metadata only. |
-| Visual design | A dirty yin-yang field board with nine title-only cards; card pages are cream notes on the same field. Details: [design-brief.md](design-brief.md). |
+| Visual design | A dirty field-notebook collage; card pages are cream notes on the same sand field. The original 16:9 yin-yang board is superseded by the mobile-first hub. Details: [design-brief.md](design-brief.md). |
+| Type | Display headings, note labels and nature/neutral titles use **Quintessential** (SIL OFL, bundled) — calligraphic and warm without reading as handwriting. Prose stays Noto Serif; kickers and metadata stay Noto Sans Mono; software titles use the formal serif. Replaced Patrick Hand on 2026-12-10. |
+| Hub | Mobile-first, built 2026-12-10: portrait, then the **Work with me** invitation (headline and Collaborations button only), then a visible **Tech/Nature** switch at every width — one family at a time. Conference badge and robin return as family marks; no arrow affordances. The dirty yin-yang texture (`dirty-background.jpg`) is the page background. Portrait: `assets/ringing/otus_scops_1.jpeg`, unadorned — no device prop or overlay. The scope paragraph moved to the top of Collaborations; family label/heading/summary live in `content/families/`. Study: `design/hub-options/`. |
 | Tone | Playful and illustrated, not childish. Employer-facing. |
 | Interaction | Cards lift on hover and focus; keyboard and touch must work; honour `prefers-reduced-motion`. |
-| Navigation | Topbar: name (hub), email, phone, and exactly one nav item, Contact. The board is the navigation. Contact is `hub: false`; the circular pager runs over the nine board cards only. |
-| Standards | One page, two committee tabs: **WG21 — C++** (default) and **TC 331 — Biodiversity**, remembered in `sessionStorage` and the hash. The combined blue/olive robin badge is the page artifact and hub mark. `/cpp-standards/` redirects. Details: [design-brief.md#standards](design-brief.md#standards). |
-| Collaborations | Replaced About on 2026-12-03. The page is an offer of cooperation, not a biography; the neutral card sits at the bottom centre and is the largest on the board. Details: [design-brief.md#collaborations](design-brief.md#collaborations). |
+| Navigation | Topbar: name (hub), email, phone, and exactly one nav item, Contact. The hub panels and the Work with me card are the navigation. Contact is `hub: false`; the circular pager runs over the nine hub cards only. |
+| Standards | **Two pages**, split on 2026-12-10: **C++ standards** (`/wg21/`, ISO · WG21, official C++ logo, blue edge) and **Biodiversity standards** (`/tc331/`, ISO · TC 331, robin mark, olive edge). Both sit in the Tech panel and share `standards.css`; the tabbed page is gone. `/standards/` and `/cpp-standards/` redirect to `/wg21/`. Details: [design-brief.md#standards](design-brief.md#standards). |
+| Collaborations | Replaced About on 2026-12-03. The page is an offer of cooperation, not a biography; on the hub it is the Work with me card in the invitation. Details: [design-brief.md#collaborations](design-brief.md#collaborations). |
 | Contact | Notebook notes under a static wire; email, phone, postal address and a `mailto:` form; one screen at standard heights. The notebook component is shared with Collaborations. Details: [design-brief.md#contact](design-brief.md#contact). |
 | Learning Aid | Full page for the Latin-name trainer; Hebrew prompts with English aid; guest access; own accounts by request; desktop browser; app at <https://regevran.github.io/birds/>. Details: [design-brief.md#learning-aid](design-brief.md#learning-aid). |
 | Book | **Birds of Israel Index**: PDF download and a right-to-left pdflip viewer flipping the R2 PDF itself. No page images or render step. |

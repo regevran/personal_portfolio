@@ -13,6 +13,9 @@ personal_portfolio/
 │   │       ├── summary.md      visible page lede
 │   │       ├── description.md  meta description
 │   │       └── page.md         page prose (any number of prose files)
+│   ├── families/
+│   │   ├── software.md       hub family label, title and summary
+│   │   └── nature.md
 │   └── data/
 │       ├── site.json         identity, tagline, contact details
 │       ├── papers.json       WG21 papers
@@ -29,19 +32,19 @@ personal_portfolio/
 ├── templates/
 │   ├── base.html             card page shell
 │   ├── base-board.html       hub shell
-│   ├── index.html            hub board fragment
+│   ├── index.html            hub fragment
 │   ├── card.html             card page fragment
-│   └── partials/             topbar, footer, board-card, perch, lanyard, standards badge, contact
+│   └── partials/             topbar, footer, project-row, contact
 ├── assets/
 │   ├── css/theme.css         palette, type, topbar and footer
-│   ├── css/board.css         hub board
+│   ├── css/board.css         hub layout
 │   ├── css/site.css          shared card pages
 │   ├── css/pages/            optional per-page styles (podcast, engineering, standards, talks, ringing, rescues, book, learn, contact, collaborations)
-│   ├── js/board.js           horizontal pan
+│   ├── js/board.js           hub Tech/Nature switch
 │   ├── js/site.js            contact form, committee tabs, repo accordions, talk videos, species decks, rescue stacks
 │   ├── js/pages/book.js      pdflip controls, Go to page, and counter
 │   ├── vendor/pdflip/        BSD page-turn engine and pdf.js (pruned)
-│   ├── fonts/                Patrick Hand (OFL)
+│   ├── fonts/                Quintessential (OFL)
 │   ├── general/              board background, robin PNG, weaver photo (retained, unreferenced), reference assets
 │   ├── documents/            CV and book PDF (R2-hosted; local backup)
 │   └── ringing/ rescues/ podcast/ documents/ ...
@@ -68,15 +71,16 @@ personal_portfolio/
 | Order | Slug | Title | Family | Status |
 |---|---|---|---|---|
 | 1 | engineering | Public GitHub | software | ready |
-| 2 | standards | Standards | software | ready |
-| 3 | talks | Talks | software | ready |
-| 4 | ringing | Ringing | nature | ready |
-| 5 | rescues | Rescues | nature | ready |
-| 6 | podcast | Podcast | nature | ready |
-| 7 | book | Birds of Israel Index | nature | ready |
-| 8 | learn | Learning Aid | nature | ready |
-| 9 | collaborations | Collaborations | neutral | ready |
-| 10 | contact | Contact | neutral | ready (`hub: false`) |
+| 2 | wg21 | C++ standards | software | ready |
+| 3 | tc331 | Biodiversity standards | software | ready |
+| 4 | talks | Talks | software | ready |
+| 5 | ringing | Ringing | nature | ready |
+| 6 | rescues | Rescues | nature | ready |
+| 7 | podcast | Podcast | nature | ready |
+| 8 | book | Birds of Israel Index | nature | ready |
+| 9 | learn | Learning Aid | nature | ready |
+| 10 | collaborations | Collaborations | neutral | ready |
+| 11 | contact | Contact | neutral | ready (`hub: false`) |
 
 Ringing and Birding were one card. Ringing owns the existing ringing
 photographs (`"collections": ["ringing"]`). Birding was removed from the hub on
@@ -86,13 +90,15 @@ Learning Aid is a full page now (`assets/css/pages/learn.css`); it no longer
 uses the shared holding layout, though that layout remains available for a
 future page. About became the Collaborations page on 2026-12-03.
 Contact is built as a card page but carries `"hub": false`, so it is reachable
-from the topbar and the bottom of Collaborations, not from the board. The board
-therefore has nine cards.
+from the topbar and the bottom of Collaborations, not from the hub panels. The
+hub therefore lists ten cards: nine project rows plus the Collaborations work
+card.
 
 Adding a card: create `content/cards/<slug>/card.json` with the metadata,
-`board` placement and `blocks`, plus the prose files the prose blocks
-reference. The directory name is the slug; the tests and hub pick it up
-automatically. No renderer change is needed for a new card. The Previous/Next
+`family`, `mark` and `blocks`, plus the prose files the prose blocks reference.
+The directory name is the slug; the tests and hub pick it up automatically. No
+renderer change is needed for a new card. The legacy `board` placement fields
+are still validated but no longer affect layout. The Previous/Next
 pager is circular over the **hub** cards only: each links to the adjacent
 cards in `order`, and the first and last wrap around. A `hub: false` page sits
 outside that loop and gets a single link back to the nearest preceding hub
@@ -340,8 +346,9 @@ inventory command because it uses the S3 API token.
   `site.json`, not from a template.
 - **Data and view are separate.** `content/data/` holds domain records and the
   prose that belongs to a record (episode show notes, repository bodies, rescue
-  stories). `content/cards/` holds page metadata, page prose and composition.
-  A card points at data; it does not copy it.
+  stories). `content/cards/` holds page metadata, page prose and composition;
+  `content/families/` holds the hub's family label, heading and summary. A
+  card points at data; it does not copy it.
 - **All visitor-facing text is Markdown.** Page prose, card summaries and meta
   descriptions, episode/repository descriptions, species notes and rescue
   stories live in `.md`. JSON carries ids, links, dates and structured metadata

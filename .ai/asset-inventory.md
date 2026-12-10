@@ -4,10 +4,11 @@
 
 | Path | Used by | Notes |
 |---|---|---|
+| `assets/fonts/Quintessential-Regular.ttf` | display headings, note labels, nature/neutral titles | Google Fonts (OFL 1.1); licence in `assets/fonts/OFL.txt` |
 | `assets/icons/spotify.svg` | podcast episode cards | Spotify platform logo |
 | `assets/icons/applepodcasts.svg` | podcast episode cards | Apple Podcasts platform logo |
 | `assets/icons/pocketcasts.svg` | podcast episode cards | Pocket Casts platform logo |
-| `assets/icons/lanyard.svg` | hub software notes, Public GitHub, Standards and Talks headers | narrow C05 lanyard + clip, no string |
+| `assets/icons/lanyard.svg` | no current page | narrow C05 lanyard + clip, no string; retained from the anchor studies |
 | `assets/icons/conference-badge.svg` | Talks page header | full speaker badge: lanyard, clip, name tag, QR and name lines |
 | `assets/icons/conference-badge-mark.svg` | hub Talks card and talk-card rail | name-tag crop of the conference badge |
 | `assets/icons/cpp-logo.svg` | Standards WG21 paper rail | official C++ hexagon logo, used unaltered alongside standardized C++ materials without implying endorsement; created by Jeremy Kratz, licensed by The Standard C++ Foundation; source `github.com/isocpp/logos` |
@@ -51,7 +52,7 @@
 | `assets/rescues/pelecanus_onocrotalus/pelecanus_onocrotalus_frame_{1,2}.jpeg` | rescues, videos.json | extracted frames in the pelican stills stack |
 | `content/data/rescues/*.md` | videos.json | per-rescue stories |
 | `assets/ringing/alcedo_atthis_{1,2,3}.jpeg` | ringing, photos.json | Common Kingfisher |
-| `assets/ringing/otus_scops_{1,2,3,4}.jpeg` | ringing, photos.json | Eurasian Scops Owl |
+| `assets/ringing/otus_scops_{1,2,3,4}.jpeg` | ringing, photos.json; `_1` is the hub portrait | Eurasian Scops Owl |
 | `assets/ringing/phyloscopus_collybita_{2,3,4}.jpeg` | ringing, photos.json | Common Chiffchaff; note `content/data/species/phyloscopus_collybita.md` |
 | `assets/ringing/sylvia_atricapilla_{1,2,3}.jpeg` | ringing, photos.json | Eurasian Blackcap; note `content/data/species/sylvia-atricapilla.md` |
 | `assets/ringing/pycnonotus_xanthopygos_{1,2}.jpeg` | ringing, photos.json | White-spectacled Bulbul; note `content/data/species/pycnonotus-xanthopygos.md` |
@@ -75,7 +76,8 @@
 |---|---|---|
 | `design/assets/img/ran-otus.png` | concept SVG | cutout of Ran + scops owl; colour image + alpha mask |
 | `design/assets/textures/ink-yinyang.jpg` | concept SVG | dirty ink yin-yang background |
-| `assets/general/board-background.jpg` | composite | **the 1600 × 900 poster background**: ink image with the sharp cutout baked in at 380 px; owl eye aligned to the yin-yang eye |
+| `assets/general/board-background.jpg` | composite | the old 1600 × 900 poster background; no longer used by the mobile-first hub — retained for the original board study |
+| `assets/general/ran-owl-macintosh.png` | none after the mobile-first hub | PR portrait cutout holding the Macintosh; superseded by `assets/ringing/otus_scops_1.jpeg` and due for removal |
 | `assets/general/dirty-background.jpg` | most card pages | dirty ink yin-yang texture without the cutout, 1280 × 720 |
 | `assets/general/closing_on_birds_circle.png` | podcast title | full circular podcast logo, 2025 × 2531 RGBA |
 | `assets/general/closing_on_birds_logo.png` | podcast chapter cards, hub Podcast card | robin on the vintage microphone, 720 × 884 RGBA |
@@ -84,7 +86,7 @@
 | `design/assets/img/robin.png` | book cover PDF | interim raster robin; no longer used on the board — superseded by `closing_on_birds_robin.png` |
 | `design/assets/img/robin-logo.png` | book cover PDF | full robin + microphone + Hebrew podcast mark; reference only |
 | `design/assets/img/anchors-preview.svg` | original | anchor-study sheet used on the design index |
-| `design/assets/fonts/PatrickHand-Regular.ttf` | Google Fonts (OFL) | handwritten labels; licence in `OFL.txt` |
+| `design/assets/fonts/PatrickHand-Regular.ttf` | Google Fonts (OFL) | the superseded design studies only; no longer bundled with the site |
 | `design/assets/motifs/*.svg` | original | line-art birds, sign, monitor, yin-yang, interlock |
 
 ## Hygiene
