@@ -1,5 +1,21 @@
 [
   {
+    "id": "episode-albatrosses",
+    "collections": [
+      "podcast"
+    ],
+    "title": "Albatrosses - with Meidad Goren",
+    "url": "https://open.spotify.com/episode/6NbcidYgwL1C469OFeoleI",
+    "date": "19 Dec 2026",
+    "sort_date": "2026-12-19",
+    "description_src": "episodes/albatrosses.md",
+    "links": {
+      "spotify": "https://open.spotify.com/episode/6NbcidYgwL1C469OFeoleI",
+      "apple": "https://podcasts.apple.com/il/podcast/%D7%90%D7%9C%D7%91%D7%98%D7%A8%D7%95%D7%A1%D7%99%D7%9D-%D7%A2%D7%9D-%D7%9E%D7%99%D7%93%D7%93-%D7%92%D7%95%D7%A8%D7%9F/id1871143410?i=1000808222588",
+      "pocketcasts": "https://pocketcasts.com/podcast/%D7%A6%D7%A8%D7%99%D7%9D-%D7%A2%D7%9C-%D7%A6%D7%99%D7%A4%D7%95%D7%A8%D7%99%D7%9D/891eda00-c238-013e-16be-0eb214331a07/%D7%90%D7%9C%D7%91%D7%98%D7%A8%D7%95%D7%A1%D7%99%D7%9D-%D7%A2%D7%9D-%D7%9E%D7%99%D7%93%D7%93-%D7%92%D7%95%D7%A8%D7%9F/d45901f3-533b-4c9d-bebb-c32ddc65f352"
+    }
+  },
+  {
     "id": "episode-doing-it-all",
     "collections": [
       "podcast"
