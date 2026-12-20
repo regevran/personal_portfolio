@@ -1,5 +1,15 @@
 [
   {
+    "id": "repo-closing_on_birds_production",
+    "collections": [
+      "engineering"
+    ],
+    "name": "regevran/closing_on_birds_production",
+    "url": "https://github.com/regevran/closing_on_birds_production",
+    "description_src": "repos/closing-on-birds-production.md",
+    "pushed_at": "2026-12-19T16:00:15Z"
+  },
+  {
     "id": "repo-personal_portfolio",
     "collections": [
       "engineering"
