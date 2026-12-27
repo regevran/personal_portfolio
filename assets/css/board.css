@@ -308,17 +308,30 @@ body.dir-a {
 /* Desktop ---------------------------------------------------------------- */
 
 @media (min-width: 46rem) {
+  /* Desktop: hero, family switch and project list share one 60rem column. */
   .hub-hero {
     grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
     align-items: center;
     gap: 38px;
+    max-width: 60rem;
+    margin-inline: auto;
   }
 
   .hub-portrait {
-    width: min(100%, 350px);
+    width: 100%;
+  }
+
+  .hub-invite {
+    max-width: none;
+    margin: 0;
+  }
+
+  .family-switch {
+    width: min(100%, 60rem);
   }
 
   .hub-panels {
+    width: min(100%, 60rem);
     margin-top: 34px;
   }
 
