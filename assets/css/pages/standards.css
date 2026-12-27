@@ -58,6 +58,12 @@ body[data-page="tc331"] {
 }
 
 .standards-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1.2rem;
+  row-gap: 0.45rem;
   margin: 1.5rem 0 0;
 }
 
@@ -78,6 +84,121 @@ body[data-page="tc331"] {
 .card-page--standards .prose a:hover,
 .card-page--standards .prose a:focus-visible {
   color: var(--ink);
+}
+
+/* Membership confirmation ------------------------------------------------ */
+
+/* Fine print in the standards-link row. On hover or keyboard focus the
+   letter dissolves in above the link as a paper sheet, sized to stay legible
+   and fit the scroll area; the sheet links to the PDF. Touch and narrow
+   screens get the plain link only. */
+
+.confirmation {
+  position: relative;
+  /* Sits at the right foot of the prose even when it is the only link in the
+     row (WG21), so the preview opens inward over the sheet. */
+  margin-left: auto;
+}
+
+.card-page--standards .prose .confirmation > p a {
+  color: var(--muted);
+  text-decoration-color: rgba(47, 39, 20, 0.25);
+}
+
+.card-page--standards .prose .confirmation > p a:hover,
+.card-page--standards .prose .confirmation > p a:focus-visible {
+  color: var(--family-color);
+  text-decoration-color: currentColor;
+}
+
+.confirmation-preview {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  z-index: 30;
+  /* Large enough to read the letter; the last term keeps the sheet's height
+     (letter aspect 1275/1650) within the window minus the fixed chrome. */
+  width: min(42rem, 78vw, calc((100svh - 9.5rem) * 0.7727));
+  padding-bottom: 0.7rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(var(--preview-shift, 0px));
+  transition:
+    opacity 240ms ease,
+    visibility 0s linear 240ms;
+}
+
+.confirmation-preview p {
+  margin: 0;
+}
+
+.confirmation-card {
+  padding: 0.45rem 0.45rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px 10px 6px 8px;
+  background: var(--cream);
+  box-shadow:
+    0 22px 42px rgba(47, 39, 20, 0.28),
+    0 2px 6px rgba(47, 39, 20, 0.14);
+}
+
+.card-page--standards .prose .confirmation-card a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.6rem;
+  row-gap: 0.4rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.confirmation-card img {
+  grid-column: 1 / -1;
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The sheet is inside .prose, whose generic img margins apply otherwise. */
+  margin: 0;
+  border: 1px solid var(--rule);
+  border-radius: 2px 4px 3px 5px;
+  box-shadow: none;
+}
+
+.card-page--standards .prose .confirmation-card a:hover,
+.card-page--standards .prose .confirmation-card a:focus-visible {
+  color: var(--ink);
+}
+
+.confirmation-caption {
+  text-wrap: balance;
+}
+
+.confirmation-open {
+  color: var(--family-color);
+}
+
+.card-page--standards .prose .confirmation-card a:hover .confirmation-open,
+.card-page--standards .prose .confirmation-card a:focus-visible .confirmation-open {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+@media (hover: hover) and (min-width: 701px) {
+  .confirmation:hover .confirmation-preview,
+  .confirmation:focus-within .confirmation-preview {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity 480ms ease-out,
+      visibility 0s;
+  }
 }
 
 /* Paper cards ------------------------------------------------------------- */
@@ -269,6 +390,19 @@ body[data-page="tc331"] {
     padding-right: 5.4rem;
   }
 
+  .standards-link {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .confirmation {
+    margin-left: 0;
+  }
+
+  .confirmation-preview {
+    display: none;
+  }
+
   .card-page--standards .item-list .item {
     min-height: 6.4rem;
     padding: 0.85rem 5.2rem 0.95rem 1rem;
@@ -314,6 +448,10 @@ body[data-page="tc331"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .confirmation-preview {
+    transition: none;
+  }
+
   .card-page--standards .item-list .item,
   .card-page--standards .paper-link {
     transition: none;

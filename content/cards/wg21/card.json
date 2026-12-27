@@ -18,6 +18,10 @@
       "select": {
         "collection": "cpp-standards"
       }
+    },
+    {
+      "type": "prose",
+      "src": "confirmation.md"
     }
   ]
 }

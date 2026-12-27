@@ -25,6 +25,7 @@ assets/ringing/*.jpeg
 assets/rescues/**/*.jpeg
 assets/podcast/*.jpeg
 assets/documents/*.pdf
+assets/documents/*.jpeg
 
 # videos
 *.mp4

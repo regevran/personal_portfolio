@@ -399,6 +399,57 @@
     updateStack();
   });
 
+  // Membership confirmation: the letter opens on hover or keyboard focus.
+  // If its top would rise above the scroll area, nudge it down so the whole
+  // page stays in view on short or scrolled windows.
+  var confirmations = Array.prototype.slice.call(
+    document.querySelectorAll(".confirmation")
+  );
+  var scrollPane = document.querySelector(".site-main");
+
+  confirmations.forEach(function (item) {
+    var preview = item.querySelector(".confirmation-preview");
+    if (!preview) {
+      return;
+    }
+
+    function fit() {
+      preview.style.removeProperty("--preview-shift");
+      var open =
+        item.matches(":hover") || item.matches(":focus-within");
+      if (!preview.offsetHeight || !open) {
+        return;
+      }
+
+      var pane = scrollPane ? scrollPane.getBoundingClientRect() : null;
+      var link = item.getBoundingClientRect();
+      // Once the link itself has scrolled out of view, let the sheet go with
+      // it instead of following the viewport.
+      if (pane && (link.top < pane.top || link.bottom > pane.bottom)) {
+        return;
+      }
+      var topLimit = (pane ? pane.top : 0) + 10;
+      var bottomLimit = (pane ? pane.bottom : window.innerHeight) - 10;
+      var height = preview.offsetHeight;
+      var top = link.top - height;
+      var shift = top < topLimit ? Math.ceil(topLimit - top) : 0;
+      var overflow = top + height + shift - bottomLimit;
+      if (overflow > 0) {
+        shift -= Math.ceil(overflow);
+      }
+      if (shift > 0) {
+        preview.style.setProperty("--preview-shift", shift + "px");
+      }
+    }
+
+    item.addEventListener("mouseenter", fit);
+    item.addEventListener("focusin", fit);
+    if (scrollPane) {
+      scrollPane.addEventListener("scroll", fit, { passive: true });
+    }
+    window.addEventListener("resize", fit);
+  });
+
   // YouTube refuses to configure a player without an HTTP referrer, so file://
   // previews keep the link behaviour and open the watch page instead. Over
   // HTTP(S) the click swaps the thumbnail for an inline player.
