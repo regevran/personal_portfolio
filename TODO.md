@@ -22,10 +22,6 @@ is `.ai/design-brief.md`.
 - [ ] Add a keep/hidden marker for media intentionally kept in R2 but not
   referenced by the site, so the audit can distinguish it from stale objects.
 
-## bugs
-
-- [ ] LAST PUSH in the github page is covered by the repo name for long repos names
-
 ## Deferred
 
 - [ ] Birding (phase 2, if ever) — build the page and add photos and field

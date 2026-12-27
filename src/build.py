@@ -515,11 +515,13 @@ def render_repos(records: list[dict], root: str) -> str:
         pushed_at = repo.get("pushed_at")
         if pushed_at:
             meta = f"Last push: {str(pushed_at)[:10]}"
+        # Allow long repo slugs to wrap at the slash and underscores.
+        name_text = esc(repo["name"]).replace("/", "/<wbr>").replace("_", "_<wbr>")
         name_html = (
             f'<a href="{esc(repo["url"])}" target="_blank" rel="noopener">'
-            f'{esc(repo["name"])}</a>'
+            f"{name_text}</a>"
             if repo.get("url")
-            else esc(repo["name"])
+            else name_text
         )
         meta_html = f'<span class="item-meta">{esc(meta)}</span>' if meta else ""
         description = description_html(repo, root)
