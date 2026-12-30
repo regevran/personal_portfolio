@@ -21,6 +21,7 @@ DATASETS = {
     "repos": "repos.json",
     "videos": "videos.json",
     "photos": "photos.json",
+    "recommendations": "recommendations.json",
 }
 DATASET_TYPES = frozenset(DATASETS)
 BLOCK_TYPES = frozenset({"prose", "contact", "book", "tabs"}) | DATASET_TYPES

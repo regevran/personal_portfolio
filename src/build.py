@@ -881,6 +881,36 @@ def render_contact(site: dict, root: str = "") -> str:
     )
 
 
+def render_recommendations(records: list[dict], root: str = "") -> str:
+    letters = []
+    for record in records:
+        quote = markdown_to_html(DATA_DIR / record["quote_src"], root).strip()
+        role_org = " · ".join(
+            part
+            for part in (record.get("role"), record.get("org"))
+            if part
+        )
+        letters.append(
+            '<figure class="recommendation">'
+            f'<blockquote class="recommendation-quote">{quote}</blockquote>'
+            '<figcaption class="recommendation-credit">'
+            f'<span class="recommendation-name">{esc(record["name"])}</span>'
+            f'<span class="recommendation-role">{esc(role_org)}</span>'
+            "</figcaption>"
+            "</figure>"
+        )
+    template = read_template("partials/recommendations.html")
+    return render_template(
+        template,
+        {
+            "NAMES": esc(
+                " · ".join(str(record["name"]) for record in records)
+            ),
+            "LETTERS": "\n".join(letters),
+        },
+    )
+
+
 PROJECT_MARKS = {
     "github-logo": GITHUB_ICON,
     "cpp-logo": CPP_LOGO,
@@ -924,6 +954,7 @@ SORT_KEYS = {
     "repos": lambda repo: iso_moment(repo.get("pushed_at")),
     "videos": lambda video: iso_date(video.get("date")),
     "photos": lambda photo: iso_date(photo.get("date")),
+    "recommendations": lambda recommendation: None,
 }
 
 RENDERERS = {
@@ -933,6 +964,7 @@ RENDERERS = {
     "repos": render_repos,
     "videos": render_videos,
     "photos": render_photos,
+    "recommendations": render_recommendations,
 }
 
 

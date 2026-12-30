@@ -1,0 +1,22 @@
+[
+  {
+    "id": "recommendation-roy-ohad",
+    "collections": [
+      "collaborations"
+    ],
+    "name": "Roy Ohad",
+    "role": "Software team leader",
+    "org": "Beyeonics",
+    "quote_src": "recommendations/roy-ohad.md"
+  },
+  {
+    "id": "recommendation-yaron-dayan",
+    "collections": [
+      "collaborations"
+    ],
+    "name": "Yaron Dayan",
+    "role": "Senior Director of R&D Development",
+    "org": "Mobileye",
+    "quote_src": "recommendations/yaron-dayan.md"
+  }
+]

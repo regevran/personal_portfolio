@@ -268,10 +268,15 @@ Collaborations. `hub: false`.
 `assets/css/pages/collaborations.css`. The neutral card at the bottom centre,
 the largest on the board. The page is an offer of cooperation with four plain
 sections: “I am interested in”, “I bring”, “Background” and “Contact”. “I bring”
-closes on “I leave the team more capable than I found it.” Background carries
-the CV download; the page ends with the shared contact notebook. The location
-is public in the contact note (Kibbutz Beit-Alfa, 1080200, Israel), not in the
-lede.
+closes on “I leave the team more capable than I found it.” Under that list sits
+a rolled cream letter with a small wax-seal mark, “From colleagues — Letters of
+recommendation”, naming Roy Ohad and Yaron Dayan. On pointer devices it unrolls
+on hover or keyboard focus (click pins it open); touch, narrow screens and
+reduced motion show it open and static. Inside are both recommendations in
+serif with hand-set signatures and mono role lines, Roy Ohad first. Background
+carries the CV download; the page ends with the shared contact notebook. The
+location is public in the contact note (Kibbutz Beit-Alfa, 1080200, Israel),
+not in the lede.
 
 ### Holding layout
 

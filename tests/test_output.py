@@ -494,6 +494,31 @@ class OutputValidationTest(unittest.TestCase):
         ):
             self.assertIn(area, collaborations)
         self.assertIn("I leave the team more capable", collaborations)
+        self.assertIn('class="recommendations"', collaborations)
+        self.assertIn("Letters of recommendation", collaborations)
+        self.assertIn("Roy Ohad", collaborations)
+        self.assertIn("Yaron Dayan", collaborations)
+        self.assertIn("Software team leader · Beyeonics", collaborations)
+        self.assertIn(
+            "Senior Director of R&amp;D Development · Mobileye", collaborations
+        )
+        self.assertIn("I highly recommend Ran Regev", collaborations)
+        self.assertIn(
+            "Ran worked for me at Radiflow as a senior software engineer",
+            collaborations,
+        )
+        self.assertLess(
+            collaborations.index("I leave the team more capable"),
+            collaborations.index('class="recommendations"'),
+        )
+        self.assertLess(
+            collaborations.index('class="recommendations"'),
+            collaborations.index('id="background"'),
+        )
+        self.assertLess(
+            collaborations.index("I highly recommend Ran Regev"),
+            collaborations.index("Ran worked for me at Radiflow"),
+        )
         self.assertIn("Download the full software CV (PDF)", collaborations)
         self.assertIn("ran-regev-cv-2026.pdf", collaborations)
         self.assertIn('class="cv-download"', collaborations)
@@ -518,6 +543,8 @@ class OutputValidationTest(unittest.TestCase):
         self.assertIn("dirty-background.jpg", collaborations_css)
         self.assertIn(".card-page--collaborations .prose > h2", collaborations_css)
         self.assertIn(".cv-download", collaborations_css)
+        self.assertIn(".recommendations-roll", collaborations_css)
+        self.assertIn(".recommendations-sheet", collaborations_css)
         self.assertIn(
             ".card-page--collaborations .contact-panel", collaborations_css
         )

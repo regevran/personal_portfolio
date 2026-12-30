@@ -97,6 +97,14 @@ DATASET_FIELDS = {
         "date",
         "audio",
     ),
+    "recommendations": (
+        "id",
+        "collections",
+        "name",
+        "role",
+        "org",
+        "quote_src",
+    ),
 }
 
 # Datasets whose renderer understands a per-record Markdown description.
@@ -676,6 +684,23 @@ def _validate_dataset_entry(
             errors.append(f"{label}: 'date' must be YYYY-MM-DD or null")
         if entry.get("audio"):
             _file_exists(errors, entry["audio"], label)
+
+    elif dataset == "recommendations":
+        for field in ("name", "role", "org"):
+            if not isinstance(entry.get(field), str) or not entry[field]:
+                errors.append(f"{label}: '{field}' must be a non-empty string")
+        source = entry.get("quote_src")
+        if not isinstance(source, str) or not source:
+            errors.append(f"{label}: 'quote_src' must be a non-empty string")
+        else:
+            target = (DATA_DIR / source).resolve()
+            try:
+                target.relative_to(DATA_DIR.resolve())
+            except ValueError:
+                errors.append(f"{label}: 'quote_src' escapes content/data")
+            else:
+                if not target.is_file():
+                    errors.append(f"{label}: missing {target.relative_to(ROOT)}")
 
 
 def validate_datasets() -> list[str]:

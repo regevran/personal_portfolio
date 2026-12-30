@@ -18,6 +18,16 @@
       "src": "page.md"
     },
     {
+      "type": "recommendations",
+      "select": {
+        "collection": "collaborations"
+      }
+    },
+    {
+      "type": "prose",
+      "src": "background.md"
+    },
+    {
       "type": "contact"
     }
   ]

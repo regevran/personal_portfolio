@@ -25,16 +25,18 @@ personal_portfolio/
 │       ├── videos.json       rescue clips and podcast promos
 │       ├── photos.json       ringing photographs
 │       ├── species.json      species names and note pointers
+│       ├── recommendations.json  colleague recommendations
 │       ├── episodes/         per-episode description Markdown
 │       ├── repos/            per-repository description Markdown
 │       ├── rescues/          per-rescue story Markdown
-│       └── species/          per-species note Markdown
+│       ├── species/          per-species note Markdown
+│       └── recommendations/  per-recommendation quote Markdown
 ├── templates/
 │   ├── base.html             card page shell
 │   ├── base-board.html       hub shell
 │   ├── index.html            hub fragment
 │   ├── card.html             card page fragment
-│   └── partials/             topbar, footer, project-row, contact
+│   └── partials/             topbar, footer, project-row, contact, recommendations
 ├── assets/
 │   ├── css/theme.css         palette, type, topbar and footer
 │   ├── css/board.css         hub layout
@@ -163,6 +165,10 @@ card (Contact → Collaborations).
 - `species.json`: `{id, collections, name, note_src}`. `note_src` points into
   `content/data/species/`; the rendered Markdown is the shared note on the
   species deck. Photos grouped by `"species"` join through this id.
+- `recommendations.json`: `{id, collections, name, role, org, quote_src}`.
+  `quote_src` points into `content/data/recommendations/`; the rendered
+  Markdown is the recommendation text. Records keep their source order (Roy
+  Ohad first); the roll shows the name and role · org under each quote.
 
 ## Board layout
 
@@ -208,10 +214,12 @@ Blocks are `{type, ...}` objects rendered in order:
 - `{"type": <dataset>, "select": {"ids": [...]}}` — explicit records in the
   given order; hidden records are still rendered when named.
 
-Dataset block types: `papers`, `talks`, `episodes`, `repos`, `videos`, `photos`.
+Dataset block types: `papers`, `talks`, `episodes`, `repos`, `videos`, `photos`,
+`recommendations`.
 A `photos` block may add `"group_by": "species"` to render one deck per value;
 a `videos` block may add `"layout": "rescue-rows"` for the full-width
-stills | text | video rows.
+stills | text | video rows. `recommendations` renders the rolled letter used
+under “I bring” on Collaborations.
 
 ## Sorting
 
@@ -223,8 +231,9 @@ Every collection listing renders **latest first**:
 - Repositories: by `pushed_at`.
 
 Entries with a `null` date render after the dated entries and keep their source
-order. Explicit `ids` keep the given order. Repos are chronological now; cards
-remain a curated order.
+order. Explicit `ids` keep the given order. Recommendations carry no date and
+keep the curated source order. Repos are chronological now; cards remain a
+curated order.
 
 `tests/warnings.py` (run by the build, exit status 0) reports every undated
 visible entry with its data file, array index, title, and the field to add, plus
